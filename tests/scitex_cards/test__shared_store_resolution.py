@@ -52,17 +52,23 @@ def test_primitive_rejects_a_filesystem_store(env) -> None:
 
 
 def test_cards_specific_store_variables_are_not_consulted(
-    env,
+    env, tmp_path,
 ) -> None:
-    # Arrange
+    # Arrange: no override, isolated HOME/SCITEX_DIR -> scitex-dev's zero-config
+    # default, which since 0.66.x (scitex-dev#1111) is the per-user LOCAL socket
+    # store, never a fleet host. Retired Cards variables must not redirect it.
+    home = tmp_path / "home"
+    home.mkdir()
+    env.set("HOME", str(home))
+    env.set("SCITEX_DIR", str(tmp_path / "sx"))
     env.delete("SCITEX_STORE_DSN")
     env.set(_RETIRED_STORE, _OTHER)
     env.set(_RETIRED_INBOX, _OTHER)
     # Act
     resolved = resolve_store_target()
-    observed = (resolved != _OTHER, ":55432/" in resolved, resolve_dsn())
+    observed = (resolved != _OTHER, "host=/" in resolved, ":55432/" in resolved, resolve_dsn())
     # Assert
-    assert observed == (True, True, resolved)
+    assert observed == (True, True, False, resolved)
 
 
 def test_resolution_report_uses_the_shared_check_contract(shared_store: str) -> None:
