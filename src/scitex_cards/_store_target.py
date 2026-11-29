@@ -94,11 +94,14 @@ def resolve_store_target(explicit: str | Path | None = None) -> str:
         return str(explicit)
 
     # Ambient shared state has exactly one resolver.  Do not read an
-    # application-specific DSN here: scitex-dev owns host/store resolution,
-    # validates SCITEX_STORE_DSN as PostgreSQL, and supplies the fleet's 55432
-    # default when the variable is absent.  Keeping this call at the common
-    # door means cards, DMs, and inbox rows cannot quietly choose different
-    # databases.
+    # application-specific DSN here: scitex-dev owns host/store resolution and
+    # validates SCITEX_STORE_DSN as PostgreSQL. Since scitex-dev 0.66.x
+    # (scitex-dev#1111) an absent variable resolves to the per-user LOCAL
+    # store ($SCITEX_DIR/store/local, UNIX socket), and a host that manages a
+    # deployment node (~/.scitex/pg) is refused instead; a fleet reaches its
+    # central primary only by setting SCITEX_STORE_DSN. Keeping this call at
+    # the common door means cards, DMs, and inbox rows cannot quietly choose
+    # different databases.
     from scitex_dev.store import host_store
 
     from ._store_plugin import STORE_NAME

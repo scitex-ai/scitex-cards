@@ -36,9 +36,17 @@ DSN = "postgresql://scitex_cards@127.0.0.1:55432/scitex_cards"
 
 @pytest.fixture()
 def primitive_default(env, tmp_path):
-    """No explicit override, so scitex-dev supplies the shared store."""
+    """No explicit override, so scitex-dev supplies its zero-config default.
+
+    Since scitex-dev 0.66.x (scitex-dev#1111) that default is the per-user
+    LOCAL store under $SCITEX_DIR/store/local (UNIX socket), not a fleet host;
+    HOME is isolated too, because a host with ~/.scitex/pg is refused it.
+    """
     env.delete(ENV_STORE_DSN)
     env.set("SCITEX_DIR", str(tmp_path / "empty-user-root"))
+    home = tmp_path / "home"
+    home.mkdir()
+    env.set("HOME", str(home))
     yield tmp_path
 
 
@@ -78,7 +86,8 @@ class TestResolveDmDbStoreTier:
         # Act
         got = resolve_dm_db(store=store)
         # Assert
-        assert got.startswith("postgresql://") and ":55432/" in got
+        assert (got.startswith("postgresql://"), "host=/" in got, ":55432/" in got) == (
+            True, True, False)
 
     def test_a_dsn_store_comes_back_as_the_same_dsn(self):
         """The regression. Against the old tier this returned a path."""
