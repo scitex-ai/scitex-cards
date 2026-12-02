@@ -9,7 +9,7 @@ quality work between PR done-record re-sweeps).
 Real `tmp_path` destination + `os.symlink` (POSIX-only — Linux
 ci-runner is the target). No mocks (STX-NM / PA-306). Each test
 points `--dest` at a tmp dir so the install never touches the
-operator's real `~/.scitex/dev/skills/`.
+operator's real skills store; the default-target tests use a fake HOME.
 """
 
 from __future__ import annotations
@@ -21,12 +21,62 @@ import pytest
 from click.testing import CliRunner
 
 from scitex_cards._cli import main
-from scitex_cards._cli._skills import _SKILLS_PKG
+from scitex_cards._cli._skills import _SKILLS_PKG, _layout_installer
 
 pytestmark = pytest.mark.skipif(
     sys.platform == "win32",
     reason="install relies on POSIX symlinks",
 )
+
+
+HAS_LAYOUT = _layout_installer() is not None
+
+
+@pytest.fixture
+def home(tmp_path):
+    """Fake HOME so a default (no --dest) install never touches the real one."""
+    home = tmp_path / "home"
+    (home / ".claude" / "skills").mkdir(parents=True)
+    saved = {key: os.environ.get(key) for key in ("HOME", "SCITEX_DIR")}
+    os.environ["HOME"] = str(home)
+    os.environ.pop("SCITEX_DIR", None)
+    yield home
+    for key, value in saved.items():
+        if value is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = value
+
+
+class TestInstallDefault:
+    """No --dest: scitex-dev's layout install, or the old store as fallback."""
+
+    @pytest.mark.skipif(not HAS_LAYOUT, reason="scitex-dev predates the layout")
+    def test_default_install_writes_layout_public_side(self, home):
+        # Arrange
+        skill = home / ".scitex/skills/cards/public" / _SKILLS_PKG / "SKILL.md"
+        # Act
+        result = CliRunner().invoke(main, ["skills", "install", "--no-link"])
+        # Assert
+        assert (result.exit_code, skill.is_file()) == (0, True)
+
+    @pytest.mark.skipif(not HAS_LAYOUT, reason="scitex-dev predates the layout")
+    def test_default_install_links_claude_harness(self, home):
+        # Arrange
+        link = home / ".claude" / "skills" / _SKILLS_PKG
+        # Act
+        CliRunner().invoke(main, ["skills", "install", "--no-link"])
+        # Assert
+        assert link.resolve() == home / ".scitex/skills/cards/public" / _SKILLS_PKG
+
+    @pytest.mark.skipif(HAS_LAYOUT, reason="fallback only runs on an older scitex-dev")
+    def test_default_install_falls_back_to_old_store(self, home):
+        # Arrange
+        old = home / ".scitex" / "dev" / "skills" / _SKILLS_PKG
+        # Act
+        result = CliRunner().invoke(main, ["skills", "install"])
+        # Assert
+        assert (result.exit_code, old.is_symlink()) == (0, True)
 
 
 class TestInstallDryRun:
