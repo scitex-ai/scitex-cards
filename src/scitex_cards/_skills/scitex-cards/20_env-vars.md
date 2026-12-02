@@ -10,7 +10,7 @@ tags: [scitex-cards-env-vars]
 
 | Name                | Default                      | Purpose                                              |
 |---------------------|------------------------------|------------------------------------------------------|
-| `SCITEX_STORE_DSN`    | (unset)                       | Explicit override of the store DSN in `.scitex/cards/config.json` (see below). A filesystem path is rejected; there is no SQLite fallback. |
+| `SCITEX_STORE_DSN`    | (unset)                       | Shared PostgreSQL store DSN (port 55432); an explicit override of `store.target` in `.scitex/cards/config.json` (see below). A filesystem path is rejected; there is no SQLite fallback. |
 | `SCITEX_CARDS_NOTIFY_DSN` | notification service default | Optional separate PostgreSQL LISTEN/NOTIFY transport (port 55433). Never selects the state store. |
 | `SCITEX_CARDS_AGENT_ID` | (unset)                   | This agent's identity — stamps every write's `created_by`/`updated_by`, keys the channel inbox, and is the `--mine` filter. Fail-loud when unresolved. (Renamed 2026-07-02 from the now-rejected `SCITEX_CARDS_AGENT`.) **Headless lever:** leave it UNSET and `scitex-cards mcp start` runs TOOLS-ONLY — the inbox poll loop is not started and the session receives ZERO channel pushes. This is the intended mode for solver / headless capsules that must not receive unsolicited pushes. |
 | `SCITEX_CARDS_CHANNEL_SOURCE` | `scards` | `mcp channel` `meta.source` (drives the `<- scards` render — the fleet's short sender-identity label, deliberately distinct from the `scitex-cards` agent id). Overridden by `--name`. |
