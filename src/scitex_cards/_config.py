@@ -30,10 +30,11 @@ running daemon pick it up on its next tick — no restart.
 
 from __future__ import annotations
 
-import scitex_logging as slogging
 import os
 from pathlib import Path
 from typing import Any
+
+import scitex_logging as slogging
 
 from ._paths import PKG_SHORT, _find_git_root, _user_root
 
@@ -47,6 +48,9 @@ STORE_SECTION = "store"
 
 #: Key inside ``store:`` naming the canonical store: a path OR a URL.
 STORE_TARGET_KEY = "target"
+
+#: Key inside ``store:`` naming the login role used when ``$PGUSER`` is unset.
+STORE_ROLE_KEY = "role"
 
 #: The ``reminders:`` knobs.
 REMINDERS_SECTION = "reminders"
@@ -151,6 +155,21 @@ def store_config_target() -> str | None:
     if not isinstance(section, dict):
         return None
     value = section.get(STORE_TARGET_KEY)
+    if not isinstance(value, str) or not value.strip():
+        return None
+    return value.strip()
+
+
+def store_config_role() -> str | None:
+    """The configured fallback login role (``store.role``), or ``None``.
+
+    Read by :func:`scitex_cards._store_target.config_store_target`, which
+    applies it only when ``$PGUSER`` is unset, so a per-agent role always wins.
+    """
+    section = load_config().get(STORE_SECTION)
+    if not isinstance(section, dict):
+        return None
+    value = section.get(STORE_ROLE_KEY)
     if not isinstance(value, str) or not value.strip():
         return None
     return value.strip()

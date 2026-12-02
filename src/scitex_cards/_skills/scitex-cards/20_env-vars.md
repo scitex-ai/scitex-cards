@@ -34,7 +34,11 @@ to set these; CLI flags always override env vars.
    ```
 
    The DSN must not carry a password: libpq reads it from `~/.pgpass`. A
-   password, or a value that is not a PostgreSQL DSN, is refused loudly. A
+   password, or a value that is not a PostgreSQL DSN, is refused loudly.
+
+   Optional `store.role` names the login role for a shell with no `$PGUSER`
+   (e.g. `"role": "<user>__cli"`). It is used only when `$PGUSER` is unset and
+   the DSN names no user, so an agent's own `$PGUSER` role always wins. A
    value shared with another package lives in one file symlinked into
    `.scitex/cards/`, never copied.
 4. Otherwise scitex-dev's `host_store` default (per-user local store; refused

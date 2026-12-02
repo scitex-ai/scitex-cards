@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.56.25] - 2026-12-03
+
+- Add optional `store.role` to `.scitex/cards/config.json`: the login role for
+  a shell with no `$PGUSER`. It is applied only when `$PGUSER` is unset and the
+  configured DSN names no user, so a per-agent `$PGUSER` role always wins. A
+  malformed role is refused.
+
 ## [0.56.24] - 2026-12-03
 
 - Resolve the store DSN from `{~,<project-root>}/.scitex/cards/config.json`
