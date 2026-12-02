@@ -1063,14 +1063,57 @@ def test_init_shared_exits_zero(tmp_path, env, postgres_dsn):
     assert result.exit_code == 0, result.output
 
 
-def test_shared_store_defaults_to_the_scitex_dev_primitive(env):
-    """An absent override resolves the shared PostgreSQL primitive."""
+# STORE RESOLUTION IS scitex-dev's, AND ITS DOCUMENTED ORDER CHANGED IN 0.66.x
+# (scitex-dev#1111, "default to a per-user local store, never a fleet host").
+# `host_store` resolves: (1) $SCITEX_STORE_DSN if set; (2) otherwise the
+# per-user LOCAL store under $SCITEX_DIR/store/local over a 0700 UNIX socket;
+# and a host that manages a deployment node (~/.scitex/pg exists) is REFUSED
+# the local default. The fleet reaches its central primary by setting
+# SCITEX_STORE_DSN, never by a library default. These tests pin that order at
+# Cards' single door; HOME and SCITEX_DIR are isolated so the runner's own
+# ~/.scitex can never decide the outcome.
+def _isolated_home(env, tmp_path):
+    home = tmp_path / "home"
+    home.mkdir()
+    env.set("HOME", str(home))
+    env.set("SCITEX_DIR", str(tmp_path / "sx"))
+    return home
+
+
+def test_explicit_store_dsn_wins(env, tmp_path):
+    """$SCITEX_STORE_DSN, when set, is the store -- the fleet names its primary here."""
     # Arrange
+    _isolated_home(env, tmp_path)
+    env.set("SCITEX_STORE_DSN", "postgresql://scitex@primary.example:55432/scitex")
+    # Act
+    resolved = resolve_store_target()
+    # Assert
+    assert resolved == "postgresql://scitex@primary.example:55432/scitex"
+
+
+def test_absent_override_resolves_the_per_user_local_socket_store(env, tmp_path):
+    """No override and no managed node: the local socket store, never a fleet host."""
+    # Arrange
+    _isolated_home(env, tmp_path)
     env.delete("SCITEX_STORE_DSN")
     # Act
     resolved = resolve_store_target()
     # Assert
-    assert resolved.startswith("postgresql://") and ":55432/" in resolved
+    assert (resolved.startswith("postgresql://"), "host=/" in resolved, ":55432/" in resolved) == (
+        True, True, False)
+
+
+def test_absent_override_on_a_managed_node_is_refused(env, tmp_path):
+    """A host with ~/.scitex/pg that lost its DSN must not open a private store."""
+    # Arrange
+    home = _isolated_home(env, tmp_path)
+    (home / ".scitex" / "pg").mkdir(parents=True)
+    env.delete("SCITEX_STORE_DSN")
+    from scitex_dev.store import StoreTargetError
+    # Act
+    # Assert
+    with pytest.raises(StoreTargetError):
+        resolve_store_target()
 
 
 # THE STORE IS A BARE SCHEMA, NOT A NAMED FILE, in the three tests below.

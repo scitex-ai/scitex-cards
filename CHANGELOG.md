@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.56.24] - 2026-12-03
+
+- Resolve the store DSN from `{~,<project-root>}/.scitex/cards/config.json`
+  (`{"store": {"target": "postgresql://host:55432/scitex"}}`; the project file
+  overrides the user file). `$SCITEX_STORE_DSN` remains an explicit override;
+  the scitex-dev `host_store` default applies only when neither is set. A
+  configured DSN that embeds a password, or is not a PostgreSQL DSN, is refused;
+  the password belongs in `~/.pgpass`. Boards (`require_configured_store_target`)
+  and the DM exchange ledger follow the same chain, and `resolve_store_tier`
+  reports `env` / `config` again.
+
 ## [0.56.23] - 2026-11-11
 
 - Require explicit `--yes` for Markdown `export --output`, including scripts.

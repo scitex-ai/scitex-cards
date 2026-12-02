@@ -23,9 +23,10 @@ interfaces:
 # scitex-cards
 
 PostgreSQL's `tasks` table is authoritative; YAML exports are interchange data.
-Set `$SCITEX_STORE_DSN` for your database; `scitex-cards resolve-store` inspects
-the target. Without an explicit target, `_store_target.resolve_store_target`
-uses `scitex_dev.store.host_store`, including its default for an absent variable.
+Name the database in `~/.scitex/cards/config.json` (`store.target`, a DSN
+without password; libpq reads `~/.pgpass`). The project's `.scitex/cards/`
+overrides it; `$SCITEX_STORE_DSN` overrides both (see 20_env-vars).
+`scitex-cards resolve-store` inspects the target.
 Installation does not provision a database. Resolution and file-target checks:
 `tests/scitex_cards/test__store_target.py` and `test__store_url.py`.
 

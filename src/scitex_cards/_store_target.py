@@ -37,6 +37,7 @@ from ._db import DEFAULT_DB_FILENAME, ENV_STORE_DSN, PKG_SHORT
 from ._store_url import backend_of, is_postgres_url
 
 __all__ = [
+    "StoreConfigInvalid",
     "StoreTargetIsNotAPath",
     "StoreTargetNotConfigured",
     "TIER_CONFIG",
@@ -44,9 +45,11 @@ __all__ = [
     "TIER_ENV",
     "TIER_EXPLICIT",
     "TIER_SHARED",
+    "config_store_target",
     "database_for",
     "refuse_zero_config_default",
     "require_configured_store_target",
+    "resolve_plugin_target",
     "resolve_store_target",
     "resolve_store_backend",
     "resolve_store_tier",
@@ -82,28 +85,138 @@ class StoreTargetIsNotAPath(ValueError):
     """
 
 
+class StoreConfigInvalid(ValueError):
+    """``store.target`` in a scitex-cards config file is set but unusable.
+
+    Raised, never skipped: a host that WROTE a store into its config and gets
+    a different one because the value was malformed is the silent-fallback
+    shape this module exists to prevent.
+    """
+
+
+def config_store_target() -> str | None:
+    """The DSN ``{~,<project-root>}/.scitex/cards/config.json`` names, or ``None``.
+
+    WHY A FILE, NOT AN ENVIRONMENT VARIABLE (operator ruling, 2026-12-03:
+    "everything scitex-cards needs must live in {~,<project-root>}/.scitex/
+    cards/"). An environment variable is a rule every launcher has to
+    remember, and launchers forget: on scitex-compute-02 every Claude Code
+    session started from a shell older than the ``.bashrc`` export ran with no
+    ``SCITEX_STORE_DSN``, and ``scitex-cards update`` failed for every
+    subagent. A file is a fact the host states once, read by every process
+    whatever started it (systemd, cron, ``env -i``, an agent shell).
+
+    Layering is :func:`scitex_cards._config.load_config`'s: the user file
+    (``$SCITEX_DIR/cards/config.json``, default ``~/.scitex/cards``) is the
+    base, ``<git-root>/.scitex/cards/config.json`` overrides it. A value
+    shared with another package belongs in ONE file, symlinked into
+    ``.scitex/cards/`` -- never copied.
+
+    The value must be a PostgreSQL DSN WITHOUT a password; libpq reads the
+    password from ``~/.pgpass`` (or ``$PGPASSFILE``). A config file is read by
+    anything that can read the home directory and is easily shared, so a
+    password there is refused rather than used.
+
+    Raises
+    ------
+    StoreConfigInvalid
+        When ``store.target`` is set but is not a PostgreSQL DSN, or embeds a
+        password.
+    """
+    from ._config import store_config_target
+
+    value = store_config_target()
+    if value is None:
+        return None
+    if not is_postgres_url(value):
+        raise StoreConfigInvalid(
+            f"store.target in the scitex-cards config is not a PostgreSQL DSN "
+            f"(got {_describe(value)!r}). Expected the shape "
+            "postgresql://host:55432/scitex. Files read: "
+            + ", ".join(str(p) for p in _config_paths())
+        )
+    if _dsn_has_password(value):
+        raise StoreConfigInvalid(
+            "store.target in the scitex-cards config embeds a password. "
+            "Remove it from the DSN and put it in ~/.pgpass (libpq reads it "
+            "there). Files read: " + ", ".join(str(p) for p in _config_paths())
+        )
+    return value
+
+
+def _config_paths() -> list[Path]:
+    from ._config import config_paths
+
+    return config_paths()
+
+
+def _describe(value: str) -> str:
+    """A config value safe to echo: credentials stripped by the one renderer."""
+    from ._store_url import describe_store_target
+
+    return describe_store_target(value)
+
+
+def _dsn_has_password(dsn: str) -> bool:
+    """Whether a URL-form DSN carries a password (userinfo or query)."""
+    from urllib.parse import parse_qs, urlsplit
+
+    parts = urlsplit(dsn)
+    if parts.password:
+        return True
+    return "password" in {k.lower() for k in parse_qs(parts.query)}
+
+
 def resolve_store_target(explicit: str | Path | None = None) -> str:
     """The store target AS WRITTEN -- a path or a URL, never coerced.
 
-    An explicit function argument wins. Otherwise resolution is delegated to
-    the scitex-dev shared-store primitive, whose public configuration surface
-    is ``$SCITEX_STORE_DSN`` and whose backend is PostgreSQL. There is no
-    Cards-specific environment/config/file fallback.
+    Precedence, first answer wins:
+
+    1. an explicit function argument;
+    2. ``$SCITEX_STORE_DSN`` -- kept ONLY as an explicit override;
+    3. ``store.target`` in ``{~,<project-root>}/.scitex/cards/config.json``
+       (:func:`config_store_target`) -- where a host states its store;
+    4. the scitex-dev shared-store default (per-user local store, refused on
+       a host that manages a deployment node).
     """
     if explicit is not None:
         return str(explicit)
+    if os.environ.get(ENV_STORE_DSN):
+        return _host_store_dsn()
+    configured = config_store_target()
+    if configured is not None:
+        return configured
+    return _host_store_dsn()
 
-    # Ambient shared state has exactly one resolver.  Do not read an
-    # application-specific DSN here: scitex-dev owns host/store resolution,
-    # validates SCITEX_STORE_DSN as PostgreSQL, and supplies the fleet's 55432
-    # default when the variable is absent.  Keeping this call at the common
-    # door means cards, DMs, and inbox rows cannot quietly choose different
-    # databases.
+
+def _host_store_dsn() -> str:
+    # scitex-dev validates SCITEX_STORE_DSN as PostgreSQL and owns the default
+    # (scitex-dev#1111: per-user LOCAL store; a host managing a deployment
+    # node, ~/.scitex/pg, is refused instead).
     from scitex_dev.store import host_store
 
     from ._store_plugin import STORE_NAME
 
     return host_store(pkg=PKG_SHORT, name=STORE_NAME).dsn
+
+
+def resolve_plugin_target(plugin):
+    """WHERE a scitex-dev store plugin lives, as seen from scitex-cards.
+
+    The DM exchange ledger is a scitex-dev plugin and used to resolve through
+    ``scitex_dev.store.resolve_target`` directly -- which knows nothing of the
+    cards config file. Two resolvers in one process is how cards rows and
+    their ledger rows end up in different databases, so the ledger follows
+    the SAME chain as every card read: env override, then the cards config,
+    then the scitex-dev default.
+    """
+    from scitex_dev.store import StoreTarget, resolve_target
+
+    if not os.environ.get(ENV_STORE_DSN):
+        configured = config_store_target()
+        if configured is not None:
+            return StoreTarget.postgres(configured, pkg=plugin.pkg, name=plugin.name)
+    return resolve_target(plugin)
 
 
 def database_for(target: str | Path) -> str | Path:
@@ -240,11 +353,16 @@ def refuse_zero_config_default() -> NoReturn:
 def resolve_store_tier(explicit: str | Path | None = None) -> str:
     """WHICH TIER answers :func:`resolve_store_target` -- the missing signal.
 
-    Returns :data:`TIER_EXPLICIT` for a function argument and
-    :data:`TIER_SHARED` for the primitive-owned ambient target.
+    Returns :data:`TIER_EXPLICIT` for a function argument, :data:`TIER_ENV`
+    for ``$SCITEX_STORE_DSN``, :data:`TIER_CONFIG` for the cards config file
+    and :data:`TIER_SHARED` for the scitex-dev default.
     """
     if explicit is not None:
         return TIER_EXPLICIT
+    if os.environ.get(ENV_STORE_DSN):
+        return TIER_ENV
+    if config_store_target() is not None:
+        return TIER_CONFIG
     return TIER_SHARED
 
 
@@ -252,14 +370,19 @@ def require_configured_store_target(explicit: str | Path | None = None) -> str:
     """Require a server's store choice before using the shared resolver.
 
     A nonblank explicit target wins; otherwise a nonblank ``SCITEX_STORE_DSN``
-    is required. An explicitly blank target is refused rather than falling
-    through to an environment choice. The shared resolver still owns target
-    validation and preserves its default for ordinary non-server callers.
+    or ``store.target`` in the cards config is required. An explicitly blank
+    target is refused rather than falling through to an ambient choice. The
+    scitex-dev default is never a server's store selection.
     """
-    selected = str(explicit) if explicit is not None else os.environ.get(ENV_STORE_DSN, "")
+    selected = (
+        str(explicit) if explicit is not None else os.environ.get(ENV_STORE_DSN, "")
+    )
+    if explicit is None and not selected.strip():
+        selected = config_store_target() or ""
     if not selected.strip():
         raise StoreTargetNotConfigured(
-            "REFUSING to serve: choose an explicit store target or set a nonblank "
+            "REFUSING to serve: choose an explicit store target, set "
+            "store.target in ~/.scitex/cards/config.json, or set a nonblank "
             f"${ENV_STORE_DSN} before starting the board. "
             "The shared resolver's default is not a server store selection."
         )
