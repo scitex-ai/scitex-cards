@@ -30,6 +30,7 @@ probes) keep using it; callers that can address either backend take
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 from typing import NoReturn
 
@@ -141,7 +142,40 @@ def config_store_target() -> str | None:
             "Remove it from the DSN and put it in ~/.pgpass (libpq reads it "
             "there). Files read: " + ", ".join(str(p) for p in _config_paths())
         )
-    return value
+    return _with_config_role(value)
+
+
+def _with_config_role(dsn: str) -> str:
+    """Put ``store.role`` into ``dsn`` as its login role when nothing else names one.
+
+    A DSN's user beats ``$PGUSER`` in libpq, so a role written into the DSN
+    unconditionally would override every agent's own role. The fallback
+    therefore applies ONLY when ``$PGUSER`` is unset and the DSN names no user:
+    a bare shell gets the host CLI role, an agent keeps its own.
+    """
+    from urllib.parse import quote, urlsplit, urlunsplit
+
+    from ._config import store_config_role
+
+    role = store_config_role()
+    if role is None or os.environ.get("PGUSER"):
+        return dsn
+    parts = urlsplit(dsn)
+    if parts.username:
+        return dsn
+    if not _ROLE_RE.fullmatch(role):
+        raise StoreConfigInvalid(
+            f"store.role in the scitex-cards config is not a PostgreSQL role "
+            f"name (got {role!r}). Files read: "
+            + ", ".join(str(p) for p in _config_paths())
+        )
+    netloc = f"{quote(role, safe='')}@{parts.netloc}"
+    return urlunsplit(parts._replace(netloc=netloc))
+
+
+#: A plain role name: what libpq/PostgreSQL accept unquoted, plus '-' and '.'
+#: which the fleet's per-agent roles use (e.g. ``ywatanabe__TODO.md``).
+_ROLE_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]{0,62}")
 
 
 def _config_paths() -> list[Path]:

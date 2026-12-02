@@ -21,15 +21,21 @@ PROJECT_DSN = "postgresql://project-primary:55432/scitex"
 ENV_DSN = "postgresql://env-primary:55432/scitex"
 
 
-def _install(env, tmp_path, *, user=None, project=None):
-    """Write real config files; ``None`` leaves that layer absent. Unsets the env var."""
+def _install(env, tmp_path, *, user=None, project=None, role=None):
+    """Write real config files; ``None`` leaves that layer absent. Unsets the env var.
+
+    ``role`` goes into the USER file's ``store.role``.
+    """
     env.delete("SCITEX_STORE_DSN")
     user_root = tmp_path / "userscope"
     (user_root / PKG_SHORT).mkdir(parents=True, exist_ok=True)
     env.set("SCITEX_DIR", str(user_root))
     if user is not None:
+        store = {"target": user}
+        if role is not None:
+            store["role"] = role
         (user_root / PKG_SHORT / "config.json").write_text(
-            json.dumps({"store": {"target": user}}), encoding="utf-8"
+            json.dumps({"store": store}), encoding="utf-8"
         )
     repo = tmp_path / "repo"
     (repo / ".git").mkdir(parents=True, exist_ok=True)
@@ -215,6 +221,94 @@ def test_dm_ledger_keeps_env_override(tmp_path, env):
     target = _store_target.resolve_plugin_target(plugin_for(LEDGER_TABLE))
     # Assert
     assert target.dsn == ENV_DSN
+
+
+# === store.role: the login role for a shell with no $PGUSER =================
+
+
+def test_role_fills_the_dsn_when_pguser_is_unset(tmp_path, env):
+    # Arrange
+    _install(env, tmp_path, user=USER_DSN, role="host__cli")
+    env.delete("PGUSER")
+    # Act
+    target = _store_target.resolve_store_target()
+    # Assert
+    assert target == "postgresql://host__cli@user-primary:55432/scitex"
+
+
+def test_pguser_beats_the_configured_role(tmp_path, env):
+    # Arrange
+    _install(env, tmp_path, user=USER_DSN, role="host__cli")
+    env.set("PGUSER", "agent_role")
+    # Act
+    target = _store_target.resolve_store_target()
+    # Assert
+    assert target == USER_DSN
+
+
+def test_role_in_the_dsn_beats_the_configured_role(tmp_path, env):
+    # Arrange
+    dsn = "postgresql://named@user-primary:55432/scitex"
+    _install(env, tmp_path, user=dsn, role="host__cli")
+    env.delete("PGUSER")
+    # Act
+    target = _store_target.resolve_store_target()
+    # Assert
+    assert target == dsn
+
+
+def test_no_role_leaves_the_dsn_unchanged(tmp_path, env):
+    # Arrange
+    _install(env, tmp_path, user=USER_DSN)
+    env.delete("PGUSER")
+    # Act
+    target = _store_target.resolve_store_target()
+    # Assert
+    assert target == USER_DSN
+
+
+def test_role_with_dots_and_dashes_is_accepted(tmp_path, env):
+    # Arrange
+    _install(env, tmp_path, user=USER_DSN, role="ywatanabe__TODO.md")
+    env.delete("PGUSER")
+    # Act
+    target = _store_target.resolve_store_target()
+    # Assert
+    assert target == "postgresql://ywatanabe__TODO.md@user-primary:55432/scitex"
+
+
+def test_malformed_role_is_refused(tmp_path, env):
+    # Arrange
+    _install(env, tmp_path, user=USER_DSN, role="bad role@x")
+    env.delete("PGUSER")
+    # Act
+    exc = _refusal(_store_target.resolve_store_target)
+    # Assert
+    assert isinstance(exc, _store_target.StoreConfigInvalid)
+
+
+def test_role_does_not_touch_an_env_override(tmp_path, env):
+    # Arrange
+    _install(env, tmp_path, user=USER_DSN, role="host__cli")
+    env.delete("PGUSER")
+    env.set("SCITEX_STORE_DSN", ENV_DSN)
+    # Act
+    target = _store_target.resolve_store_target()
+    # Assert
+    assert target == ENV_DSN
+
+
+def test_dm_ledger_gets_the_configured_role(tmp_path, env):
+    # Arrange
+    from scitex_dev.status import LEDGER_TABLE
+    from scitex_dev.store import plugin_for
+
+    _install(env, tmp_path, user=USER_DSN, role="host__cli")
+    env.delete("PGUSER")
+    # Act
+    target = _store_target.resolve_plugin_target(plugin_for(LEDGER_TABLE))
+    # Assert
+    assert target.dsn == "postgresql://host__cli@user-primary:55432/scitex"
 
 
 # EOF
