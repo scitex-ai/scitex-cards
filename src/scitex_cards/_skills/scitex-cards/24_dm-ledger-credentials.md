@@ -11,8 +11,10 @@ tags: [scitex-cards-dm-ledger-credentials]
 
 A DM and its notification use the ordinary `store=` data target. It may be an
 explicit owned schema and does not select or authenticate the shared ledger.
-The exchange ledger resolves separately through `scitex_dev.store.resolve_target`
-for the builtin `status_exchanges` plugin. Only the separate internal trusted
+The exchange ledger resolves separately, for the builtin `status_exchanges`
+plugin, through `_store_target.resolve_plugin_target`: the same chain as cards
+(`$SCITEX_STORE_DSN`, then `.scitex/cards/config.json`, then
+`scitex_dev.store.resolve_target`). Only the separate internal trusted
 `ledger_store=` capability overlays user/password on that canonical target.
 All other parsed connection parameters must match, including host, port, database, schema/options and TLS
 settings. The authenticated server session role and database are checked before
