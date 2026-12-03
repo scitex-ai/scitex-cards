@@ -622,6 +622,7 @@ from ._store_mutate import (  # noqa: E402,F401  (re-export)
     add_task,
     update_task,
 )
+from ._store_note import append_note  # noqa: E402,F401  (re-export)
 from ._store_reassign import reassign_all  # noqa: E402,F401  (re-export)
 from ._store_relations import (  # noqa: E402,F401  (re-export)
     _set_list_member,
@@ -638,6 +639,7 @@ __all__ = [
     "TaskNotFoundError",
     "TaskValidationError",
     "add_task",
+    "append_note",
     "comment_task",
     "complete_task",
     "delete_task",
