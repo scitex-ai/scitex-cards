@@ -14,6 +14,7 @@ import click
 
 from .. import _store
 from .._store_enums import CLEARABLE_ENUM_FIELDS, UNCLEARABLE_ENUM_FIELDS
+from .._store_errors import RevisionConflictError
 from ._compat import spec_command_kwargs
 from ._write import (
     _BLOCKER_OR_CLEAR,
@@ -34,6 +35,8 @@ _ENUM_FIELDS: frozenset[str] = frozenset(
         summary="Mutate fields of an existing task by id.",
         description=(
             "Pass an empty string (e.g. --scope '') to CLEAR a field. "
+            "--note REPLACES the note; --append-note adds a timestamped "
+            "entry and keeps the history. "
             "--depends-on / --blocks REPLACE the list (repeat the flag "
             "per id; pass once with '' to clear; +/- delta semantics "
             "are a follow-up)."
@@ -161,7 +164,24 @@ _ENUM_FIELDS: frozenset[str] = frozenset(
 @click.option("--assignee", default=None, help="New assignee (use '' to clear).")
 @click.option("--priority", type=int, default=None)
 @click.option("--parent", default=None)
-@click.option("--note", default=None)
+@click.option(
+    "--note",
+    default=None,
+    help=(
+        "REPLACE the whole note (use '' to clear). To add to the note's "
+        "history instead, use --append-note."
+    ),
+)
+@click.option(
+    "--append-note",
+    "append_note",
+    default=None,
+    help=(
+        "APPEND '[YYYY-MM-DDTHH:MMZ] TEXT' to the note after a blank line, "
+        "keeping what is there (compare-and-set on the card's revision). "
+        "Cannot be combined with --note."
+    ),
+)
 @click.option("--repo", default=None)
 @click.option("--json", "as_json", is_flag=True)
 @click.option(
@@ -205,6 +225,7 @@ def update_cmd(
     priority,
     parent,
     note,
+    append_note,
     repo,
     as_json,
     dry_run,
@@ -281,20 +302,36 @@ def update_cmd(
         else:
             fields[key] = [v for v in multi if v != ""]
 
-    if not fields:
+    if append_note is not None and note is not None:
+        raise click.ClickException(
+            "--note REPLACES the note and --append-note ADDS to it; pass one"
+        )
+    if append_note is not None and not append_note.strip():
+        raise click.ClickException("--append-note needs non-empty text")
+    if not fields and append_note is None:
         raise click.ClickException(
             "no fields to update; pass at least one field flag (see --help)"
         )
 
     if dry_run:
-        click.echo(f"# dry-run: would update task_id={task_id!r} fields={fields!r}")
+        suffix = f" append_note={append_note!r}" if append_note is not None else ""
+        click.echo(
+            f"# dry-run: would update task_id={task_id!r} fields={fields!r}{suffix}"
+        )
         return
     try:
-        merged = _store.update_task(None, task_id, **fields)
+        if append_note is not None:
+            merged = _store.append_note(None, task_id, append_note, **fields)
+        else:
+            merged = _store.update_task(None, task_id, **fields)
     except _store.TaskNotFoundError as exc:
         raise click.ClickException(str(exc)) from None
     except _store.TaskValidationError as exc:
         raise click.ClickException(str(exc)) from None
+    except RevisionConflictError as exc:
+        raise click.ClickException(
+            f"{exc} -- the card kept changing under --append-note; retry"
+        ) from None
     _emit(
         merged,
         as_json=as_json,

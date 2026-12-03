@@ -21,7 +21,7 @@ scitex-cards --help-recursive    # flattened help for every subcommand
 | `scitex-cards export --format markdown [--detail title\|summary\|full] [--group-by status\|project\|assignee\|none] [--status X] [--project X] [--assignee X] [--scope X] [--hierarchy] [--output FILE --yes] [--dry-run]` | Deterministic Markdown task list; stdout by default. New file output requires `--yes`; `--dry-run` previews without reading the store or writing files. Existing destinations are refused. |
 | `scitex-cards board [--port N] [--tasks PATH] [--no-browser]` | Launch the read-only web board (needs the `[web]` extra). |
 | `scitex-cards add ID TITLE [--scope X] [--status X] [--assignee X] [--priority N] [--note ...] [--repo X] [--dry-run] [-y]` | Append a new task. |
-| `scitex-cards update TASK_ID [--title X] [--status X] [--scope X] [...] [--dry-run] [-y]` | Mutate fields of an existing task. |
+| `scitex-cards update TASK_ID [--title X] [--status X] [--scope X] [--append-note TEXT \| --note TEXT] [...] [--dry-run] [-y]` | Mutate fields of an existing task. `--append-note` adds a timestamped entry; `--note` replaces the whole note. |
 | `scitex-cards done TASK_ID [--by AGENT]` | Mark done + stamp `_log_meta.completed_{at,by}`. |
 | `scitex-cards show-summary [--scope X] [--assignee X] [--json]` | Counts by status / scope / assignee. |
 | `scitex-cards show-triage [--agent X \| --mine] [--n N] [--json]` | Read backlog candidates and expired cards without changing them. |
