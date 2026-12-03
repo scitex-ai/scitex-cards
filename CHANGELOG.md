@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.56.26] - 2026-12-03
+
+- Add `update --append-note TEXT` and `append_note()`: append a
+  `[YYYY-MM-DDTHH:MMZ] TEXT` entry to a card's note, keeping its history. The
+  read and write are a compare-and-set on the card's revision, retried on a lost
+  race, and other fields (e.g. `--status`) land in the same write. `--note`
+  still replaces the whole note; its help now says so, and combining the two
+  flags is refused. Logging progress with `--note` had silently wiped note
+  history on ~30 cards.
+
 ## [0.56.25] - 2026-12-03
 
 - Add optional `store.role` to `.scitex/cards/config.json`: the login role for
