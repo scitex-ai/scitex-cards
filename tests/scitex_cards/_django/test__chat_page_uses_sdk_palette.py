@@ -46,7 +46,14 @@ _HEX = re.compile(r"(?<![&\w])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
 #: same vacuous shape as one that reads its own docstring, just inverted.
 _BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
 
-_TEMPLATE = Path(views.__file__).parent / "templates" / "scitex_cards" / "chat.html"
+_TEMPLATES = Path(views.__file__).parent / "templates" / "scitex_cards"
+_TEMPLATE = _TEMPLATES / "chat.html"
+#: chat.html and the partials split out of it, which carry its styles.
+_SOURCES = (
+    _TEMPLATE,
+    _TEMPLATES / "_chat_menus_style.html",
+    _TEMPLATES / "_chat_menus.html",
+)
 
 
 def _css_lines(text: str) -> list[str]:
@@ -80,7 +87,7 @@ def rendered() -> str:
 
 def test_the_page_declares_no_hex_colour_of_its_own():
     # Arrange
-    source = _TEMPLATE.read_text(encoding="utf-8")
+    source = "\n".join(path.read_text(encoding="utf-8") for path in _SOURCES)
 
     # Act
     offenders = [ln.strip() for ln in _css_lines(source) if _HEX.search(ln)]

@@ -1,4 +1,4 @@
-{% load static %}{% comment %}
+{% load static scitex_static %}{% comment %}
 Shared page HEADER — the SDK title row, rendered by BOTH top-level pages
 (board_v3.html and chat.html), from this one file.
 
@@ -48,7 +48,13 @@ by it, and the SDK's own tag independently follows `app_scope`. See
 here: this partial renders on BOTH pages, so a top-level load would make an
 absent SDK library a hard TemplateSyntaxError on the operator's own board
 and DM.
+
+The SDK header stylesheet is linked HERE, like the SDK's own
+`project_app_header.html`, so every page that includes this partial gets the
+styled row (the project board and card pages link nothing else of the board).
+Pages that also link it in <head> load one URL twice; the browser dedupes it.
 {% endcomment %}
+<link rel="stylesheet" href="{% app_static 'scitex_sdk/ui/css/app/app-header.css' %}">
 <div data-stx-app-header
      data-app-title="{{ page_title }}"
      data-app-version="{{ scitex_cards_version|default:"?" }}"

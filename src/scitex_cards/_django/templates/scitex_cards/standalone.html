@@ -15,8 +15,20 @@
     <link rel="stylesheet"
           crossorigin
           href="{% static 'scitex_cards/assets/index.css' %}">
+    {% comment %}
+      The shared SDK header above the SPA names the app and its version, so the
+      SPA's own band (src/LeafHeader.tsx) keeps only its project filter and
+      timings here. Hiding the two duplicates in the page, not the bundle,
+      leaves the shipped bundle unchanged.
+    {% endcomment %}
+    <style>
+      #app-mount .stx-cards-leaf__title,
+      #app-mount .stx-cards-leaf__ver {
+        display: none;
+      }
+    </style>
 {% endblock %}
-{% block scitex_app_content %}<div id="app-mount" data-app-name="scitex-cards" data-app-version="{{ scitex_cards_version|default:'?' }}" data-embedded="false" data-cards-internal-chrome="{{ cards_internal_chrome_enabled|yesno:'true,false,false' }}"></div>{% endblock %}
+{% block scitex_app_content %}{% include "scitex_cards/_page_header.html" with page_title="SciTeX Cards" %}<div id="app-mount" data-app-name="scitex-cards" data-app-version="{{ scitex_cards_version|default:'?' }}" data-embedded="false" data-cards-internal-chrome="{{ cards_internal_chrome_enabled|yesno:'true,false,false' }}"></div>{% endblock %}
 {% block extra_js %}
     <script type="module"
             crossorigin
