@@ -50,7 +50,7 @@ _CHAT_HTML = (
     Path(views.__file__).resolve().parent
     / "templates"
     / "scitex_cards"
-    / "chat.html"
+    / "_chat_menus.html"
 )
 
 

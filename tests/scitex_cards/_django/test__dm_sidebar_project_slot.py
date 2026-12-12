@@ -26,9 +26,9 @@ shared-header suite).
 
 from __future__ import annotations
 
-from pathlib import Path
-from html.parser import HTMLParser
 import re
+from html.parser import HTMLParser
+from pathlib import Path
 
 import pytest
 
@@ -46,6 +46,12 @@ _CHAT = _TEMPLATES / "chat.html"
 _BOARD = _TEMPLATES / "board_v3.html"
 _HEADER = _TEMPLATES / "_page_header.html"
 _CHAT_JS = _STATIC / "chat" / "chat.js"
+
+
+def _chat_source() -> str:
+    """chat.html plus the menu partials it includes (_chat_menus*.html)."""
+    names = ("chat.html", "_chat_menus_style.html", "_chat_menus.html")
+    return "\n".join((_TEMPLATES / n).read_text(encoding="utf-8") for n in names)
 
 
 @pytest.fixture
@@ -70,7 +76,7 @@ def test_sidebar_carries_no_picker():
     # Arrange
     region = _nav_agents_region(_CHAT.read_text(encoding="utf-8"))
     # Act
-    clean = '_project_picker.html' not in region and 'dm-project' not in region
+    clean = "_project_picker.html" not in region and "dm-project" not in region
     # Assert
     assert clean
 
@@ -129,7 +135,7 @@ def test_agent_rows_offer_a_context_menu():
     would be a dead control — Hide/Unhide rides the existing visibility
     endpoint, the only row action with a backend."""
     # Arrange
-    template = _CHAT.read_text(encoding="utf-8")
+    template = _chat_source()
     script = (_STATIC / "chat" / "chat_menu.js").read_text(encoding="utf-8")
     # Act
     served = 'id="agent-menu"' in template
@@ -170,7 +176,7 @@ def test_agent_menu_serves_a_pin_item():
     in the template, not built at runtime, so the page can be asserted
     to actually serve it."""
     # Arrange
-    template = _CHAT.read_text(encoding="utf-8")
+    template = _chat_source()
     # Act
     served = 'id="am-pin"' in template
     # Assert
@@ -181,7 +187,7 @@ def test_agent_menu_is_hidden_until_opened():
     """The Hide/Pin menu must not render on page load (operator 2026-10-24:
     never show it by default) — it opens at the cursor on right-click."""
     # Arrange
-    template = _CHAT.read_text(encoding="utf-8")
+    template = _chat_source()
     # Act
     hidden = "#agent-menu { display: none; }" in template
     shown = "#agent-menu.open { display: block; }" in template
@@ -260,8 +266,9 @@ class _SdkFilterMounts(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "data-stx-filter-field" in attrs:
-            self.mounts.append((tag, attrs.get("data-filter-subject"),
-                                attrs.get("data-filter-id")))
+            self.mounts.append(
+                (tag, attrs.get("data-filter-subject"), attrs.get("data-filter-id"))
+            )
 
 
 def test_agent_filter_delegates_shortcut_chrome_to_the_shared_sdk(dm_html):
@@ -271,14 +278,18 @@ def test_agent_filter_delegates_shortcut_chrome_to_the_shared_sdk(dm_html):
     parser = _SdkFilterMounts()
     # Act
     parser.feed(region)
-    empty_mount = re.search(
-        r'<div\b[^>]*\bdata-stx-filter-field\b[^>]*>\s*</div>', region
-    ) is not None
-    handwritten_hint = 'agent-filter-kbd' in region
+    empty_mount = (
+        re.search(r"<div\b[^>]*\bdata-stx-filter-field\b[^>]*>\s*</div>", region)
+        is not None
+    )
+    handwritten_hint = "agent-filter-kbd" in region
     inline_hint = "Ctrl+K to focus" in region or "(Ctrl+K)" in region
     # Assert
     assert (parser.mounts, empty_mount, handwritten_hint, inline_hint) == (
-        [('div', 'agents', 'agent-filter')], True, False, False,
+        [("div", "agents", "agent-filter")],
+        True,
+        False,
+        False,
     )
 
 
