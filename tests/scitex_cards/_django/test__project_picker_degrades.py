@@ -301,7 +301,9 @@ def test_only_the_picker_partial_loads_the_sdk_tag_library():
     # Arrange
     sources = sorted(_TEMPLATES.rglob("*.html"))
     # Act
-    loading = sorted(p.name for p in sources if _LOADS_LIBRARY.search(p.read_text("utf-8")))
+    loading = sorted(
+        p.name for p in sources if _LOADS_LIBRARY.search(p.read_text("utf-8"))
+    )
     # Assert
     assert loading == [_PARTIAL]
 
@@ -329,13 +331,17 @@ def test_the_shared_header_reaches_the_picker_through_a_guarded_include():
 
 def test_the_project_board_reaches_the_sdk_picker_through_the_same_partial():
     """One partial, two callers — a second copy of the tag is a second thing to
-    remember to guard."""
+    remember to guard. The project board reaches it through the shared header
+    (``_page_header.html``), which is the guarded include."""
     # Arrange
     source = (_TEMPLATES / "project_board.html").read_text("utf-8")
     # Act
-    reaches = '{% include "scitex_cards/_project_picker.html"' in source
+    reaches = (
+        '{% include "scitex_cards/_page_header.html"' in source,
+        '{% include "scitex_cards/_project_picker.html"' in source,
+    )
     # Assert
-    assert reaches
+    assert reaches == (True, False)
 
 
 # --- absent library: the page renders, it does not 500 ---------------------
