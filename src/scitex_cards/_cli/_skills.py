@@ -25,6 +25,22 @@ def _skills_root():
     return Path(scitex_cards.__file__).parent / "_skills" / _SKILLS_PKG
 
 
+def _legacy_store():
+    """Pre-layout store, used only when scitex-dev has no layout installer."""
+    from pathlib import Path
+
+    return Path.home() / ".scitex" / "dev" / "skills"
+
+
+def _layout_installer():
+    """scitex-dev's layout installer, or None when scitex-dev predates it."""
+    try:
+        from scitex_dev.cli import install_package_skills
+    except ImportError:
+        return None
+    return install_package_skills
+
+
 def _list_skill_files(root):
     """All ``.md`` files under the skills root (recursive), excluding SKILL.md."""
     if not root.is_dir():
@@ -103,16 +119,21 @@ def skills_get_cmd(name: str, as_json: bool) -> None:
 @skills_grp.command(
     "install",
     **spec_command_kwargs(
-        summary="Symlink the bundled skills into ~/.scitex/dev/skills/scitex-cards/.",
+        summary="Install the bundled skills into ~/.scitex/skills/cards/public/.",
         description=(
-            "Symlinks by default (--no-link copies instead). "
-            "--claude-symlink also exposes the install at "
-            "~/.claude/skills/scitex/ for Claude Code consumers.",
+            "Without --dest, runs scitex-dev's layout install: the skills go "
+            "to ~/.scitex/skills/cards/public/ and each skill is linked into "
+            "~/.claude/skills/ and ~/.codex/skills/. A scitex-dev without the "
+            "layout falls back to the deprecated ~/.scitex/dev/skills/ store. "
+            "--dest symlinks (--no-link copies) the bundle into DEST; "
+            "--claude-symlink then also exposes DEST at ~/.claude/skills/scitex/.",
         ),
         examples=(
+            ("{prog} skills install", "Install into the skills layout."),
+            ("{prog} skills install --dry-run", "Preview; change nothing."),
             (
-                "{prog} skills install --claude-symlink",
-                "Install + link for Claude Code.",
+                "{prog} skills install --dest /tmp/skills --no-link",
+                "Flat copy into /tmp/skills/scitex-cards/.",
             ),
         ),
     ),
@@ -121,7 +142,8 @@ def skills_get_cmd(name: str, as_json: bool) -> None:
     "--dest",
     type=click.Path(),
     default=None,
-    help="Destination dir (default: ~/.scitex/dev/skills/).",
+    help="Flat destination dir instead of the default "
+    "~/.scitex/skills/cards/public/ layout.",
 )
 @click.option(
     "--no-link",
@@ -132,7 +154,7 @@ def skills_get_cmd(name: str, as_json: bool) -> None:
 @click.option(
     "--claude-symlink",
     is_flag=True,
-    help="Also expose at ~/.claude/skills/scitex/ for Claude Code consumers.",
+    help="With --dest: also expose DEST at ~/.claude/skills/scitex/.",
 )
 @click.option(
     "--dry-run",
@@ -152,7 +174,7 @@ def skills_install_cmd(
     dry_run: bool,
     yes: bool,
 ) -> None:
-    """Install this package's skills into a target directory (symlink by default)."""
+    """Install this package's skills into the skills layout (or --dest)."""
     import os
     import shutil
     from pathlib import Path
@@ -163,9 +185,11 @@ def skills_install_cmd(
         logger.error("no skills directory at %s", src)
         raise SystemExit(1)
 
-    base = (
-        Path(dest).expanduser() if dest else Path.home() / ".scitex" / "dev" / "skills"
-    )
+    install_layout = None if dest else _layout_installer()
+    if install_layout is not None:
+        raise SystemExit(install_layout(_SKILLS_PKG, no_link=no_link, dry_run=dry_run))
+
+    base = Path(dest).expanduser() if dest else _legacy_store()
     target = base / _SKILLS_PKG
 
     if dry_run:
