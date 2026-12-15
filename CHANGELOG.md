@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.56.27] - 2026-12-12
+
+- Every web page mounts the shared SciTeX app header (title, version, project
+  picker) as its top row, as the SDK app-header rule requires (#1188). The
+  project board and card pages use the shared header in place of their own
+  title band. The legacy SPA page gets the header above the board. On the DM
+  page, the agent-list button moves below the header.
+
 ## [0.56.26] - 2026-12-03
 
 - Add `update --append-note TEXT` and `append_note()`: append a

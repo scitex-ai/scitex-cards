@@ -31,7 +31,9 @@
   color: var(--pb-text);
 }
 
-/* One band, three slots: leaf identity, current project, picker. */
+/* The band BELOW the shared SDK header: current project plus, without a host
+ * provider, the standalone picker form. Title and version are the SDK
+ * header's (`_page_header.html`), not this band's. */
 .stx-cards-project__band {
   display: flex;
   flex-wrap: wrap;
@@ -40,21 +42,6 @@
   padding: 8px 14px;
   border-bottom: 1px solid var(--pb-border);
   background: var(--pb-panel);
-}
-
-.stx-cards-project__title {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-.stx-cards-project__ver {
-  padding: 1px 7px;
-  border: 1px solid var(--pb-border);
-  border-radius: 999px;
-  font-size: 0.72rem;
-  color: var(--pb-text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .stx-cards-project__current {

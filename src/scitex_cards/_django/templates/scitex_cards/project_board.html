@@ -26,15 +26,21 @@
 {% endblock %}
 
 {% block app_content %}
+{% comment %}
+  THE SHARED HEADER FIRST: the same SDK title row (title, version, project
+  picker) every Cards page renders, before anything else on the page (SDK
+  app-header contract, PS-SDK-APP-HEADER). This page's picker is project-scoped
+  and marks the board's project, so the include passes those values in place
+  of the user-scope defaults the board and DM pages use.
+{% endcomment %}
+{% include "scitex_cards/_page_header.html" with page_title="SciTeX Cards" cards_project_picker_available=host_picker_available cards_current_project_id=board.project app_scope="project" %}
 <main class="stx-cards-project"
       data-stx-page="project-board"
       data-stx-state="{{ board.state }}"
       data-stx-project="{{ board.project|default:'' }}"
       data-stx-project-count="{{ board.projects|length }}">
 
-  <header class="stx-cards-project__band">
-    <h1 class="stx-cards-project__title" data-stx-leaf-title>SciTeX Cards</h1>
-    <span class="stx-cards-project__ver" data-stx-leaf-version>v{{ scitex_cards_version }}</span>
+  <div class="stx-cards-project__band">
     <span class="stx-cards-project__current" data-stx-current-project>
       {% if board.project %}
         Project <code>{{ board.project }}</code>
@@ -43,9 +49,7 @@
       {% endif %}
     </span>
     <div class="stx-cards-project__picker" data-stx-picker>
-      {% if host_picker_available %}
-        {% include "scitex_cards/_project_picker.html" with current=board.project picker_scope="project" %}
-      {% elif board.projects %}
+      {% if not host_picker_available and board.projects %}
         <form method="get" action="{{ api_base|stx_path:"/projects" }}" data-stx-picker-form>
           <label class="stx-cards-project__current" for="stx-project-select">Project</label>
           <select id="stx-project-select" name="project" data-stx-picker-select>
@@ -58,7 +62,7 @@
         </form>
       {% endif %}
     </div>
-  </header>
+  </div>
 
   {% if board.state == "ready" or board.state == "filtered-empty" %}
   <form class="stx-cards-project__filters" method="get"
