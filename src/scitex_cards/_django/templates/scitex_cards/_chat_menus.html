@@ -1,0 +1,102 @@
+{% comment %}
+The DM page's context menus: message menu with the quick-reaction row,
+agent-row menu, reaction bar and forward picker. Split out of chat.html to
+keep it under the template line limit; included at the same position.
+Styles: _chat_menus_style.html.
+{% endcomment %}
+{% comment %}
+Markup is the SDK's contract, verbatim — do not "tidy" it:
+  * items MUST be <button>. The base CSS resets background/border and sets
+    font-family/text-align on the button, and a <div> also loses :disabled.
+  * __shortcut uses `margin-left: auto`, so it must be the LAST CHILD INSIDE
+    the item. Outside the item it will not right-align.
+  * use the real `disabled` attribute, not a class — base handles the hover
+    suppression off :disabled.
+Positioning/dismiss is wired below by hand; the SDK is shipping a
+`ts/app/context-menu` module (open-at-cursor, viewport clamping, outside-click
+/Escape/scroll dismissal, items-array API) and this markup is exactly what it
+emits, so swapping to it will not change this block.
+{% endcomment %}
+  <div id="msg-menu-wrap">
+{% comment %}
+The QUICK REACTION ROW, above the action list — the operator's sketch, and
+their reason for it: 「絵文字リアクションがすぐ打てると嬉しい」. A reaction was
+previously three taps (open menu -> React… -> emoji); here it is one, which is
+the whole point and the only reason this row exists.
+
+The emoji are NOT written here — chat_menu.js builds them from
+chat_actions.QUICK_REACTION_EMOJI and inserts them BEFORE the chevron. A copy in
+the template would be a second palette, free to drift from the Python one.
+
+The chevron IS the old "React…" item, moved into the row where the reference
+puts it: it opens #react-bar, the fuller picker over the whole palette. It keeps
+the id `mm-react` because it is the same affordance, and it lives in the
+template rather than in JS so the page can be asserted to actually SERVE it.
+`&#9662;` (▾) is a plain geometric glyph present in every system font — not an
+emoji, not an icon font, so it cannot fail to resolve over the tunnel.
+{% endcomment %}
+    <div id="react-quick" class="stx-app-context-menu" role="menu" aria-label="Quick reactions">
+      <button class="react-more" id="mm-react" type="button" role="menuitem" aria-label="More reactions">&#9662;</button>
+    </div>
+    <div id="msg-menu" class="stx-app-context-menu" role="menu">
+      <button class="stx-app-context-menu__item" id="mm-reply" role="menuitem">Reply</button>
+      <button class="stx-app-context-menu__item" id="mm-copy" role="menuitem">Copy</button>
+      <button class="stx-app-context-menu__item" id="mm-forward" role="menuitem">Forward&hellip;</button>
+      <button class="stx-app-context-menu__item" id="mm-select" role="menuitem">Select</button>
+    </div>
+  </div>
+{% comment %}
+AGENT-ROW menu (operator 2026-10-23: CRUD ops as right-click on the
+agent list). The message menu above owns message actions; this one
+owns ROW actions and lives beside it so the two never share items.
+Hide/Unhide rides the existing dm/visibility endpoint — the only row
+action with a backend. A menu needs a backing endpoint per item or it
+is a dead control: rename/delete/archive/mute have no DM endpoint
+(append-only store, no tombstone), so they are NOT offered — the menu
+is Hide/Unhide + Pin/Unpin + Mark as read + Copy name, and grows only
+when a backend lands. Mark-as-read reuses GET ?mark_read=1 on the
+thread route; Copy name is client-side (clipboard) and needs no
+endpoint.
+Like mm-* above, the item lives here so the page can be asserted to
+actually SERVE it.
+{% endcomment %}
+  <div id="agent-menu-wrap">
+    <div id="agent-menu" class="stx-app-context-menu" role="menu" aria-label="Conversation actions">
+      <button class="stx-app-context-menu__item" id="am-hide" role="menuitem">Hide</button>
+      <button class="stx-app-context-menu__item" id="am-pin" role="menuitem">Pin</button>
+      <button class="stx-app-context-menu__item" id="am-read" role="menuitem">Mark as read</button>
+      <button class="stx-app-context-menu__item" id="am-copy" role="menuitem">Copy name</button>
+    </div>
+  </div>
+{% comment %}
+DELIBERATELY ABSENT, and both absences are decisions rather than oversights:
+
+  Translate — the operator said 「translate はいらない」.
+
+  Pin — nothing in this codebase pins a DM. There is no pinned-message store,
+  no endpoint and no place to render one, so the item could only ever look
+  like it worked. A dead control is worse than a missing one.
+
+  Delete — the DM store is APPEND-ONLY by operator ruling
+  (「一度書いたものは消えない」); `_threads` has no delete and
+  `_reactions._save_events_unlocked` REFUSES a write that shrinks the log.
+  Deleting a message honestly means an append-only tombstone event log plus an
+  endpoint plus a fold plus a render — a feature, not a menu item — so it is
+  carded rather than faked. A red "Delete" that leaves the message on screen
+  after the next 5s poll is the worst of the three options.
+{% endcomment %}
+{% comment %}
+Reaction bar and forward picker — both second-level panels the context menu
+opens in place of itself, so only one thing is ever on screen.
+
+The emoji are NOT written here. chat_actions.js owns the palette and
+chat_menu.js builds the buttons from it, which is what keeps the set the picker
+offers identical to the set the Python side documents — a hardcoded row here
+would be a second copy, free to drift.
+
+Empty on purpose; both are populated at runtime (the forward list from the
+agent list chat.js already polls, so the picker cannot disagree with the drawer
+about who exists).
+{% endcomment %}
+  <div id="react-bar" class="stx-app-context-menu" role="menu" aria-label="React"></div>
+  <div id="forward-menu" class="stx-app-context-menu" role="menu" aria-label="Forward to"></div>
