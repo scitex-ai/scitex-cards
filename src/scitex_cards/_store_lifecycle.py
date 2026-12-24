@@ -76,6 +76,7 @@ def complete_task(
     task_id: str | None = None,
     *,
     by: str | None = None,
+    pr_url: str | None = None,
     entry_points=None,  # hook-bypass: line-limit
 ) -> dict:
     """Mark ``task_id`` as ``done`` and stamp ``_log_meta.completed_{at,by}``.
@@ -84,6 +85,10 @@ def complete_task(
     ``done`` task is a no-op (timestamps stay frozen from the first
     completion). Pass ``by=`` to override the
     ``$SCITEX_CARDS_AGENT_ID`` → ``$USER`` → ``"unknown"`` precedence chain.
+
+    ``pr_url`` is stored on the card in the SAME write as the completion, so
+    a failure never leaves a done card without its link. On a card that is
+    already ``done`` only the link is written; the stamp stays frozen.
 
     Returns the (post-mutation) task mapping.
 
@@ -111,8 +116,16 @@ def complete_task(
                 if task.get("status") == "done":
                     # Idempotent: don't refresh the stamp, just return.
                     # No unblock emit — re-completing changed nothing.
+                    if pr_url is not None and task.get("pr_url") != pr_url:
+                        task["pr_url"] = pr_url
+                        touch_last_activity(task, _utc_now_iso())
+                        _save_doc_unlocked(
+                            doc, resolved, tasks=tasks, touched_ids=[task_id]
+                        )
                     return dict(task)
                 task["status"] = "done"
+                if pr_url is not None:
+                    task["pr_url"] = pr_url
                 # CLEAR THE GATE WITH THE STATUS, or the document we are about
                 # to save is INVALID and _validate_tasks refuses the whole save.
                 #

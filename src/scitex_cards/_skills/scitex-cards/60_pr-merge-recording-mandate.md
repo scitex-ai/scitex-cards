@@ -46,8 +46,8 @@ That single call writes:
 - `last_activity: <now>`
 - `_log_meta.completed_at` + `_log_meta.completed_by` (atomic stamp)
 
-…in one flock-safe transaction (`_store.complete_task` + the field
-write through `update_task` share the same lock — see `_store.py`).
+…in one write (`_store.complete_task`), so a failure never leaves a done
+card without its link. On a card that is already done, only the link is added.
 The reconciliation pass v2+ uses `pr_url` as Criterion A — your card
 is closed-on-evidence the next time the pass runs, NOT closed-by-luck.
 

@@ -693,6 +693,56 @@ def test_done_by_overrides_env_on_disk(env, postgres_dsn):
     assert on_disk["_log_meta"]["completed_by"] == "agent:explicit"
 
 
+_PR = "https://github.com/scitex-ai/scitex-cards/pull/1"
+
+
+def test_done_with_pr_url_stores_the_link_and_the_status(postgres_dsn):
+    # Arrange
+    runner = CliRunner()
+    runner.invoke(main, ["add", "--assignee", "agent:test-suite", "a", "A"])
+    # Act
+    runner.invoke(main, ["done", "a", "--pr-url", _PR])
+    on_disk = _model.load_tasks(_store_path())[0]
+    # Assert
+    assert (on_disk["status"], on_disk.get("pr_url")) == ("done", _PR)
+
+
+def test_second_done_with_pr_url_adds_the_link_and_keeps_the_stamp(postgres_dsn):
+    # Arrange
+    runner = CliRunner()
+    runner.invoke(main, ["add", "--assignee", "agent:test-suite", "a", "A"])
+    runner.invoke(main, ["done", "a", "--by", "agent:first"])
+    stamp = _model.load_tasks(_store_path())[0]["_log_meta"]
+    # Act
+    runner.invoke(main, ["done", "a", "--by", "agent:second", "--pr-url", _PR])
+    on_disk = _model.load_tasks(_store_path())[0]
+    # Assert
+    assert (on_disk["_log_meta"], on_disk.get("pr_url")) == (stamp, _PR)
+
+
+def test_done_without_pr_url_keeps_an_existing_link(postgres_dsn):
+    # Arrange
+    runner = CliRunner()
+    runner.invoke(main, ["add", "--assignee", "agent:test-suite", "a", "A"])
+    runner.invoke(main, ["update", "a", "--pr-url", _PR])
+    # Act
+    runner.invoke(main, ["done", "a"])
+    on_disk = _model.load_tasks(_store_path())[0]
+    # Assert
+    assert on_disk.get("pr_url") == _PR
+
+
+def test_done_with_an_empty_pr_url_leaves_the_card_open(postgres_dsn):
+    # Arrange: `--pr-url "$URL"` with an unset variable.
+    runner = CliRunner()
+    runner.invoke(main, ["add", "--assignee", "agent:test-suite", "a", "A"])
+    # Act
+    result = runner.invoke(main, ["done", "a", "--pr-url", ""])
+    on_disk = _model.load_tasks(_store_path())[0]
+    # Assert
+    assert (result.exit_code, on_disk["status"] == "done") == (2, False)
+
+
 # --------------------------------------------------------------------------- #
 # list (extended w/ filters)                                                  #
 # --------------------------------------------------------------------------- #
