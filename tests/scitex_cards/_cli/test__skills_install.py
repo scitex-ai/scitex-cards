@@ -69,6 +69,15 @@ class TestInstallDefault:
         # Assert
         assert link.resolve() == home / ".scitex/skills/cards/public" / _SKILLS_PKG
 
+    @pytest.mark.skipif(not HAS_LAYOUT, reason="scitex-dev predates the layout")
+    def test_default_install_links_the_agents_hub(self, home):
+        # Arrange
+        link = home / ".agents" / "skills" / _SKILLS_PKG
+        # Act
+        CliRunner().invoke(main, ["skills", "install", "--no-link"])
+        # Assert
+        assert link.resolve() == home / ".scitex/skills/cards/public" / _SKILLS_PKG
+
     @pytest.mark.skipif(HAS_LAYOUT, reason="fallback only runs on an older scitex-dev")
     def test_default_install_falls_back_to_old_store(self, home):
         # Arrange

@@ -123,8 +123,10 @@ def skills_get_cmd(name: str, as_json: bool) -> None:
         description=(
             "Without --dest, runs scitex-dev's layout install: the skills go "
             "to ~/.scitex/skills/cards/public/ and each skill is linked into "
-            "~/.claude/skills/ and ~/.codex/skills/. A scitex-dev without the "
-            "layout falls back to the deprecated ~/.scitex/dev/skills/ store. "
+            "~/.agents/skills/, which Codex reads. ~/.claude/skills/ links to "
+            "that, and old links in ~/.codex/skills/ are removed. A scitex-dev "
+            "without the layout falls back to the deprecated "
+            "~/.scitex/dev/skills/ store. "
             "--dest symlinks (--no-link copies) the bundle into DEST; "
             "--claude-symlink then also exposes DEST at ~/.claude/skills/scitex/.",
         ),

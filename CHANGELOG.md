@@ -14,6 +14,11 @@
 - `watch --push` wakes agents again. The message had no text, so the agent
   refused it and stayed asleep. It now carries one line of plain text with the
   card, its title and what changed. (#1129)
+- `skills install` wrote to the old folder `~/.scitex/dev/skills/`, so the
+  current skills folder stayed out of date. It now installs into
+  `~/.scitex/skills/cards/public/` and links the skills into `~/.agents/skills/`
+  (Codex reads it) and `~/.claude/skills/`. `--dest` still writes to a folder of
+  your choice. (#1181)
 
 ## [0.56.27] - 2026-12-12
 
