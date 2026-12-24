@@ -13,6 +13,8 @@
   for an operator decision, a compute resource or another agent. (#1177)
 - The health check no longer lists deleted cards with a wrong completion time.
   Its hint named a command that cannot change a deleted card.
+- The throughput numbers and the time view leave out deleted cards. A deleted
+  card that still had a completion time was counted as finished work.
 - `watch --push` wakes agents again. The message had no text, so the agent
   refused it and stayed asleep. It now carries one line of plain text with the
   card, its title and what changed. (#1129)

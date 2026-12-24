@@ -64,8 +64,8 @@ card.update_task(
 ```
 
 `update_task` writes both fields atomically under the same lock.
-Equivalent to `done <id> --pr-url <URL>`; pick the wire that's
-ergonomic at your call site.
+Unlike `done <id> --pr-url <URL>` it writes no completion time, so the
+throughput numbers miss the card. Prefer the command where you can.
 
 ## MCP equivalent
 

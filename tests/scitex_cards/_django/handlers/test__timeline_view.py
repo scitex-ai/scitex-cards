@@ -467,3 +467,21 @@ def test_build_payload_dedupes_edges():
     # Assert
     edges = [e for e in payload["edges"] if e["kind"] == "depends_on"]
     assert len(edges) == 1
+
+
+def test_build_payload_leaves_out_a_deleted_card():
+    # Arrange: an old delete left the completion time in place.
+    now = _dt.datetime(2026, 6, 14, 12, 0, tzinfo=_dt.timezone.utc)
+    deleted = {
+        "id": "gone",
+        "status": "cancelled",
+        "created_at": "2026-06-14T11:00:00+00:00",
+        "_log_meta": {
+            "completed_at": "2026-06-14T11:30:00+00:00",
+            "deleted_at": "2026-06-14T11:40:00+00:00",
+        },
+    }
+    # Act
+    payload = _build_payload([deleted], window_hours=24.0, lane_by="agent", now=now)
+    # Assert
+    assert payload["events"] == []
