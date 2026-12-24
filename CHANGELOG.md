@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Keep mobile navigation compact, size the Cards app to its host content frame,
+  and let the stacked Board/Details region scroll. Preserve the existing
+  Details button, rail and keyboard expansion without click-bubbling reversal.
 - A card that is not done no longer counts as finished work. Deleting a done
   card left its completion time in place, and a card that already had a wrong
   completion time could not be corrected. Now a delete removes the time, and any
