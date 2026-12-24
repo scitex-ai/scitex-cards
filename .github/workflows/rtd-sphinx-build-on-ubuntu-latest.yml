@@ -18,11 +18,14 @@ on:
 permissions:
   contents: read
 
+# WHERE THE CHECKS RUN: the organization variable CI_CHECKS_RUNS_ON, set only for
+# public repositories, names GitHub's own machines (the operator, 25 December 2026).
+# Without it they follow CI_RUNS_ON, our pool. Releases keep CI_RUNS_ON.
 jobs:
   rtd-sphinx-build-central:
     uses: scitex-ai/.github/.github/workflows/rtd-sphinx-build.yml@8c646081e9f1352077d3d8674052cce7ec75a1b7
     with:
-      runs_on: ${{ vars.CI_RUNS_ON || '["ubuntu-latest"]' }}
+      runs_on: ${{ vars.CI_CHECKS_RUNS_ON || vars.CI_RUNS_ON || '["ubuntu-latest"]' }}
       docs_dir: docs/sphinx
       python_version: '3.12'
       required: true
