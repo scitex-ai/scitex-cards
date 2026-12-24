@@ -370,7 +370,10 @@ def add_cmd(
             "for success and `close --reason` for non-success). Idempotent: "
             "re-doneing a `done` task keeps the original stamp."
         ),
-        examples=(('{prog} done my-task --by "$SCITEX_CARDS_AGENT_ID"', ""),),
+        examples=(
+            ("{prog} done my-task --pr-url https://github.com/o/r/pull/1", ""),
+            ('{prog} done my-task --by "$SCITEX_CARDS_AGENT_ID"', ""),
+        ),
     ),
 )
 @click.argument("task_id")
@@ -379,11 +382,19 @@ def add_cmd(
     default=None,
     help="Override completed_by (default: $SCITEX_CARDS_AGENT_ID, then $USER).",
 )
+@click.option(
+    "--pr-url",
+    "pr_url",
+    default=None,
+    help="Link of the merged pull request, stored together with the completion.",
+)
 @click.option("--json", "as_json", is_flag=True)
-def done_cmd(task_id, by, as_json) -> None:
+def done_cmd(task_id, by, pr_url, as_json) -> None:
     """Set status=done and stamp the completion meta."""
+    if pr_url is not None and not pr_url.strip():
+        raise click.BadParameter("the link is empty", param_hint="--pr-url")
     try:
-        done = _store.complete_task(None, task_id, by=by)
+        done = _store.complete_task(None, task_id, by=by, pr_url=pr_url)
     except _store.TaskNotFoundError as exc:
         raise click.ClickException(str(exc)) from None
     stamp = done.get("_log_meta", {}).get("completed_at", "?")

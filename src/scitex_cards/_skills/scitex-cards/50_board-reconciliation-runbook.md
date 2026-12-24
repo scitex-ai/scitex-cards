@@ -55,18 +55,18 @@ Useful flags:
 
 ```sh
 # Preferred (records the lineage):
-scitex-cards update <task-id> --status done --pr-url https://github.com/<org>/<repo>/pull/<n>
+scitex-cards done <task-id> --pr-url https://github.com/<org>/<repo>/pull/<n>
 
 # Optional but useful (mark who completed it):
-scitex-cards update <task-id> --status done --pr-url <url> --agent <your-agent-id>
+scitex-cards done <task-id> --pr-url <url> --by <your-agent-id>
 
-# Shorthand that stamps _log_meta.completed_{at,by}:
+# Without a link (`update --status done` writes no completion time; `done` does):
 scitex-cards done <task-id> [--by <author>]
 # (Use this when there's no PR — e.g. data tidy-up, doc fix in a sibling system.
 #  Add a comment with context.)
 ```
 
-Heuristic: if the card describes a deliverable that landed in a PR, **always use `update --status done --pr-url ...`**, not bare `done`. The `pr_url` field is what makes the board's "85 merges / 56 marked done" gap auditable.
+Heuristic: if the card describes a deliverable that landed in a PR, **always use `done <id> --pr-url ...`**, not bare `done`. The `pr_url` field is what makes the board's "85 merges / 56 marked done" gap auditable.
 
 ---
 
@@ -121,7 +121,7 @@ A complete sweep for ONE agent looks like:
 scitex-cards list-tasks --assignee $SCITEX_CARDS_AGENT_ID --json > /tmp/my-cards-before.json
 
 # 1) For every recently-merged PR you owned: mark its card done with the PR pointer.
-scitex-cards update <card-id> --status done --pr-url <pr-url>
+scitex-cards done <card-id> --pr-url <pr-url>
 
 # 2) For every deferred card that's obsolete / superseded / no-longer-relevant:
 scitex-cards close <card-id> --reason "<short why>"
@@ -165,7 +165,7 @@ A future PR will wrap the generator in a `scitex-cards list-stale [--days 14]` C
 ```
 LIST MY CARDS         scitex-cards list-tasks --assignee <me> --status deferred
 LIST BY PACKAGE       scitex-cards list-tasks --project <pkg> --status deferred
-MARK DONE + PR        scitex-cards update <id> --status done --pr-url <url>
+MARK DONE + PR        scitex-cards done <id> --pr-url <url>
 CLOSE WITH REASON     scitex-cards close <id> --reason "<short why>"
 ADD COMMENT           scitex-cards comment <id> "<text>"
 DRY-RUN ANY MUTATION  add --dry-run before the real call
