@@ -32,6 +32,7 @@ import pytest
 from scitex_cards._wake_watcher import (
     DEFAULT_INTERVAL_S,
     MIN_INTERVAL_FLOOR_S,
+    WakeRecord,
     WatcherState,
     _recipients,
     acquire_single_instance_lock,
@@ -736,6 +737,24 @@ class TestNoChangeTick:
         out = run_watcher_once(store, state, post=False, min_wake_interval_s=0.0)
         # Assert
         assert [w.task_id for w in out] == ["b"]
+
+
+class TestToPayloadText:
+    """The receiving /v1/turn answers 400 to a wake without ``text``."""
+
+    def test_payload_text_names_the_card_and_the_change(self):
+        # Arrange
+        record = WakeRecord(
+            agent="scitex-agent-container",
+            trigger_kind="comment",
+            task_id="sac-1",
+            task_title="Fix the header",
+            summary="operator commented: ship it",
+        )
+        # Act
+        text = record.to_payload(store_path="/scitex-cards/tasks.yaml").get("text")
+        # Assert
+        assert text == "[sac-1] Fix the header (comment): operator commented: ship it"
 
 
 # EOF

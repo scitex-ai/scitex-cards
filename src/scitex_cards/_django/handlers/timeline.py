@@ -62,6 +62,8 @@ import datetime as _dt
 
 from django.http import HttpRequest, HttpResponse, JsonResponse
 
+from ..._task import _is_tombstoned
+
 # ---------------------------------------------------------------------------
 # Defaults — operator-stated floor.
 # ---------------------------------------------------------------------------
@@ -229,6 +231,9 @@ def _build_payload(
     cur = now or _dt.datetime.now(tz=_dt.timezone.utc)
     window_start = cur - _dt.timedelta(hours=window_hours)
     window_end = cur
+
+    # An old delete left the completion time in place; such a card is gone.
+    tasks = [t for t in tasks if not _is_tombstoned(t)]
 
     events: list[dict] = []
     event_ids: set[str] = set()

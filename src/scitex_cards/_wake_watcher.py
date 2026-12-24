@@ -20,8 +20,11 @@ emit the same shape::
       "task_id":      "<id>",
       "task_title":   "<title>",
       "summary":      "<short human-readable change description>",
-      "store_path":   "/scitex-cards/tasks.yaml"
+      "store_path":   "/scitex-cards/tasks.yaml",
+      "text":         "[<id>] <title> (<kind>): <summary>"
     }
+
+``text`` is required: the receiving ``/v1/turn`` answers 400 without it.
 
 The agent's harness (e.g. claude-code container) handles the rest:
 runs ``scitex-cards next --mine --json``, picks the top task, works it,
@@ -178,6 +181,9 @@ class WakeRecord:
             "task_title": self.task_title,
             "summary": self.summary,
             "store_path": store_path,
+            # Plain text: another agent's comment must not run a slash command.
+            "text": f"[{self.task_id}] {self.task_title} "
+            f"({self.trigger_kind}): {self.summary}",
         }
 
 
