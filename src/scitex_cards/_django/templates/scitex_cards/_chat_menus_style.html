@@ -1,0 +1,101 @@
+{% comment %}
+Context-menu, selection-mode and reaction-chip styles of the DM page
+(chat.html). Split out of chat.html to keep it under the template line
+limit; included from its extra_css block, at the same position.
+{% endcomment %}
+<style>
+  /* Positioning only — every visual rule comes from base. */
+  #msg-menu-wrap, #react-bar, #forward-menu { position: fixed; display: none; z-index: 40; }
+  /* Agent-row menu: hidden until opened, like the message menu above.
+     (Without this the Hide/Pin menu renders in flow on page load —
+     operator 2026-10-24: never show it by default.) The JS toggles
+     .open on #agent-menu itself and positions it inline at the cursor. */
+  #agent-menu { display: none; }
+  #agent-menu.open { display: block; }
+  #forward-menu.open { display: block; }
+  /* The wrap is the operator's sketch made literal: the quick reaction ROW,
+     then the action LIST beneath it, opening and closing as one thing. Only
+     the wrap is positioned — the two panels inside it are in normal flow, so
+     the row can never drift away from the menu it belongs to. */
+  #msg-menu-wrap.open { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* THE RESET THAT MAKES THE STACK WORK — do not delete it as redundant.
+     The SDK's context-menu.css puts `position: fixed` on the CLASS itself,
+     not on a positioned variant. Both panels inside the wrap carry that class,
+     so without this they leave the flex column entirely and render on top of
+     each other: the reaction row would sit over the action list rather than
+     above it. The row/list layout is a page concern, so the page reclaims the
+     positioning; every VISUAL rule still comes from base. */
+  #msg-menu-wrap > .stx-app-context-menu { position: static; }
+  /* The emoji panels are the ones that are a ROW, not a list. */
+  #react-bar.open { display: flex; gap: 2px; padding: 4px; }
+  #react-quick { display: flex; gap: 2px; padding: 4px; }
+  /* 44px is the smallest reliably tappable target on a phone, and this feature
+     exists for a phone. `manipulation` drops the ~300ms double-tap-zoom wait,
+     so a reaction registers immediately rather than feeling broken. */
+  #react-bar .react-emoji, #react-quick .react-emoji, #react-quick .react-more {
+    min-width: 44px; height: 44px; font-size: 1.35rem; line-height: 1;
+    background: none; border: 0; border-radius: 8px; cursor: pointer;
+    touch-action: manipulation; color: inherit;
+  }
+  #react-bar .react-emoji:hover, #react-quick .react-emoji:hover { background: var(--panel-2); }
+  /* The chevron is an affordance, not a reaction: dimmer, narrower, and set
+     off by a rule so the row does not read as seven equal choices. */
+  #react-quick .react-more {
+    min-width: 32px; font-size: 0.9rem; color: var(--dim);
+    border-left: 1px solid var(--line); border-radius: 0 8px 8px 0;
+  }
+  #react-quick .react-more:hover { background: var(--panel-2); color: var(--text); }
+
+  /* ---- selection mode ---- */
+  #select-bar {
+    display: none; align-items: center; gap: 8px; flex: 0 0 auto;
+    padding: 6px 14px; background: var(--panel-2);
+    border-bottom: 1px solid var(--line); font-size: 0.8rem;
+  }
+  #select-bar.open { display: flex; }
+  #select-bar #sb-count { color: var(--dim); margin-right: auto; font-variant-numeric: tabular-nums; }
+  #select-bar button {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 7px; padding: 5px 12px; font: inherit; font-size: 0.8rem;
+    cursor: pointer; touch-action: manipulation;
+  }
+  #select-bar button:hover { border-color: var(--accent); }
+  #select-bar button:disabled { opacity: 0.45; cursor: default; }
+  #select-bar #sb-cancel { color: var(--dim); }
+  /* In selection mode a tap SELECTS rather than doing what a tap normally does,
+     so the pointer has to say so — and text selection has to stop fighting it,
+     which is what drags a caret across three bubbles on a desktop. */
+  #messages.selecting .msg { cursor: pointer; user-select: none; }
+  #messages.selecting .msg .bubble { outline: 1px solid transparent; }
+  /* The selected state rides the accent OUTLINE rather than a fill: a fill
+     would have to differ from both bubble colours, and the operator-side and
+     agent-side bubbles are already two different colours. */
+  #messages.selecting .msg.selected .bubble {
+    outline: 2px solid var(--accent-2); background: var(--bubble-op);
+  }
+  /* A long agent list must not run off the bottom of a phone screen. */
+  #forward-menu { max-height: 60vh; overflow-y: auto; }
+  #forward-menu .forward-empty {
+    padding: 8px 12px; font-size: 0.78rem; color: var(--dim); white-space: nowrap;
+  }
+
+  /* ---- reaction chips ---- */
+  /* Under the bubble, inside the message column, so a reaction reads as part
+     of the message rather than as a separate event — the same placement rule
+     the attachments already follow. */
+  .msg .reactions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; padding: 0 2px; }
+  .msg .reactions .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 11px; padding: 1px 7px; cursor: pointer;
+    color: var(--text); font: inherit; font-size: 0.72rem; line-height: 1.5;
+    touch-action: manipulation;
+  }
+  .msg .reactions .chip:hover { border-color: var(--accent); }
+  /* The viewer's own reaction is outlined, not just coloured: "have I already
+     reacted?" must be answerable without comparing two shades. */
+  .msg .reactions .chip.mine { border-color: var(--accent-2); background: var(--bubble-op); }
+  .msg .reactions .chip-emoji { font-size: 0.85rem; }
+  .msg .reactions .chip-count { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .msg .reactions .chip.mine .chip-count { color: var(--text); }
+</style>

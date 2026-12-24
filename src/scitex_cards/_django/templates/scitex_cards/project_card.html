@@ -22,21 +22,24 @@
 {% endblock %}
 
 {% block app_content %}
+{% comment %}
+  THE SHARED HEADER FIRST, as on the project board: the SDK title row with the
+  project picker marking this card's project, before anything else on the page.
+{% endcomment %}
+{% include "scitex_cards/_page_header.html" with page_title="SciTeX Cards" cards_current_project_id=board.project app_scope="project" %}
 <main class="stx-cards-project"
       data-stx-page="project-card"
       data-stx-state="{{ board.state }}"
       data-stx-card="{{ card_id }}">
 
-  <header class="stx-cards-project__band">
-    <h1 class="stx-cards-project__title" data-stx-leaf-title>SciTeX Cards</h1>
-    <span class="stx-cards-project__ver" data-stx-leaf-version>v{{ scitex_cards_version }}</span>
+  <div class="stx-cards-project__band">
     <span class="stx-cards-project__current" data-stx-card-project>
       Project <code>{{ board.project|default:"—" }}</code>
     </span>
     <a class="stx-cards-project__clear"
        href="{{ api_base|stx_path:"/projects" }}?project={{ board.project|urlencode }}"
        data-stx-back-to-board>Back to the board</a>
-  </header>
+  </div>
 
   <section class="stx-cards-project__body" aria-live="polite">
 

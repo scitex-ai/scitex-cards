@@ -1,17 +1,11 @@
 ---
 name: scitex-cards
 description: |
-  [WHAT] Canonical task store with pluggable adapters — validate
-  task rows (id/title/status + depends_on/blocks/priority/parent) and
-  render them as a mermaid dependency graph (PNG), a read-only React-Flow web
-  board, or a plain task listing.
-  [WHEN] **Use scitex-cards for EVERY durable / cross-session / cross-agent
-  card.** When the user wants to "track tasks as a dependency graph",
-  "render my card as a diagram", "show what blocks what", "list my
-  tasks", or "launch the card board" — AND any time YOU are
-  about to write a private CARD / FUTURE / notes file in your repo's
-  `GITIGNORED/` for something that should persist or be operator- or
-  peer-visible.
+  [WHAT] PostgreSQL task store with dependency validation, Mermaid graphs,
+  a web board and task listings.
+  [WHEN] Use for EVERY durable, cross-session or cross-agent card: task
+  tracking, dependencies, diagrams and the board. Before writing private
+  task notes in GITIGNORED, record durable or peer-visible work here.
   [HOW] `import scitex_cards as card` for the Python API; `scitex-cards --help`
   for the CLI; **or the MCP tools** (`add_task`, `update_task`,
   `comment_task`, `list_tasks` — see [05_mcp-tools.md](05_mcp-tools.md)) —
@@ -28,12 +22,13 @@ interfaces:
 
 # scitex-cards
 
-A canonical task store with pluggable adapters. One `tasks` table is the
-single source of truth; adapters render or import it. Store identity is
-`$SCITEX_STORE_DSN`, and the deployment picks the BACKEND — never assume
-one. Run `scitex-cards resolve-store` to see what this process resolved.
-No zero-config default: an unconfigured target REFUSES rather than
-inventing a file.
+PostgreSQL's `tasks` table is authoritative; YAML exports are interchange data.
+Name the database in `~/.scitex/cards/config.json` (`store.target`, a DSN
+without password; libpq reads `~/.pgpass`). The project's `.scitex/cards/`
+overrides it; `$SCITEX_STORE_DSN` overrides both (see 20_env-vars).
+`scitex-cards resolve-store` inspects the target.
+Installation does not provision a database. Resolution and file-target checks:
+`tests/scitex_cards/test__store_target.py` and `test__store_url.py`.
 
 ## ⚑ THE THREE MANDATES
 
@@ -80,7 +75,7 @@ work queue — the 7-step wake loop is in 32.
 
 **Core (01–09)**
 - [01_installation.md](01_installation.md) — install + import check
-- [02_quick-start.md](02_quick-start.md) — load → build_mermaid → render
+- [02_quick-start.md](02_quick-start.md) — read PostgreSQL cards and render their graph
 - [03_python-api.md](03_python-api.md) — public callables + schema
 - [04_cli-reference.md](04_cli-reference.md) — `scitex-cards` subcommands
 - [05_mcp-tools.md](05_mcp-tools.md) — the MCP tool surface (Convention A)
@@ -95,6 +90,7 @@ work queue — the 7-step wake loop is in 32.
 - [22_pretooluse-hook-redirect.md](22_pretooluse-hook-redirect.md) — redirects private task files here
 - [22_skills-propagation.md](22_skills-propagation.md) — `required_skills` propagation
 - [23_stop-hook-second-delivery-rail.md](23_stop-hook-second-delivery-rail.md) — Stop hook, second delivery rail
+- [24_dm-ledger-credentials.md](24_dm-ledger-credentials.md) — scoped DM ledger credentials, typed refusals and reviewed minimum ACLs
 
 **Architecture (30+)**
 - [30_two-tier-conventions-and-write-protocol.md](30_two-tier-conventions-and-write-protocol.md) — tiers, store resolution, write protocol (how-to: 11)

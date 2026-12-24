@@ -148,10 +148,10 @@ Use `--json` for machine output.
 scitex-cards update scitex-cards-fleet-rollout \
   --status in_progress \
   --priority 5 \
-  --note 'Skill draft pushed PR #N; gap closures next'
+  --append-note 'Skill draft pushed PR #N; gap closures next'
 ```
 
-Pass an empty string (`--scope ''`) to CLEAR a field.
+Pass an empty string (`--scope ''`) to CLEAR a field. `--note` REPLACES the note; log progress with `--append-note` (timestamped entry, history kept).
 
 > **CLI gap (see gap analysis):** same field set as `add` — operator-
 > co-designed fields are missing. Bridge via Python API.

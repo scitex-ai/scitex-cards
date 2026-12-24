@@ -6,6 +6,60 @@
   and let the stacked Board/Details region scroll. Preserve the existing
   Details button, rail and keyboard expansion without click-bubbling reversal.
 
+## [0.56.27] - 2026-12-12
+
+- Every web page mounts the shared SciTeX app header (title, version, project
+  picker) as its top row, as the SDK app-header rule requires (#1188). The
+  project board and card pages use the shared header in place of their own
+  title band. The legacy SPA page gets the header above the board. On the DM
+  page, the agent-list button moves below the header.
+
+## [0.56.26] - 2026-12-03
+
+- Add `update --append-note TEXT` and `append_note()`: append a
+  `[YYYY-MM-DDTHH:MMZ] TEXT` entry to a card's note, keeping its history. The
+  read and write are a compare-and-set on the card's revision, retried on a lost
+  race, and other fields (e.g. `--status`) land in the same write. `--note`
+  still replaces the whole note; its help now says so, and combining the two
+  flags is refused. Logging progress with `--note` had silently wiped note
+  history on ~30 cards.
+
+## [0.56.25] - 2026-12-03
+
+- Add optional `store.role` to `.scitex/cards/config.json`: the login role for
+  a shell with no `$PGUSER`. It is applied only when `$PGUSER` is unset and the
+  configured DSN names no user, so a per-agent `$PGUSER` role always wins. A
+  malformed role is refused.
+
+## [0.56.24] - 2026-12-03
+
+- Resolve the store DSN from `{~,<project-root>}/.scitex/cards/config.json`
+  (`{"store": {"target": "postgresql://host:55432/scitex"}}`; the project file
+  overrides the user file). `$SCITEX_STORE_DSN` remains an explicit override;
+  the scitex-dev `host_store` default applies only when neither is set. A
+  configured DSN that embeds a password, or is not a PostgreSQL DSN, is refused;
+  the password belongs in `~/.pgpass`. Boards (`require_configured_store_target`)
+  and the DM exchange ledger follow the same chain, and `resolve_store_tier`
+  reports `env` / `config` again.
+
+## [0.56.23] - 2026-11-11
+
+- Require explicit `--yes` for Markdown `export --output`, including scripts.
+  `--dry-run` previews the action without reading the store. File output creates
+  a new file only: existing files, directories and symlinks are refused, and
+  publication cannot replace a destination created concurrently. Stdout export
+  remains available without approval. Filesystems without hard-link support
+  refuse file publication.
+
+- Correct the documentation and quick-start skill to use the public PostgreSQL
+  API, current task statuses, required creation identities and scitex-sdk.
+
+- Forward the trusted internal ledger credential separately from ordinary DM
+  data stores, for persistence, retry rotation and status reads. Retain the
+  canonical endpoint/options checks and global reader, refuse client RPC
+  credential injection, distinguish native privilege/authentication failures
+  from inaccessible schema, and document reviewed minimum ACLs.
+
 - Use the public SDK 0.3.17 FilterField for the DM agent filter. Mount it before
   the classic controller captures its input; retain SDK fuzzy matching across
   list rebuilds and let the SDK own Ctrl+K/Escape behavior. Hidden board panes
@@ -13,6 +67,14 @@
 
 - Listen for native Window hash-change events so Board/DM links and browser
   Back/Forward update the visible pane and its title immediately.
+
+- Expose `show-summary`, `show-triage` and `skills show-manifest` as the
+  canonical read commands. Retain hidden deprecated aliases with argument
+  forwarding and stderr warnings through 0.58.
+
+- Ship the existing CLI vocabulary from its authoritative repository file so
+  installed audits recognize the same commands as source audits. Exclude
+  Sphinx builder caches from both distributions while retaining rendered docs.
 
 ## [0.56.22] - 2026-11-01
 
