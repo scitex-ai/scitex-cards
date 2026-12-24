@@ -459,6 +459,22 @@ def test_complete_sets_status_done(tmp_path, env, postgres_dsn):
     assert out["status"] == "done"
 
 
+def test_complete_saves_the_pull_request_link(tmp_path, env, postgres_dsn):
+    # Arrange
+    env.set("SCITEX_CARDS_AGENT_ID", "agent:mcp-test")
+    from scitex_cards._mcp_server import (
+        add_task,
+        complete_task,
+    )
+
+    url = "https://github.com/o/r/pull/1"
+    asyncio.run(_call_tool(add_task, id="a", title="A"))
+    # Act
+    out = json.loads(asyncio.run(_call_tool(complete_task, task_id="a", pr_url=url)))
+    # Assert
+    assert out["pr_url"] == url
+
+
 def test_complete_stamps_completed_by(tmp_path, env, postgres_dsn):
     # Arrange
     env.set("SCITEX_CARDS_AGENT_ID", "agent:mcp-test")

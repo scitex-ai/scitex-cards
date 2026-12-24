@@ -90,14 +90,19 @@ from ._mcp_app import _ENUM_FIELDS, mcp  # noqa: F401  (re-export)
 async def complete_task(
     task_id: str,
     by: str | None = None,
+    pr_url: str | None = None,
 ) -> str:
     """Mark a task done and stamp `_log_meta.completed_{at,by}`.
 
     Idempotent: re-completing a `done` task keeps the original stamp.
     `by` overrides the $SCITEX_CARDS_AGENT_ID → $USER precedence.
+    `pr_url` is the merged pull request that proves the work. It is saved in
+    the same write; on a card that is already done, only the link is added.
     """
     done = await anyio.to_thread.run_sync(
-        functools.partial(get_backend().complete_task, None, task_id, by=by)
+        functools.partial(
+            get_backend().complete_task, None, task_id, by=by, pr_url=pr_url
+        )
     )
     return json.dumps(done)
 
