@@ -214,7 +214,7 @@ def _assert_scope_is_applied_by_the_server(scoped: str) -> None:
             f"the server did not apply the scoped DSN's search_path: asked for {want!r}, "
             f"the session has {got!r}. A pooler between the client and PostgreSQL "
             "(transaction-mode pgbouncer) drops the `options` startup parameter; point "
-            "SCITEX_STORE_DSN at the PostgreSQL port itself (55433 on scitex-primary), "
+            "SCITEX_TEST_PG_DSN at the PostgreSQL port itself (55433 on scitex-primary), "
             "never at the pooler, for tests."
         )
 
