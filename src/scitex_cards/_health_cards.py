@@ -29,6 +29,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from ._task import _is_tombstoned
+
 #: A card that carries ``_log_meta.closed_at`` has been CLOSED. These are the
 #: statuses that mean it is still OPEN. The two sets must not intersect.
 _OPEN_STATUSES = ("goal", "in_progress", "blocked", "deferred")
@@ -121,6 +123,10 @@ def _check_terminal_state_honest(store: str | Path | None) -> dict[str, Any]:
                 "than 0.37.1 is the likely writer."
             ),
         }
+
+    # A deleted card is absent for every write verb, so nobody could follow the
+    # repair hint for one. Report only cards that the reader can repair.
+    tasks = [t for t in tasks if not _is_tombstoned(t)]
 
     # Two DISTINCT lies, deliberately not merged — they corrupt different
     # readers and carry different fixes.

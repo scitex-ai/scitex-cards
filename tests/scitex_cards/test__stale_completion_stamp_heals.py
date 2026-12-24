@@ -137,3 +137,16 @@ def test_undo_of_a_deleted_done_card_restores_its_stamp(postgres_dsn):
     # Assert
     row = _row(store, "x")
     assert row["status"] == "done" and row["_log_meta"].get("completed_at")
+
+
+def test_an_already_deleted_stamped_card_is_not_reported(postgres_dsn):
+    # Arrange: deleted before delete_task dropped the stamp. No verb can edit
+    # a deleted card, so the reader could not follow a repair hint.
+    meta = {**_STAMP, "deleted_at": "2026-08-02T00:00:00Z"}
+    store = _store(
+        [{"id": "gone", "title": "G", "status": "cancelled", "_log_meta": meta}]
+    )
+    # Act
+    result = _check_terminal_state_honest(store)
+    # Assert
+    assert result["ok"] is True, result["detail"]
