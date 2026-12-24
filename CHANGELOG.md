@@ -30,6 +30,11 @@
   command refused it with "No such option". The link and the completion are now
   saved together. On a card that is already done, only the link is added.
 
+### Changed
+
+- CI: the docs check can run on GitHub's own machines when the organization
+  variable `CI_CHECKS_RUNS_ON` says so. Releases stay on our runners.
+
 ## [0.56.27] - 2026-12-12
 
 - Every web page mounts the shared SciTeX app header (title, version, project
