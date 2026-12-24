@@ -11,6 +11,9 @@
   brings it back. (#1177)
 - The health check no longer says "blocked on nothing" about a card that waits
   for an operator decision, a compute resource or another agent. (#1177)
+- `watch --push` wakes agents again. The message had no text, so the agent
+  refused it and stayed asleep. It now carries one line of plain text with the
+  card, its title and what changed. (#1129)
 
 ## [0.56.27] - 2026-12-12
 
