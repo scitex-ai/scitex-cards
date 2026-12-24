@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- A card that is not done no longer counts as finished work. Deleting a done
+  card left its completion time in place, and a card that already had a wrong
+  completion time could not be corrected. Now a delete removes the time, and any
+  status update of a card that is not done removes it too. Undo of a delete
+  brings it back. (#1177)
+- The health check no longer says "blocked on nothing" about a card that waits
+  for an operator decision, a compute resource or another agent. (#1177)
+
 ## [0.56.27] - 2026-12-12
 
 - Every web page mounts the shared SciTeX app header (title, version, project
