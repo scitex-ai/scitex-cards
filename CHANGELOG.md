@@ -25,7 +25,8 @@
   your choice. (#1181)
 - `done --pr-url URL` works. The guide calls this option required, but the
   command refused it with "No such option". The link and the completion are now
-  saved together. On a card that is already done, only the link is added.
+  saved together. On a card that is already done, only the link is added. The MCP
+  tool `complete_task` takes `pr_url` too, also with a remote hub.
 
 ## [0.56.27] - 2026-12-12
 
