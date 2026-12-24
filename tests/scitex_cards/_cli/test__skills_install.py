@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import os
 import sys
+from importlib.metadata import version
 
 import pytest
 from click.testing import CliRunner
@@ -30,6 +31,7 @@ pytestmark = pytest.mark.skipif(
 
 
 HAS_LAYOUT = _layout_installer() is not None
+HAS_HUB = tuple(map(int, version("scitex-dev").split(".")[:2])) >= (0, 73)
 
 
 @pytest.fixture
@@ -69,7 +71,7 @@ class TestInstallDefault:
         # Assert
         assert link.resolve() == home / ".scitex/skills/cards/public" / _SKILLS_PKG
 
-    @pytest.mark.skipif(not HAS_LAYOUT, reason="scitex-dev predates the layout")
+    @pytest.mark.skipif(not HAS_HUB, reason="scitex-dev before 0.73 has no hub")
     def test_default_install_links_the_agents_hub(self, home):
         # Arrange
         link = home / ".agents" / "skills" / _SKILLS_PKG

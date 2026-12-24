@@ -19,7 +19,7 @@
 - `skills install` wrote to the old folder `~/.scitex/dev/skills/`, so the
   current skills folder stayed out of date. It now installs into
   `~/.scitex/skills/cards/public/` and links the skills into `~/.agents/skills/`
-  (Codex reads it) and `~/.claude/skills/`. `--dest` still writes to a folder of
+  (Codex reads it; needs scitex-dev 0.73) and `~/.claude/skills/`. `--dest` still writes to a folder of
   your choice. (#1181)
 - `done --pr-url URL` works. The guide calls this option required, but the
   command refused it with "No such option". The link and the completion are now
