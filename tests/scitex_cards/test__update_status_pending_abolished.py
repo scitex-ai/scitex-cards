@@ -84,7 +84,7 @@ def test_gate_sits_before_the_store_lock():
     source = inspect.getsource(update_task)
     # Act
     gate_at = source.find("VALID_STATUSES")
-    lock_at = source.find("_store_lock")
+    lock_at = source.find("card_lock")
     # Assert
     assert gate_at != -1 and lock_at != -1 and gate_at < lock_at
 

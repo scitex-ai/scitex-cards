@@ -86,7 +86,7 @@ def test_gate_sits_before_store_resolution_and_lock():
     # Act
     gate_at = source.index('fields["status"] is None')
     resolve_at = source.index("_resolved_store")
-    lock_at = source.index("_store_lock")
+    lock_at = source.index("card_lock")
     # Assert
     assert gate_at < resolve_at < lock_at
 

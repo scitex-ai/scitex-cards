@@ -86,11 +86,17 @@ _held: ContextVar["_Held | None"] = ContextVar("scitex_cards_held", default=None
 
 
 @contextlib.contextmanager
-def card_lock(path: str | Path, *card_ids: str) -> Iterator[None]:
+def card_lock(
+    path: str | Path, *card_ids: str, one_card: bool = False
+) -> Iterator[None]:
     """Hold ``card_ids`` (none named: the whole board) for a read-change-write.
 
     Everything read inside the block is what the previous writer committed.
     Nothing is written unless the block itself saves.
+
+    ``one_card`` is for a verb that uses only ``read_card_or_raise`` and
+    ``write_card_or_raise``. Those need no schema check, which costs more than
+    the card itself.
     """
     from ._db import init_schema
     from ._store_canonical_read import _guarded_connection
@@ -101,7 +107,8 @@ def card_lock(path: str | Path, *card_ids: str) -> Iterator[None]:
         target = resolve_store_target(None)
         conn = _guarded_connection(target)
         try:
-            init_schema(conn, allow_migration=False)
+            if not one_card:
+                init_schema(conn, allow_migration=False)
             conn.commit()
             held = _Held(target, conn, sorted({str(i) for i in card_ids}))
             held.lock()

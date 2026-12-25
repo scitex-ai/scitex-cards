@@ -155,7 +155,7 @@ def _auto_claim(path, picked: dict, *, assignee: str) -> bool:
     task_id = picked["id"]
     target = resolve_store_target(None)
     now = _dt.datetime.now(_dt.timezone.utc).isoformat()
-    with card_lock(path, task_id):
+    with card_lock(path, task_id, one_card=True):
         card, revision = read_card_or_raise(target, task_id)
         if (
             card is None

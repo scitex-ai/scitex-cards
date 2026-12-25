@@ -89,7 +89,7 @@ def comment_task(
     )
     if kind:
         entry["kind"] = str(kind)
-    with card_lock(tasks_path, task_id):
+    with card_lock(tasks_path, task_id, one_card=True):
         # ONE CARD IN, ONE CARD OUT. This verb used to run the whole-document
         # read-modify-write cycle: export every card (plus a COUNT(*)
         # cross-check), append to one, write the document back naming the one

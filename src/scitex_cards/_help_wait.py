@@ -121,7 +121,7 @@ def help_wait(
     # The card is held in the database for the whole read-decide-write, so two
     # callers cannot both see "no card", and only this ONE card is written.
     target = resolve_store_target(None)
-    with card_lock(resolved, card_id):
+    with card_lock(resolved, card_id, one_card=True):
         existing, _ = read_card_or_raise(target, card_id)
         if existing is not None and _is_tombstoned(existing):
             existing = None  # a deleted card: start a fresh one in its place
@@ -183,7 +183,7 @@ def help_clear(
     card_id = help_card_id(agent)
     resolved = _resolved_store(store)
     store_target = resolve_store_target(None)
-    with card_lock(resolved, card_id):
+    with card_lock(resolved, card_id, one_card=True):
         target, _ = read_card_or_raise(store_target, card_id)
         if target is None:
             return {"task_id": card_id, "cleared": False}
