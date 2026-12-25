@@ -174,19 +174,26 @@ def test_a_short_command_still_refuses_when_stale(bare_host_env):
     assert (done.returncode, _BEHIND in done.stderr) == (1, True)
 
 
-@pytest.mark.parametrize("where", ["environment", "config", "knob-state"])
-def test_a_service_refuses_when_the_user_set_error(bare_host_env, where):
+def test_a_service_refuses_when_the_environment_says_error(bare_host_env):
     # Arrange
-    if where == "environment":
-        bare_host_env["SCITEX_DEV_CURRENCY_SEVERITY"] = "error"
-    elif where == "config":
-        Path(bare_host_env["SCITEX_DEV_CONFIG"]).write_text(
-            "currency_severity: error\n"
-        )
-    else:
-        Path(bare_host_env["SCITEX_DEV_KNOB_STATE"]).write_text(
-            '{"currency_severity": "error"}'
-        )
+    bare_host_env["SCITEX_DEV_CURRENCY_SEVERITY"] = "error"
+    # Act
+    done = _run(bare_host_env, "gui", "serve", "--dry-run")
+    # Assert
+    assert done.returncode == 1
+
+
+@pytest.mark.parametrize(
+    "variable, content",
+    [
+        ("SCITEX_DEV_CONFIG", "currency_severity: error\n"),
+        ("SCITEX_DEV_KNOB_STATE", '{"currency_severity": "error"}'),
+    ],
+    ids=["config", "knob-state"],
+)
+def test_a_service_refuses_when_a_file_says_error(bare_host_env, variable, content):
+    # Arrange
+    Path(bare_host_env[variable]).write_text(content)
     # Act
     done = _run(bare_host_env, "gui", "serve", "--dry-run")
     # Assert

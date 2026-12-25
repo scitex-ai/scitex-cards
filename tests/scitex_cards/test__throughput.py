@@ -558,23 +558,6 @@ class TestNotifyBody:
         # Assert — composition succeeded (header present); no crash.
         assert body.startswith("a ·")
 
-
-# --------------------------------------------------------------------------- #
-# _parse_iso                                                                  #
-# --------------------------------------------------------------------------- #
-
-
-class TestParseIso:
-    """Naive-vs-aware coercion (regression for the P3a(c) cron crash)."""
-
-    def test_naive_string_coerces_to_utc_aware(self):
-        # Arrange
-        naive_ts = "2026-06-08T00:42:30"
-        # Act
-        parsed = _parse_iso(naive_ts)
-        # Assert
-        assert parsed.tzinfo is _dt.timezone.utc
-
     def test_old_work_touched_today_is_not_newly_done(self):
         # Arrange - finished a month ago, a link was added today
         tasks = [
@@ -594,3 +577,20 @@ class TestParseIso:
         )
         # Assert
         assert "done 0 " in body.splitlines()[0]
+
+
+# --------------------------------------------------------------------------- #
+# _parse_iso                                                                  #
+# --------------------------------------------------------------------------- #
+
+
+class TestParseIso:
+    """Naive-vs-aware coercion (regression for the P3a(c) cron crash)."""
+
+    def test_naive_string_coerces_to_utc_aware(self):
+        # Arrange
+        naive_ts = "2026-06-08T00:42:30"
+        # Act
+        parsed = _parse_iso(naive_ts)
+        # Assert
+        assert parsed.tzinfo is _dt.timezone.utc
