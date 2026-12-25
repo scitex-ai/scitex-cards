@@ -174,3 +174,52 @@ def test_undo_with_a_payload_of_an_older_version_shows_the_card(postgres_dsn):
     restore_task(store, removed)
     # Assert
     assert [t["id"] for t in list_tasks(store)] == ["x"]
+
+_POINTERS = [
+    {"id": "dep", "title": "D", "status": "blocked", "depends_on": ["o", "x"]},
+    {"id": "blk", "title": "B", "status": "deferred", "blocks": ["x"]},
+    {"id": "kid", "title": "K", "status": "deferred", "parent": "x"},
+]
+
+
+def _undone(between=lambda store: None):
+    """The store after a delete of ``x``, ``between``, and its undo."""
+    others = [{"id": i, "title": i, "status": "deferred"} for i in ("x", "o")]
+    store = _store([*others, *(dict(p) for p in _POINTERS)])
+    payload = delete_task(store, "x")
+    between(store)
+    restore_task(store, payload["removed"], payload["refs"])
+    return store
+
+
+def test_undo_restores_the_references_to_the_card(postgres_dsn):
+    # Arrange
+    fields = {"dep": "depends_on", "blk": "blocks", "kid": "parent"}
+    # Act
+    store = _undone()
+    # Assert
+    assert {i: _row(store, i).get(f) for i, f in fields.items()} == {
+        "dep": ["o", "x"],
+        "blk": ["x"],
+        "kid": "x",
+    }
+
+
+def test_undo_keeps_a_parent_that_was_set_meanwhile(postgres_dsn):
+    # Arrange
+    def _adopt(store):
+        update_task(store, "kid", parent="o")
+
+    # Act
+    store = _undone(_adopt)
+    # Assert
+    assert _row(store, "kid")["parent"] == "o"
+
+
+def test_a_restored_card_carries_no_trace_of_the_delete(postgres_dsn):
+    # Arrange
+    traces = {"deleted_at", "deleted_by", "detached_refs"}
+    # Act
+    store = _undone()
+    # Assert
+    assert traces.isdisjoint(_row(store, "x").get("_log_meta") or {})

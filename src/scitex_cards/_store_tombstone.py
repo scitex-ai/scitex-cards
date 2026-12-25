@@ -31,6 +31,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from . import _task
 from ._comment_ids import stamp_comment_id
 from ._store_arg import refuse_ineffective_store
 from ._store_list import _resolved_store
@@ -38,7 +39,31 @@ from ._touch import touch_last_activity
 
 
 #: What :func:`delete_task` writes into ``_log_meta`` of the tombstone.
-_TOMBSTONE_META = ("deleted_at", "deleted_by")
+#: ``detached_refs`` maps the id of each card that pointed at the deleted one to
+#: the fields it lost, which is what :func:`restore_task` puts back.
+_TOMBSTONE_META = ("deleted_at", "deleted_by", "detached_refs")
+
+
+def _reattach_refs(tasks: list[dict], tid: str, detached: object) -> list[str]:
+    """Point the cards in ``detached`` at ``tid`` again; return the changed ids.
+
+    A card that was deleted meanwhile is skipped, and so is a ``parent`` that
+    somebody has set to another card since.
+    """
+    changed: list[str] = []
+    for t in tasks if isinstance(detached, dict) else ():
+        fields = detached.get(t.get("id"))
+        if not fields or _task._is_tombstoned(t):
+            continue
+        before = dict(t)
+        for field in ("depends_on", "blocks"):
+            if field in fields and tid not in (t.get(field) or []):
+                t[field] = [*(t.get(field) or []), tid]
+        if "parent" in fields:
+            t.setdefault("parent", tid)
+        if t != before:
+            changed.append(t["id"])
+    return changed
 
 
 def delete_task(
@@ -79,7 +104,7 @@ def delete_task(
     a refused fence rolls the whole batch back, so a lost race leaves the
     target live AND the dependents pointing at it: nothing is half-deleted.
     """
-    from . import _model, _task
+    from . import _model
     from ._store import _default_agent, _read_write_doc, _task_not_found, _utc_now_iso
     from ._store_lifecycle import clear_completion_stamp
 
@@ -107,26 +132,27 @@ def delete_task(
         # aliasing restore_task already guards against on its side.
         if isinstance(target.get("_log_meta"), dict):
             target["_log_meta"] = dict(target["_log_meta"])
-        refs: list[str] = []
+        detached: dict[str, list[str]] = {}
         for t in tasks:
             if t is target:
                 continue
-            mutated = False
+            lost: list[str] = []
             if isinstance(t.get("depends_on"), list) and task_id in t["depends_on"]:
                 t["depends_on"] = [d for d in t["depends_on"] if d != task_id]
                 if not t["depends_on"]:
                     t.pop("depends_on", None)
-                mutated = True
+                lost.append("depends_on")
             if isinstance(t.get("blocks"), list) and task_id in t["blocks"]:
                 t["blocks"] = [b for b in t["blocks"] if b != task_id]
                 if not t["blocks"]:
                     t.pop("blocks", None)
-                mutated = True
+                lost.append("blocks")
             if t.get("parent") == task_id:
                 t.pop("parent", None)
-                mutated = True
-            if mutated:
-                refs.append(t.get("id"))
+                lost.append("parent")
+            if lost:
+                detached[t.get("id")] = lost
+        refs = list(detached)
         # TOMBSTONE in place — never a physical removal. `tasks` still
         # contains `target`, so this is an ordinary upsert-by-id write, not
         # the `deleted_ids` path (that path stays reserved for a future,
@@ -161,6 +187,8 @@ def delete_task(
             target["_log_meta"] = log_meta
         log_meta["deleted_at"] = now
         log_meta["deleted_by"] = actor
+        if detached:
+            log_meta["detached_refs"] = detached
         comments = target.setdefault("comments", [])
         comments.append(
             stamp_comment_id(
@@ -249,7 +277,7 @@ def restore_task(
         TaskValidationError: ``task.status`` is present but outside
             ``VALID_STATUSES`` (abolished values carry the abolition hint).
     """
-    from . import _model, _task
+    from . import _model
     from ._store import _read_write_doc, _utc_now_iso
     from ._store_lifecycle import COMPLETED_STATUS, clear_completion_stamp
 
@@ -326,23 +354,28 @@ def restore_task(
             }
         touch_last_activity(restored, _utc_now_iso())
         existing = next((t for t in tasks if t.get("id") == tid), None)
+        reattached: list[str] = []
         if existing is not None:
             if not _task._is_tombstoned(existing):
                 raise ValueError(f"restore_task: id {tid!r} already present")
             # UN-TOMBSTONE in place: replace with the caller's pre-delete
             # snapshot, at the SAME list position (an ordinary upsert).
             tasks[tasks.index(existing)] = restored
+            reattached = _reattach_refs(
+                tasks, tid, existing["_log_meta"].get("detached_refs")
+            )
         else:
             # No row at all — a legacy pre-tombstone-era delete, or an
             # admin purge. Fall back to the original append behaviour.
             tasks.append(restored)
-        # NAMES THE ONE CARD IT TOUCHED. Both branches above write exactly `tid`
-        # -- un-tombstoning replaces that row in place, the fallback appends it
-        # -- so nothing else in the document is this verb's intent.
-        _model._save_doc_unlocked(doc, tasks_path, tasks=tasks, touched_ids=[tid])
-    # refs are descriptive (the client passes them through so callers can
-    # see which tasks had been mutated; we don't reverse-apply them since
-    # the depends_on / blocks values were just stripped, not stored).
+        # NAMES EVERY CARD IT TOUCHED: `tid` and the cards that point at it again.
+        _model._save_doc_unlocked(
+            doc, tasks_path, tasks=tasks, touched_ids=[tid, *reattached]
+        )
+    # `refs` is descriptive: it is passed through so callers can see which cards
+    # the delete changed. What to put back is read from the tombstone, which says
+    # in which field each card pointed here. A tombstone from before 0.56.28 does
+    # not say it, so those references stay removed.
     return {"task": task, "refs": list(refs or [])}
 
 

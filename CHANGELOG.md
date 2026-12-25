@@ -41,6 +41,9 @@
   reported success while the card stayed hidden.
 - The timing numbers and the time view ignore a completion time on a card that
   is not done, so cards with a wrong time from older versions need no repair.
+- Undo of a delete also restores the references of other cards to the card
+  (`depends_on`, `blocks`, `parent`). They were lost before. This works for
+  cards deleted with this version.
 - A service no longer ends at the start because a newer version is on PyPI.
   `notifyd`, `gui`, `board`, `mcp`, `serve`, `watch` and `watch-ci` write one
   warning and go on. Under systemd the refusal was an endless restart loop, so
