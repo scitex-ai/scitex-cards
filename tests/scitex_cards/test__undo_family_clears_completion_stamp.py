@@ -189,18 +189,16 @@ def test_restore_verb_doc_records_the_clear():
     assert "completed_at" in doc
 
 
-def test_restore_verb_unshares_meta_before_clearing():
-    # Arrange: `restored` is a SHALLOW copy, so its nested meta dict IS the
-    # caller's — the in-place clear must first unshare it, or the caller's
-    # Undo payload loses its stamp (the verb promises the caller's dict is
-    # never mutated and stays replayable).
-    # Arrange
-    from scitex_cards import _store_lifecycle
-    src = inspect.getsource(_store_lifecycle.restore_task)
+def test_clearing_the_stamp_leaves_a_shared_metadata_dict_alone():
+    # Arrange: the restored card is a SHALLOW copy, so its metadata IS the
+    # caller's Undo payload, which must keep its stamp to stay replayable.
+    from scitex_cards._store_lifecycle import clear_completion_stamp
+    payload = _stamped("blocked")
+    before = dict(payload["_log_meta"])
     # Act
-    unshare_at = src.index('restored["_log_meta"] = dict(_meta)')
+    clear_completion_stamp(dict(payload))
     # Assert
-    assert unshare_at < src.index("clear_completion_stamp(restored)")
+    assert payload["_log_meta"] == before
 
 
 def test_clock_drops_the_stamp_on_done_to_blocked_case1():
