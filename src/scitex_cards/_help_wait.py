@@ -49,8 +49,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ._model import _save_tasks_unlocked, _store_lock, load_tasks
 from ._store import _resolved_store, _utc_now_iso
+from ._store_card_lock import card_lock
+from ._store_single_card import read_card_or_raise, write_card_or_raise
+from ._store_target import resolve_store_target
+from ._task import _is_tombstoned
 
 #: Placeholder note when the caller passes no question text. Matches the
 #: dotfiles hook's "no question captured" wording so the card reads the same
@@ -115,17 +118,13 @@ def help_wait(
     resolved = _resolved_store(store)
     resolved.parent.mkdir(parents=True, exist_ok=True)
 
-    # Lock the full read-modify-write so a concurrent caller can't also
-    # observe "no card" and double-insert. Doing the existence decision under
-    # one lock makes the upsert atomic.
-    with _store_lock(resolved):
-        # Read the canonical DB unconditionally. The old `if resolved.exists()
-        # else []` gated on the YAML store PATH (never a real file), so
-        # this always read [] — re-inserting (regenerating
-        # created_at) instead of upserting, AND writing back only the new card,
-        # which diff-deleted every OTHER agent's cards. load_tasks reads the DB.
-        tasks = load_tasks(resolved)
-        existing = next((t for t in tasks if t.get("id") == card_id), None)
+    # The card is held in the database for the whole read-decide-write, so two
+    # callers cannot both see "no card", and only this ONE card is written.
+    target = resolve_store_target(None)
+    with card_lock(resolved, card_id):
+        existing, _ = read_card_or_raise(target, card_id)
+        if existing is not None and _is_tombstoned(existing):
+            existing = None  # a deleted card: start a fresh one in its place
         if existing is not None:
             # Capture the prior status BEFORE the flip: the clock below keys
             # on the transition, and the assignment overwrites the evidence.
@@ -146,7 +145,7 @@ def help_wait(
             from ._store_clocks import _clear_completion_stamp_on_leaving_done
 
             _clear_completion_stamp_on_leaving_done(existing, prior_status)
-            _save_tasks_unlocked(tasks, resolved)
+            write_card_or_raise(target, existing, expected_revision=None)
             return dict(existing)
         stamp = _utc_now_iso()
         new = {
@@ -161,8 +160,7 @@ def help_wait(
             "created_at": stamp,
             "last_activity": stamp,
         }
-        tasks.append(new)
-        _save_tasks_unlocked(tasks, resolved)
+        write_card_or_raise(target, new, expected_revision=None)
         return dict(new)
 
 
@@ -184,19 +182,15 @@ def help_clear(
         raise ValueError("help_clear: 'agent' is required and must be non-empty")
     card_id = help_card_id(agent)
     resolved = _resolved_store(store)
-    # No YAML-file existence gate: the store is the canonical DB. load_tasks
-    # reads it; an absent card still yields cleared=False below (target None).
-    # The old `if not resolved.exists()` made help_clear a permanent no-op
-    # (the store path is never a real file).
-    with _store_lock(resolved):
-        tasks = load_tasks(resolved)
-        target = next((t for t in tasks if t.get("id") == card_id), None)
+    store_target = resolve_store_target(None)
+    with card_lock(resolved, card_id):
+        target, _ = read_card_or_raise(store_target, card_id)
         if target is None:
             return {"task_id": card_id, "cleared": False}
         target["status"] = "done"
         target.pop("blocker", None)
         target["last_activity"] = _utc_now_iso()
-        _save_tasks_unlocked(tasks, resolved)
+        write_card_or_raise(store_target, target, expected_revision=None)
         return {"task_id": card_id, "cleared": True, "task": dict(target)}
 
 

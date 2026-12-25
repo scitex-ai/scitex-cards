@@ -9,6 +9,12 @@
   both reported success. The read, the change and the write now happen in one
   database transaction that holds the card. A change of one card is also no
   longer refused because another host has just added a new card.
+- `next --auto-claim`, `help_wait`, `help_clear` and the archive, delete and
+  undo buttons write only their own card. They wrote the whole board from an
+  older copy and so undid what other hosts had done meanwhile. Two agents that
+  claim at once get two different cards.
+- Undo on the board brings back a card that was deleted with `delete_task`. It
+  answered success and the card stayed hidden.
 
 ## [0.56.28] - 2026-12-25
 
