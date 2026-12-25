@@ -637,4 +637,10 @@ def test_compute_timing_does_not_count_a_deleted_card_as_done():
     assert out["n_tasks_in_window"] == 0
 
 
-# EOF
+def test_compute_timing_does_not_count_a_card_that_is_not_done():
+    # Arrange - an older version left the completion time on an open card
+    task = _task(status="in_progress")
+    # Act
+    out = compute_timing([task], now=_NOW)
+    # Assert
+    assert out["n_tasks_in_window"] == 0

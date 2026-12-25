@@ -39,6 +39,8 @@
   finished in the `--notify` message.
 - Undo with the data of a delete from 0.56.26 or older shows the card again. It
   reported success while the card stayed hidden.
+- The timing numbers and the time view ignore a completion time on a card that
+  is not done, so cards with a wrong time from older versions need no repair.
 - A service no longer ends at the start because a newer version is on PyPI.
   `notifyd`, `gui`, `board`, `mcp`, `serve`, `watch` and `watch-ci` write one
   warning and go on. Under systemd the refusal was an endless restart loop, so

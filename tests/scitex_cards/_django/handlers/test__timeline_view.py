@@ -485,3 +485,19 @@ def test_build_payload_leaves_out_a_deleted_card():
     payload = _build_payload([deleted], window_hours=24.0, lane_by="agent", now=now)
     # Assert
     assert payload["events"] == []
+
+
+def test_build_payload_gives_no_end_to_a_card_that_is_not_done():
+    # Arrange - an older version left the completion time on an open card
+    now = _dt.datetime(2026, 6, 14, 12, 0, 0, tzinfo=_dt.timezone.utc)
+    task = {
+        "id": "open",
+        "title": "Open",
+        "status": "in_progress",
+        "created_at": "2026-06-14T11:00:00+00:00",
+        "_log_meta": {"completed_at": "2026-06-14T11:30:00+00:00"},
+    }
+    # Act
+    payload = _build_payload([task], window_hours=24.0, lane_by="agent", now=now)
+    # Assert
+    assert payload["events"][0]["ended_at"] is None
