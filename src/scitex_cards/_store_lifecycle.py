@@ -71,6 +71,46 @@ def clear_completion_stamp(task: dict) -> bool:
     return cleared
 
 
+def _link_pr_to_done_card(task_id: str, pr_url: str) -> dict:
+    """Put ``pr_url`` on a card that is already ``done``; return the card.
+
+    One card, as a compare-and-set on the revision it was read at. The store
+    lock is a local file, so a writer on another host is not held back by it: an
+    unguarded write of our copy would bring back a card deleted meanwhile. A
+    lost race reads the card again. A card that is no longer ``done`` is refused
+    instead of being changed, because the caller asked about a completed card.
+    """
+    from . import _task
+    from ._store import _task_not_found, _utc_now_iso
+    from ._store_errors import RevisionConflictError
+    from ._store_single_card import (
+        CAS_ATTEMPTS,
+        read_card_or_raise,
+        write_card_or_raise,
+    )
+    from ._store_target import resolve_store_target
+
+    target = resolve_store_target(None)
+    expected, found = None, None
+    for _ in range(CAS_ATTEMPTS):
+        card, revision = read_card_or_raise(target, task_id)
+        if card is None or _task._is_tombstoned(card):
+            raise _task_not_found(task_id)
+        if card.get("status") != COMPLETED_STATUS:
+            raise RevisionConflictError(task_id, expected, revision)
+        if card.get("pr_url") == pr_url:
+            return card
+        card["pr_url"] = pr_url
+        touch_last_activity(card, _utc_now_iso())
+        try:
+            write_card_or_raise(target, card, expected_revision=revision)
+        except RevisionConflictError as exc:
+            expected, found = exc.expected, exc.found
+            continue
+        return card
+    raise RevisionConflictError(task_id, expected, found)
+
+
 def complete_task(
     store: str | Path | None = None,
     task_id: str | None = None,
@@ -117,11 +157,7 @@ def complete_task(
                     # Idempotent: don't refresh the stamp, just return.
                     # No unblock emit — re-completing changed nothing.
                     if pr_url is not None and task.get("pr_url") != pr_url:
-                        task["pr_url"] = pr_url
-                        touch_last_activity(task, _utc_now_iso())
-                        _save_doc_unlocked(
-                            doc, resolved, tasks=tasks, touched_ids=[task_id]
-                        )
+                        return _link_pr_to_done_card(task_id, pr_url)
                     return dict(task)
                 task["status"] = "done"
                 if pr_url is not None:
