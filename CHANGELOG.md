@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The tests of a release reach their throw-away database again. The address held a
+  masked password, so the release of 0.56.29 stopped before it built anything.
+
 ## [0.56.29] - 2026-12-25
 
 ### Fixed

@@ -147,9 +147,9 @@ jobs:
           # so this job's only store is the per-job service.
           unset SCITEX_STORE_DSN SCITEX_CARDS_DB SCITEX_CARDS_NOTIFY_DSN SCITEX_TEST_PG_DSN
           # scitex-dev takes the test database only from SCITEX_TEST_PG_DSN (never the store DSN).
-          echo "SCITEX_STORE_DSN=postgresql://scitex:***@127.0.0.1:5432/scitex" \
+          echo "SCITEX_STORE_DSN=postgresql://scitex:scitex@127.0.0.1:5432/scitex" \
             >> "$GITHUB_ENV"
-          echo "SCITEX_TEST_PG_DSN=postgresql://scitex:***@127.0.0.1:5432/scitex" \
+          echo "SCITEX_TEST_PG_DSN=postgresql://scitex:scitex@127.0.0.1:5432/scitex" \
             >> "$GITHUB_ENV"
       # The browser source checks require the locked compiler, just as the
       # required PR matrix does; committed bundles do not replace TypeScript.
