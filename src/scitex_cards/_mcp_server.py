@@ -63,10 +63,10 @@ from ._mcp_app import _ENUM_FIELDS, mcp  # noqa: F401  (re-export)
 # `import scitex_cards._mcp_server` raised a real StalenessError in a fresh
 # subprocess whose env carries none of the test suite's suppression pins.
 # Importing a module must be side-effect-free — same principle that exempts a
-# docs build. The gate now lives at the actual SERVER-START call site instead:
-# see `_attach_unified_start`'s `start()` handler in `_cli/_mcp.py`, which
-# covers `scitex-cards mcp start` (both the stdio-unified and `--http`
-# branches). A client that launches this module directly, bypassing that CLI
+# docs build. The gate now lives in the CLI's group callback instead (`main()`
+# in `_cli/_main.py`), which covers `scitex-cards mcp start` (both the
+# stdio-unified and `--http` branches) and only WARNS there: it is a service.
+# A client that launches this module directly, bypassing that CLI
 # (e.g. `fastmcp run scitex_cards._mcp_server:mcp`), is NOT gated — FastMCP
 # does offer a `lifespan=` hook on `FastMCP(...)`, but wiring it here is
 # unsafe: `_mcp_channel._run()` drives `mcp._mcp_server` (the low-level

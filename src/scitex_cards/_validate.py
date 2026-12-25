@@ -30,6 +30,11 @@ WRITE_SOURCE = "<save_tasks>"
 #: `print(file=sys.stderr)`; scitex-logging owns stderr and carries the level.
 logger = slogging.getLogger(__name__)
 
+#: Read-side banners this process has already logged. A daemon loads the store
+#: on every tick, so one legacy row repeated the same line for ever. The banner
+#: names the store, the card and the value: a changed value is a new banner.
+_LOGGED_READ_BANNERS: set[str] = set()
+
 
 def _side_of(source: str) -> str:
     """``"write-side"`` when THIS caller is producing the row, else ``"read-side"``.
@@ -62,6 +67,9 @@ def _warn_tolerated(msg: str, side: str = "read-side") -> None:
     The default stays ``read-side`` so a caller that does not pass a side is
     treated as the tolerant-read case it historically was, rather than silently
     accusing a reader of writing.
+
+    A read-side banner is logged once per process; a write-side one every time,
+    because each write is a new act of its author.
     """
     import warnings as _warnings
 
@@ -71,7 +79,10 @@ def _warn_tolerated(msg: str, side: str = "read-side") -> None:
     # PS-220: stderr belongs to scitex-logging. `log.warning` keeps the record
     # on stderr (identical stream to the bare print it replaces) and adds the
     # searchable level prefix; the `warnings.warn` below is unchanged.
-    logger.warning("%s", banner)
+    if side == "write-side" or banner not in _LOGGED_READ_BANNERS:
+        logger.warning("%s", banner)
+    if side != "write-side":
+        _LOGGED_READ_BANNERS.add(banner)
     _warnings.warn(banner, stacklevel=3)
     # AND BACK TO THE CALLER, when one is collecting. stderr and `warnings`
     # reach a log scraper and a human reading the server's output; neither

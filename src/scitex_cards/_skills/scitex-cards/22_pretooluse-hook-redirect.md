@@ -6,7 +6,7 @@ description: |
   end of turn, so durable work recorded through them is invisible to the
   fleet. The hook exits non-zero (an enforced block, not a warning) and
   names the scitex-cards verb to use instead. Installed via
-  `scitex-cards skills install --claude-symlink`.
+  `scitex-cards skills install --dest ~/.scitex/dev/skills --claude-symlink`.
 tags: [scitex-cards-pretooluse-hook-redirect, scitex-cards-one-store]
 ---
 
@@ -30,7 +30,7 @@ scitex-cards CLI verb to use instead. The block is enforced
 
 ## Install
 
-`scitex-cards skills install --claude-symlink` symlinks the whole
+`scitex-cards skills install --dest ~/.scitex/dev/skills --claude-symlink` symlinks the whole
 skill tree under `~/.claude/skills/scitex/scitex-cards/`. From there,
 drop a symlink into Claude's hooks dir:
 

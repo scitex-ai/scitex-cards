@@ -119,6 +119,13 @@ _COMMAND_CATEGORIES = (
     ("Shell", ("install-shell-completion", "print-shell-completion")),
 )
 
+#: The top-level commands that run as a daemon or server. Their CURRENCY gate
+#: warns instead of refusing (see `_currency.py`). The gate runs before click
+#: resolves a nested verb, so the whole noun counts: `gui status` warns as well.
+_SERVICE_COMMANDS = frozenset(
+    {"board", "gui", "mcp", "notifyd", "serve", "watch", "watch-ci"}
+)
+
 
 # --------------------------------------------------------------------------- #
 # Top-level group (--help-recursive / --json universal flags)                 #
@@ -171,12 +178,14 @@ def _run_currency_gate(check=check_currency) -> None:
 @click.pass_context
 def main(ctx: click.Context, help_recursive: bool, as_json: bool) -> None:
     """scitex-cards CLI entry point."""
-    # CURRENCY gate (operator directive: stale or broken installs ERROR, never
-    # warn) — every CLI invocation is gated here, before any subcommand runs.
+    # CURRENCY gate (operator directive: stale or broken installs ERROR; a
+    # service only warns) — every CLI invocation is gated here, before any
+    # subcommand runs.
     # `check_currency()` is a no-op when scitex-dev is absent; when present it
     # raises with the exact remedy command, which we surface as a clean
     # ClickException rather than a raw traceback. See `_currency.py`.
-    _run_currency_gate()
+    service = ctx.invoked_subcommand in _SERVICE_COMMANDS
+    _run_currency_gate(lambda: check_currency(service=service))
     if help_recursive or as_json:
         _emit_help_recursive(ctx, as_json=as_json)
         ctx.exit(0)

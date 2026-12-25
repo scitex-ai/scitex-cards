@@ -113,8 +113,11 @@ def _completed_at(task: dict) -> str | None:
 
     The ``_log_meta`` field is opaque (see ``_model.Task._log_meta``); the
     writer side stamps ``completed_at`` via :func:`scitex_cards._store.complete_task`.
-    Returns the raw string so the FE can render it verbatim.
+    Returns the raw string so the FE can render it verbatim. A card that is not
+    ``done`` has not ended, whatever an older version left in its metadata.
     """
+    if task.get("status") != "done":
+        return None
     meta = task.get("_log_meta")
     if not isinstance(meta, dict):
         return None
