@@ -37,6 +37,10 @@ from ._store_list import _resolved_store
 from ._touch import touch_last_activity
 
 
+#: What :func:`delete_task` writes into ``_log_meta`` of the tombstone.
+_TOMBSTONE_META = ("deleted_at", "deleted_by")
+
+
 def delete_task(
     store: str | Path | None = None,
     task_id: str | None = None,
@@ -309,15 +313,17 @@ def restore_task(
             # `handle_restore` board clear; same honesty class as the
             # `reopen_task` + `update_task` + upsert clears.
             #
-            # Unshare `_log_meta` first: `restored` is a SHALLOW copy, so
-            # its nested meta dict IS the caller's — and the clear pops
-            # keys in place. Without this the caller's Undo payload would
-            # lose its stamp (the contract above promises the caller's
-            # dict is never mutated and stays replayable).
-            _meta = restored.get("_log_meta")
-            if isinstance(_meta, dict):
-                restored["_log_meta"] = dict(_meta)
+            # The clear replaces the metadata, so the caller's Undo payload
+            # keeps its stamp (the contract above promises that).
             clear_completion_stamp(restored)
+        # A payload from 0.56.26 or older carries the tombstone marker itself:
+        # its metadata was shared with the row that was being deleted. Written
+        # back as it is, the restored card would stay hidden.
+        _meta = restored.get("_log_meta")
+        if isinstance(_meta, dict):
+            restored["_log_meta"] = {
+                k: v for k, v in _meta.items() if k not in _TOMBSTONE_META
+            }
         touch_last_activity(restored, _utc_now_iso())
         existing = next((t for t in tasks if t.get("id") == tid), None)
         if existing is not None:

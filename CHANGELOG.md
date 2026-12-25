@@ -37,6 +37,8 @@
 - `print-stats` counts a card as done at its completion time. It used the last
   activity, so a comment or a link added to an old card made it look newly
   finished in the `--notify` message.
+- Undo with the data of a delete from 0.56.26 or older shows the card again. It
+  reported success while the card stayed hidden.
 - A service no longer ends at the start because a newer version is on PyPI.
   `notifyd`, `gui`, `board`, `mcp`, `serve`, `watch` and `watch-ci` write one
   warning and go on. Under systemd the refusal was an endless restart loop, so

@@ -24,6 +24,7 @@ from conftest import seed_db_from_doc
 from scitex_cards._health import _check_terminal_state_honest
 from scitex_cards._model import TaskValidationError, load_tasks
 from scitex_cards._store_lifecycle import complete_task, delete_task, restore_task
+from scitex_cards._store_list import list_tasks
 from scitex_cards._store_mutate import update_task
 
 _STAMP = {"completed_at": "2026-08-01T00:00:00Z", "completed_by": "someone"}
@@ -162,3 +163,14 @@ def test_a_refused_update_leaves_the_callers_metadata_alone(postgres_dsn):
         update_task(store, "w", _log_meta=meta, title="")
     # Assert
     assert meta == _STAMP
+
+def test_undo_with_a_payload_of_an_older_version_shows_the_card(postgres_dsn):
+    # Arrange - up to 0.56.26 the payload carried the marker of the tombstone
+    store = _store([{"id": "x", "title": "X", "status": "blocked"}])
+    complete_task(store, "x", by="tester")
+    removed = delete_task(store, "x")["removed"]
+    removed["_log_meta"] |= {"deleted_at": "2026-12-01T00:00:00Z", "deleted_by": "a"}
+    # Act
+    restore_task(store, removed)
+    # Assert
+    assert [t["id"] for t in list_tasks(store)] == ["x"]
