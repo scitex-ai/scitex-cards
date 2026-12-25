@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.57.0] - 2026-12-25
+
 ### Fixed
 
 - Two hosts that change the same card at the same time both keep their change.
