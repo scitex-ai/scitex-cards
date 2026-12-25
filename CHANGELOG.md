@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- A service no longer ends at the start because a newer version is on PyPI.
+  `notifyd`, `gui`, `board`, `mcp`, `serve`, `watch` and `watch-ci` write one
+  warning and go on. Under systemd the refusal was an endless restart loop, so
+  every release stopped the notifications. Other commands still refuse. If you
+  set `SCITEX_DEV_CURRENCY_SEVERITY=error` or the `currency_severity` knob to
+  `error`, services refuse as well.
+- The "TOLERATED (read-side)" warning is logged once per card and process, and
+  again when the value changes. A service wrote it on every tick.
+
 ## [0.56.28] - 2026-12-25
 
 ### Fixed

@@ -32,7 +32,6 @@ import sys
 
 import click
 
-from .._currency import check_currency
 from ._compat import spec_command_kwargs, spec_group_kwargs
 from ._mcp_channel_verb import attach_channel_verb
 from ._mcp_install import _fleet_apply_one, attach_install_verbs  # noqa: F401
@@ -163,17 +162,8 @@ def _attach_unified_start(group: click.Group) -> None:
                 f"({mode})"
             )
             return
-        # CURRENCY gate, first line of the REAL launch path (operator
-        # directive: stale/broken installs ERROR, never warn). Already
-        # covered transitively by `main()`'s group callback in `_cli/
-        # _main.py` — every `scitex-cards` invocation is gated there before
-        # any subcommand runs — but called again here, explicitly, at the
-        # actual server-start call site: this is the one place that matches
-        # `_SERVER_PATH` (the module a client could also launch directly via
-        # `fastmcp run scitex_cards._mcp_server:mcp`, bypassing this CLI
-        # entirely — see `_mcp_server.py`'s note on that gap). No-op when
-        # scitex-dev is absent.
-        check_currency()
+        # The CURRENCY gate already ran in `main()`'s group callback. `mcp` is a
+        # service there: a stale install is one warning, not a refusal.
         mcp_obj, hint = _try_import_mcp()
         if mcp_obj is None:
             raise click.ClickException(hint)

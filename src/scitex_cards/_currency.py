@@ -46,6 +46,13 @@ CREATES the very fault the gate detects (the full chain is in
 agent with no working rail AND a harmful instruction. A gate that cannot be
 satisfied is a trap, not a gate.
 
+A SERVICE WARNS TOO, on any host. A daemon that refuses to start has nobody in
+front of it to run the remedy: under systemd it only restarts and refuses again
+(measured 2026-12-25: more than 3,000 restarts in a morning, no notifications),
+so every release would take the running services down. ``check_currency(service=
+True)`` therefore warns and goes on, unless the user SET the severity to
+``error`` — the built-in default of ``error`` is not such a setting.
+
 THE VISIBILITY ASYMMETRY (incident 2026-07-29, measured by agent ``grant``)
 --------------------------------------------------------------------------
 scitex-cards has TWO rails into the same store, and only ONE of them is
@@ -228,11 +235,31 @@ def _load_currency_checker():
         return None
 
 
+def _error_severity_is_set() -> bool:
+    """True when the user SET the severity to ``error`` (environment or knob).
+
+    scitex-dev's ladder ends in a built-in ``error``, so a refusal alone does
+    not say whether anybody asked for it. An empty default tells the two apart.
+    The knob reader is private to scitex-dev: if it is gone or fails, the answer
+    is "not set", because a service must not end over that question.
+    """
+    if (os.environ.get(CURRENCY_SEVERITY_ENV) or "").strip().lower() == "error":
+        return True
+    try:
+        from scitex_dev._release.check_editable_drift import _resolve_severity
+
+        return _resolve_severity(key="currency_severity", default="") == "error"
+    except _RAIL_SAFE_ERRORS:
+        return False
+
+
 def check_currency(
     *,
+    service: bool = False,
     is_overlay: Callable[[], bool] = _running_over_overlay,
     load_ensure_current: Callable[[], Callable[[str], None] | None]
     = _load_ensure_current,
+    error_is_set: Callable[[], bool] = _error_severity_is_set,
 ) -> None:
     """Raise (bare host) or warn (overlay) when this install is stale or broken.
 
@@ -249,6 +276,8 @@ def check_currency(
       leave them with no working rail and an instruction that harms. The
       emitted text is scrubbed of every in-place install command, INCLUDING
       scitex-dev's verbatim message.
+    * SERVICE (``service=True``) — a warning with scitex-dev's message, and NO
+      raise, unless the user set the severity to ``error``.
     """
     ensure_current = load_ensure_current()
     if ensure_current is None:  # scitex-dev absent: the documented no-op
@@ -256,9 +285,16 @@ def check_currency(
     try:
         ensure_current(_DIST_NAME)
     except Exception as exc:  # noqa: BLE001 - re-raised or warned below
-        if not is_overlay():
+        if is_overlay():
+            _LOGGER.warning("%s", overlay_warning_text(_stale_detail(exc)))
+        elif service and not error_is_set():
+            _LOGGER.warning(
+                "%s — this service goes on with the installed version; "
+                "restart it after the upgrade.",
+                _stale_detail(exc),
+            )
+        else:
             raise
-        _LOGGER.warning("%s", overlay_warning_text(_stale_detail(exc)))
 
 
 # --------------------------------------------------------------------------- #
