@@ -97,7 +97,7 @@ jobs:
           POSTGRES_PASSWORD: scitex
           POSTGRES_DB: scitex
         ports:
-          - 5432:5432
+          - '127.0.0.1:5432:5432'
         # Without a health check the steps race the server's startup and fail
         # with a connection error that reads exactly like a real defect.
         options: >-
