@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.56.28] - 2026-12-25
+
 ### Fixed
 
 - Keep mobile navigation compact, size the Cards app to its host content frame,
