@@ -88,14 +88,17 @@ def _lock_holder(conn, identity) -> dict | None:
     return dict(row) if row else None
 
 
-def _migration_lock_is_awaited(conn) -> bool:
+def _builds_tables(conn, application: str) -> bool:
+    """Whether a connection named ``application`` waits for the migration lock.
+
+    By name, because other tests on the same server wait for that lock too.
+    """
     row = conn.fetchone(
-        "SELECT count(*) AS n FROM pg_locks WHERE locktype = 'advisory' "
-        "AND NOT granted AND objsubid = 1 "
-        "AND classid = ?::bigint::oid AND objid = ?::bigint::oid "
-        "AND database = (SELECT oid FROM pg_database "
-        "                WHERE datname = current_database())",
-        [_ADVISORY_LOCK_KEY >> 32, _ADVISORY_LOCK_KEY & 0xFFFFFFFF],
+        "SELECT count(*) AS n FROM pg_locks l JOIN pg_stat_activity a USING (pid) "
+        "WHERE a.application_name = ? AND l.locktype = 'advisory' "
+        "AND NOT l.granted AND l.objsubid = 1 "
+        "AND l.classid = ?::bigint::oid AND l.objid = ?::bigint::oid",
+        [application, _ADVISORY_LOCK_KEY >> 32, _ADVISORY_LOCK_KEY & 0xFFFFFFFF],
     )
     conn.rollback()
     return row["n"] > 0
@@ -104,6 +107,8 @@ def _migration_lock_is_awaited(conn) -> bool:
 @pytest.fixture
 def holder_during_second_half(cluster, tenants) -> dict:
     """Who holds the provision lock while the card tables are being built."""
+    application = tenants[0][0]
+    os.environ[ENV_WORKSPACE_DB] = f"{cluster}&application_name={application}"
     blocker = connect(cluster, read_only=False, rows_by_name=True)
     watcher = connect(cluster, read_only=True, rows_by_name=True)
     try:
@@ -112,7 +117,7 @@ def holder_during_second_half(cluster, tenants) -> dict:
             provision = pool.submit(provision_workspace_store, *tenants[0])
             try:
                 deadline = time.monotonic() + _WAIT_S
-                while not _migration_lock_is_awaited(watcher):
+                while not _builds_tables(watcher, application):
                     if provision.done() or time.monotonic() > deadline:
                         pytest.fail("the provision never reached the second half")
                     time.sleep(0.02)
