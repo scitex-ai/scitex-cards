@@ -20,6 +20,7 @@ import concurrent.futures as cf
 import contextlib
 import os
 import time
+from collections.abc import Iterator
 import uuid
 
 import psycopg
@@ -105,7 +106,7 @@ def _builds_tables(conn, application: str) -> bool:
 
 
 @pytest.fixture
-def holder_during_second_half(cluster, tenants) -> dict:
+def holder_during_second_half(cluster, tenants) -> Iterator[dict]:
     """Who holds the provision lock while the card tables are being built."""
     application = tenants[0][0]
     os.environ[ENV_WORKSPACE_DB] = f"{cluster}&application_name={application}"
@@ -125,7 +126,7 @@ def holder_during_second_half(cluster, tenants) -> dict:
             finally:
                 blocker.rollback()
             provision.result(timeout=_WAIT_S)
-        return holder or {}
+        yield holder or {}
     finally:
         watcher.close()
         blocker.close()
