@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.56.29] - 2026-12-25
+
 ### Fixed
 
 - A registered agent can read its inbox again after a direct message. The poll
