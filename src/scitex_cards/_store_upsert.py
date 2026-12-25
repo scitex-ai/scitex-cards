@@ -50,6 +50,7 @@ from ._model import _save_doc_unlocked
 from ._store_card_lock import card_lock
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
+from ._store_mutate import _acting_agent
 from ._touch import touch_last_activity
 
 __all__ = ["upsert_task"]
@@ -242,7 +243,15 @@ def upsert_task(
     # cards, which take the same lock.
     if action == "created":
         _emit_card_event(
-            resolved, card_id, "status_changed" if action != "created" else "created"
+            "card_created", card_id, actor=_acting_agent(), store=resolved
+        )
+    elif action == "reopened":
+        _emit_card_event(
+            "status_changed",
+            card_id,
+            actor=_acting_agent(),
+            extra={"from": prior_status, "to": status},
+            store=resolved,
         )
 
     result["_upsert_action"] = action

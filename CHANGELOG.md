@@ -32,6 +32,12 @@
   limit in the address (`?connect_timeout=...`) wins.
 - Error messages no longer show the database password when it contains
   characters that should be percent-encoded.
+- An agent that registers while it is running keeps its doorbell and its open
+  receipts from before the registration.
+- `sync-github` skips deleted cards. One of them stopped every later import. It
+  also gives up when `gh` does not answer for two minutes.
+- "Resolve" on the board answers 404 for a deleted card.
+- `upsert_task` sends its notification for a created or reopened card.
 
 ## [0.56.28] - 2026-12-25
 

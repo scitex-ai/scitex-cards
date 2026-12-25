@@ -89,7 +89,7 @@ def handle_resolve(request, board):
             (t for t in tasks if isinstance(t, dict) and t.get("id") == task_id),
             None,
         )
-        if task is None:
+        if task is None or _is_tombstoned(task):
             return JsonResponse({"error": f"no task with id {task_id!r}"}, status=404)
 
         # Idempotent: already-done = no-op success (a double-click on the FE

@@ -378,15 +378,21 @@ class LocalBackend:
         # so the two fields cannot disagree. A record already on the page is
         # not duplicated here. Pure read: advances no cursor, confirms nothing.
         receipts_by_id: dict[str, Mapping[str, Any]] = {}
-        for receipt in receipts(recipient_id, store=store):
-            rid = receipt.get("id")
-            if rid is not None:
-                receipts_by_id[rid] = receipt
+        # EVERY key, like the page and `outstanding` above: what arrived before
+        # the agent registered lives under its plain name.
+        for key in keys:
+            for receipt in receipts(key, store=store):
+                rid = receipt.get("id")
+                if rid is not None:
+                    receipts_by_id[rid] = receipt
+                    notification_recipients[str(rid)] = key
         outstanding_records = outstanding_records_off_page(
             notifications,
             sorted(outstanding),
             receipts_by_id,
-            rotate=lambda r: _maybe_rotate(r, recipient_id),
+            rotate=lambda r: _maybe_rotate(
+                r, notification_recipients[str(r.get("id"))]
+            ),
         )
 
         from ._store_target import store_label
