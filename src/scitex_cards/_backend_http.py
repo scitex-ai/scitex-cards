@@ -237,10 +237,17 @@ class HubBackend:
         return self._call("update_task", fields)
 
     def complete_task(
-        self, tasks_path: Any, task_id: str, by: str | None = None
+        self,
+        tasks_path: Any,
+        task_id: str,
+        by: str | None = None,
+        pr_url: str | None = None,
     ) -> dict:
         self._forbid_store(tasks_path)
         kwargs = self._identity("complete_task", {"task_id": task_id, "by": by})
+        # A hub from before 24 December 2026 refuses the unknown key.
+        if pr_url is not None:
+            kwargs["pr_url"] = pr_url
         return self._call("complete_task", kwargs)
 
     def get_task(self, tasks_path: Any, task_id: str) -> dict:

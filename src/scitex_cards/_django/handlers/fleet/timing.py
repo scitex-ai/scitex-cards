@@ -54,6 +54,8 @@ import datetime as _dt
 import statistics
 from typing import Iterable, Optional
 
+from ...._task import _is_tombstoned
+
 #: Default sliding-window in days; matches the operator brief.
 _DEFAULT_WINDOW_DAYS: int = 30
 
@@ -232,6 +234,8 @@ def compute_timing(
     in_window: list[tuple[dict, dict]] = []
     missing = 0
     for t in tasks:
+        if _is_tombstoned(t):
+            continue  # an old delete left the completion time in place
         completed_raw = _log_meta_ts(t, "completed_at")
         completed = _parse_iso(completed_raw)
         if completed is None:

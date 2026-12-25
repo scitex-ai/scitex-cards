@@ -128,9 +128,13 @@ class LocalBackend:
         return _store.update_task(tasks_path, task_id, **fields)
 
     def complete_task(
-        self, tasks_path: Any, task_id: str, by: str | None = None
+        self,
+        tasks_path: Any,
+        task_id: str,
+        by: str | None = None,
+        pr_url: str | None = None,
     ) -> dict:
-        return _store.complete_task(tasks_path, task_id, by=by)
+        return _store.complete_task(tasks_path, task_id, by=by, pr_url=pr_url)
 
     def get_task(self, tasks_path: Any, task_id: str) -> dict:
         return _store.get_task(tasks_path, task_id)

@@ -626,4 +626,15 @@ def test_compute_timing_invalid_window_days_falls_back_to_default():
     assert result["window_days"] == 30
 
 
+def test_compute_timing_does_not_count_a_deleted_card_as_done():
+    # Arrange: deletes before 0.57 left the completion time in place.
+    deleted = _task()
+    deleted["status"] = "cancelled"
+    deleted["_log_meta"]["deleted_at"] = _iso(5)
+    # Act
+    out = compute_timing([deleted], now=_NOW)
+    # Assert
+    assert out["n_tasks_in_window"] == 0
+
+
 # EOF

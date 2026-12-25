@@ -2,6 +2,42 @@
 
 ## [Unreleased]
 
+## [0.56.28] - 2026-12-25
+
+### Fixed
+
+- Keep mobile navigation compact, size the Cards app to its host content frame,
+  and let the stacked Board/Details region scroll. Preserve the existing
+  Details button, rail and keyboard expansion without click-bubbling reversal.
+- A card that is not done no longer counts as finished work. Deleting a done
+  card left its completion time in place, and a card that already had a wrong
+  completion time could not be corrected. Now a delete removes the time, and any
+  status update of a card that is not done removes it too. Undo of a delete
+  brings it back. (#1177)
+- The health check no longer says "blocked on nothing" about a card that waits
+  for an operator decision, a compute resource or another agent. (#1177)
+- The health check no longer lists deleted cards with a wrong completion time.
+  Its hint named a command that cannot change a deleted card.
+- The throughput numbers and the time view leave out deleted cards. A deleted
+  card that still had a completion time was counted as finished work.
+- `watch --push` wakes agents again. The message had no text, so the agent
+  refused it and stayed asleep. It now carries one line of plain text with the
+  card, its title and what changed. (#1129)
+- `skills install` wrote to the old folder `~/.scitex/dev/skills/`, so the
+  current skills folder stayed out of date. It now installs into
+  `~/.scitex/skills/cards/public/` and links the skills into `~/.agents/skills/`
+  (Codex reads it; needs scitex-dev 0.73) and `~/.claude/skills/`. `--dest` still writes to a folder of
+  your choice. (#1181)
+- `done --pr-url URL` works. The guide calls this option required, but the
+  command refused it with "No such option". The link and the completion are now
+  saved together. On a card that is already done, only the link is added. The MCP
+  tool `complete_task` takes `pr_url` too, also with a remote hub.
+
+### Changed
+
+- CI: the docs check can run on GitHub's own machines when the organization
+  variable `CI_CHECKS_RUNS_ON` says so. Releases stay on our runners.
+
 ## [0.56.27] - 2026-12-12
 
 - Every web page mounts the shared SciTeX app header (title, version, project

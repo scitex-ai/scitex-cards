@@ -260,6 +260,18 @@ def test_complete_task_stamps_the_remote_agent_as_completer(hub, postgres_dsn):
     assert on_disk["_log_meta"]["completed_by"] == "remote-agent"
 
 
+def test_complete_task_saves_the_link_through_the_hub(hub, postgres_dsn):
+    # Arrange
+    backend = get_backend()
+    _add(backend, "hb-link")
+    url = "https://github.com/o/r/pull/1"
+    # Act
+    backend.complete_task(None, "hb-link", pr_url=url)
+    on_disk = _store.get_task(hub["store"], "hb-link")
+    # Assert
+    assert on_disk["pr_url"] == url
+
+
 def test_list_tasks_reads_the_hub_store(hub, postgres_dsn):
     # Arrange
     backend = get_backend()

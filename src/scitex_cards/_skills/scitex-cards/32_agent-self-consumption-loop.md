@@ -49,8 +49,7 @@ task_id="$(echo "$task_json" | jq -r .id)"
 scitex-cards update "$task_id" --add-comment "step 1 done, starting step 2"
 
 # 4. On completion:
-scitex-cards update "$task_id" --status done --pr-url "$pr_url" \
-  --add-comment "merged PR #<n>"
+scitex-cards done "$task_id" --pr-url "$pr_url"
 
 # 5. If blocked, name the blocker:
 scitex-cards update "$task_id" --status blocked --blocker dependency \
