@@ -199,15 +199,16 @@ def comment_task(
     # path, IN ADDITION to the legacy `card-message` dispatch above (NOT a
     # replacement; any double-notify is C4's dedup concern). Fail-soft,
     # post-persist; reuses the comment's own ts so a downstream timeline
-    # can correlate. `extra` carries the comment body (no stable comment-
-    # id exists on the entry shape, so body is the available payload).
+    # can correlate. `extra` carries the comment body and its id.
     # (hook-bypass: line-limit)
     _emit_card_event(
         "commented",
         task_id,
         actor=author,
         ts=entry["ts"],
-        extra={"body": entry["text"]},
+        # The comment id tells two comments in one second apart: the inbox
+        # otherwise takes (type, card, second, actor) for the same event.
+        extra={"body": entry["text"], "comment_id": entry["id"]},
         store=tasks_path,  # hook-bypass: line-limit
         entry_points=entry_points,
     )

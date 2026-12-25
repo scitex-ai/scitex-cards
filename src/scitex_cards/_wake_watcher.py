@@ -33,14 +33,13 @@ consumption-loop.md`` for the canonical 7-step loop.
 
 Agent registry (where to find each peer's a2a port):
 
-  A ``agents:`` top-level list in tasks.yaml. Each entry:
-  ``{name: scitex-cards, a2a_port: 41234}``. This static list is
-  scitex-cards's own SSoT for the agent port table — no external
-  runtime is consulted.
+  The users registry (``register_user(..., a2a_port=..., turn_url=...)``).
+  An ``agents:`` list in the document (``{name, a2a_port}``) still wins.
 
 Per-agent debounce: at most ONE wake per ``min_wake_interval`` seconds
 per agent. Prevents a hot-loop when an agent comments on its own task
-several times in quick succession.
+several times in quick succession. The latest wake inside the window is sent
+when the window has passed.
 
 Fan-out (P2, ADR-0009): each detected change wakes the card OWNER
 (``agent`` / ``assignee``) AND every entry in the card's persistent
@@ -55,6 +54,7 @@ its watchers.
 from __future__ import annotations
 
 import fcntl
+import http.client
 import json
 import scitex_logging as slogging
 import os
@@ -202,11 +202,15 @@ class WatcherState:
     seeded: bool = False
     # Per-agent debounce: agent name -> last-wake timestamp.
     last_wake_at: dict[str, float] = field(default_factory=dict)
-    # Store mtime processed on the last tick. When it is unchanged the
-    # next tick short-circuits BEFORE any parse — a quiet board costs a
-    # single stat() per tick, not a full ~9 MB store re-parse. This is the
-    # structural cure for the every-interval unconditional-reload spiral.
-    last_mtime: Optional[float] = None
+    # Wakes held back by the debounce or refused by the receiver: the latest
+    # one per agent, sent once its window has passed. A change is never dropped,
+    # because the snapshot has already moved past it.
+    pending: dict[str, WakeRecord] = field(default_factory=dict)
+    # Fingerprint of the cards processed on the last tick. When it is unchanged
+    # the next tick reads nothing — a quiet board costs one small query, not a
+    # full parse. This is the structural cure for the reload spiral. The store
+    # is a database, so a file date answers nothing about it.
+    last_fingerprint: Optional[str] = None
 
 
 def _recipients(task: dict) -> list[str]:
@@ -321,18 +325,28 @@ def detect_changes(
     state.snapshot = new_snapshot
     state.seeded = True
 
-    # Per-agent debounce — drop wakes that fire within min_wake_interval
-    # of a prior wake for the same agent.
+    return _release_wakes(state, wakes, now, min_wake_interval_s)
+
+
+def _release_wakes(
+    state: WatcherState,
+    wakes: list[WakeRecord],
+    now: float,
+    min_wake_interval_s: float,
+) -> list[WakeRecord]:
+    """At most one wake per agent and window; the latest other one waits."""
     kept: list[WakeRecord] = []
-    for w in wakes:
-        last = state.last_wake_at.get(w.agent, 0.0)
-        if now - last < min_wake_interval_s:
-            logger.debug(
-                "wake-watcher: debounced %s on %s (last %.1fs ago)",
-                w.trigger_kind,
-                w.agent,
-                now - last,
-            )
+    waiting = list(state.pending.values())
+    state.pending = {}
+    for w in [*wakes, *waiting]:
+        last = state.last_wake_at.get(w.agent)
+        if last is not None and now - last < min_wake_interval_s:
+            if w in waiting:
+                # An older one: kept only if nothing newer waits or was sent.
+                if last != now:
+                    state.pending.setdefault(w.agent, w)
+            else:
+                state.pending[w.agent] = w
             continue
         kept.append(w)
         state.last_wake_at[w.agent] = now
@@ -340,32 +354,44 @@ def detect_changes(
 
 
 def post_wake(
-    a2a_port: int,
+    a2a_port: int | str,
     payload: dict,
     *,
     timeout_s: float = DEFAULT_REQUEST_TIMEOUT_S,
 ) -> bool:
-    """POST a wake payload to ``http://127.0.0.1:<port>/v1/turn``.
+    """POST a wake payload to an agent's ``/v1/turn``.
 
-    Returns ``True`` on a 2xx response, ``False`` on any failure
-    (connection refused / non-2xx / timeout). The watcher logs + skips
-    on failure; the next polling tick re-derives the diff so the wake
-    is NOT queued.
+    ``a2a_port`` is a local port or, from the users registry, a full URL.
+    Returns ``True`` on a 2xx response, ``False`` on any failure (connection
+    refused / non-2xx / timeout / broken answer). The watcher sends a failed
+    wake again after the debounce window.
     """
-    url = f"http://127.0.0.1:{a2a_port}{WAKE_PATH}"
-    data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=data,
-        method="POST",
-        headers={"Content-Type": "application/json"},
+    url = (
+        a2a_port
+        if isinstance(a2a_port, str)
+        else f"http://127.0.0.1:{a2a_port}{WAKE_PATH}"
     )
+    data = json.dumps(payload).encode("utf-8")
     try:
+        req = urllib.request.Request(
+            url,
+            data=data,
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
         with urllib.request.urlopen(req, timeout=timeout_s) as resp:
             return 200 <= resp.status < 300
-    except (urllib.error.URLError, OSError) as exc:
+    except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as exc:
         logger.info("wake-watcher: POST to %s failed: %s", url, exc)
         return False
+
+
+def _registered_turn_url(agent: str) -> Optional[str]:
+    """The endpoint ``agent`` has in the users registry (URL or a2a port)."""
+    from scitex_cards._users import resolve_user, user_turn_url
+
+    user = resolve_user(agent)
+    return None if user is None else user_turn_url(user)
 
 
 def resolve_agent_port(
@@ -409,10 +435,10 @@ def run_watcher_once(
 
     Two anti-spiral properties hold here:
 
-    * **mtime short-circuit** — after seeding, a tick on an UNCHANGED
-      store returns immediately (a single ``stat()``, no parse, no diff,
-      no push). A quiet board therefore does no work per interval, so the
-      "unconditional full reload every tick" spiral cannot start.
+    * **fingerprint short-circuit** — after seeding, a tick on an UNCHANGED
+      store reads and diffs nothing (one small query). A quiet board therefore
+      does no work per interval, so the "unconditional full reload every tick"
+      spiral cannot start.
     * **single parse per tick** — the store is parsed ONCE via
       :func:`scitex_cards._model.load_doc`; both the task list AND the
       static ``agents:`` registry come from that one ``safe_load`` (the
@@ -420,47 +446,49 @@ def run_watcher_once(
     """
     # Lazy import: keep watcher importable without the rest of the
     # package's heavy store / Django modules in scope.
+    from scitex_cards._db import tasks_content_fingerprint
     from scitex_cards._model import load_doc
 
     path = Path(path).expanduser()
+    now = time.monotonic() if now is None else now
 
-    try:
-        mtime = path.stat().st_mtime
-    except OSError:
-        mtime = None
-    # Nothing changed since the last processed tick — do no work.
-    if state.seeded and mtime is not None and mtime == state.last_mtime:
-        return []
-
-    try:
-        data = load_doc(path, validate=True)
-    except Exception as exc:  # pragma: no cover - validation drift
-        logger.warning("wake-watcher: load failed, skip tick: %s", exc)
-        return []
-    tasks = data.get("tasks") or []
-    state.last_mtime = mtime
-
-    wakes = detect_changes(
-        state,
-        tasks,
-        now=now,
-        min_wake_interval_s=min_wake_interval_s,
-    )
+    # Taken BEFORE the read: a write in between is seen again, never missed.
+    fingerprint = tasks_content_fingerprint()
+    data: dict = {}
+    if state.seeded and fingerprint is not None and (
+        fingerprint == state.last_fingerprint
+    ):
+        wakes = _release_wakes(state, [], now, min_wake_interval_s)
+    else:
+        try:
+            data = load_doc(path, validate=True)
+        except Exception as exc:  # pragma: no cover - validation drift
+            logger.warning("wake-watcher: load failed, skip tick: %s", exc)
+            return []
+        state.last_fingerprint = fingerprint
+        wakes = detect_changes(
+            state,
+            data.get("tasks") or [],
+            now=now,
+            min_wake_interval_s=min_wake_interval_s,
+        )
     if post and wakes:
-        # Static agents come from the SAME parse above — the file stays
-        # the SSoT for both task data + agent registry, at one parse/tick.
         static_agents = [a for a in (data.get("agents") or []) if isinstance(a, dict)]
         for w in wakes:
-            port = resolve_agent_port(w.agent, static_agents=static_agents)
-            if port is None:
-                logger.info(
-                    "wake-watcher: no port for %s, skip wake (%s on %s)",
+            address = resolve_agent_port(
+                w.agent, static_agents=static_agents
+            ) or _registered_turn_url(w.agent)
+            if address is None:
+                logger.warning(
+                    "wake-watcher: %s has no a2a_port or turn_url in the users "
+                    "registry, skip wake (%s on %s)",
                     w.agent,
                     w.trigger_kind,
                     w.task_id,
                 )
                 continue
-            post_wake(port, w.to_payload(store_path=str(path)))
+            if not post_wake(address, w.to_payload(store_path=str(path))):
+                state.pending.setdefault(w.agent, w)
     return wakes
 
 

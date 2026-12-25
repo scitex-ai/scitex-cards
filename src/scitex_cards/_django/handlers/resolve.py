@@ -114,6 +114,14 @@ def handle_resolve(request, board):
         # round-trip-fail the next load.
         task.pop("blocker", None)
 
+        log_meta = task.get("_log_meta")
+        task["_log_meta"] = {
+            **(log_meta if isinstance(log_meta, dict) else {}),
+            "completed_at": _utc_now_iso(),
+            "completed_by": actor.strip(),
+        }
+        touch_last_activity(task, task["_log_meta"]["completed_at"])
+
         resolve_comment = stamp_comment_id(
             {
                 "ts": datetime.datetime.now(datetime.timezone.utc)
@@ -123,8 +131,7 @@ def handle_resolve(request, board):
                 "text": (
                     f"[RESOLVED via board-v3] flipped status={prior_status!r}→done"
                     + (f", blocker={prior_blocker!r}→null" if prior_blocker else "")
-                    + ". Owning agent will pick up via AutoRefresh"
-                    + " / NotificationPort.publish."
+                    + "."
                 ),
             }
         )
@@ -142,6 +149,13 @@ def handle_resolve(request, board):
         except TaskValidationError as exc:
             return JsonResponse({"error": str(exc)}, status=400)
     _reset_cache()
+
+    # The same two messages as `complete_task`: the people on this card, and
+    # the owners of the cards that waited for it.
+    _emit_unblock_for_dependents(board.store_path, task_id, by=actor.strip())
+    _emit_card_event(
+        "completed", task_id, actor=actor.strip(), store=board.store_path
+    )
 
     # Notification publish — uses scitex_cards._adapters.InProcessPubSub default
     # from PR #55. The fleet wires SacChannelNotificationAdapter via

@@ -18,6 +18,15 @@
 - A comment that another host stores during a card write is no longer deleted.
 - A heartbeat, a new alias or a new mute no longer undoes registrations and
   aliases that another host has just saved. Each writes only its own user.
+- `watch --push` wakes agents again: it takes the address from the users
+  registry, sees every change in the PostgreSQL store, sends a wake that came
+  too soon after another one later, and repeats one that the agent refused.
+- "Resolve" on the board tells the people on the card and the owners of waiting
+  cards, and records the completion time, like `complete_task`.
+- `update_task` with a new `assignee` or `agent` changes the whole owner and
+  tells the new one.
+- Every comment sends its own notification, also when two are written within the
+  same second.
 
 ## [0.56.28] - 2026-12-25
 
