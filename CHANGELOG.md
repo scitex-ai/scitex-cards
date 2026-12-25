@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Creating a workspace works through a connection pooler in transaction mode
+  (PgBouncer). The lock that lets one program at a time create a workspace could
+  stay behind in the pool, so that the next one waited for ever, or it was lost
+  and two programs worked at once. Everything now happens in one transaction on
+  one connection, so a pool of size 1 is enough. A failed attempt leaves nothing
+  behind, not even an entry in the list of workspaces.
+- Programs that create the first workspaces of a new database at the same time
+  no longer fail with a duplicate key error.
+- Queries through a pooler without support for prepared statements no longer
+  fail with "prepared statement already exists".
+
 ## [0.57.0] - 2026-12-25
 
 ### Fixed
