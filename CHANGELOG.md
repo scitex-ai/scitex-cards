@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Two hosts that change the same card at the same time both keep their change.
+  The lock was a file on one machine, so the second write erased the first and
+  both reported success. The read, the change and the write now happen in one
+  database transaction that holds the card. A change of one card is also no
+  longer refused because another host has just added a new card.
+
 ## [0.56.28] - 2026-12-25
 
 ### Fixed

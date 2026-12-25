@@ -26,6 +26,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
+from ._store_card_lock import card_lock
 from ._store_arg import refuse_ineffective_store
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
@@ -58,7 +59,7 @@ def comment_task(
     in-process consumers and by no-mock tests (PA-306-compliant) that
     observe the emitted event via a real fake handler.
     """
-    from . import _model, _task
+    from . import _task
     from ._store import _default_agent, _task_not_found, _utc_now_iso
     from ._store_errors import RevisionConflictError
     from ._store_single_card import (
@@ -88,7 +89,7 @@ def comment_task(
     )
     if kind:
         entry["kind"] = str(kind)
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, task_id):
         # ONE CARD IN, ONE CARD OUT. This verb used to run the whole-document
         # read-modify-write cycle: export every card (plus a COUNT(*)
         # cross-check), append to one, write the document back naming the one

@@ -46,7 +46,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ._model import _save_doc_unlocked, _store_lock
+from ._model import _save_doc_unlocked
+from ._store_card_lock import card_lock
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
 from ._touch import touch_last_activity
@@ -159,7 +160,7 @@ def upsert_task(
     action = "created"
     result: dict | None = None
 
-    with _store_lock(resolved):
+    with card_lock(resolved, card_id):
         doc, tasks = _read_write_doc(resolved)
         # A TOMBSTONED ROW MUST NOT BE RESURRECTED BY AN UPSERT. `delete_task`
         # stamps `_log_meta.deleted_at` and every read excludes it; treating
@@ -239,12 +240,10 @@ def upsert_task(
 
     # Outside the lock: the emit re-loads the store and may comment on other
     # cards, which take the same lock.
-    try:
+    if action == "created":
         _emit_card_event(
             resolved, card_id, "status_changed" if action != "created" else "created"
         )
-    except Exception:  # noqa: BLE001 — an event must not fail the write
-        pass
 
     result["_upsert_action"] = action
     return result

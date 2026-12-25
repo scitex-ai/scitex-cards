@@ -63,6 +63,7 @@ from ._db_payload import card_from_payload
 from ._mirror_hashes import _HASH_DDL, HASH_TABLE, _card_hash
 from ._mirror_rows import _write_card
 from ._store_canonical_read import _guarded_connection
+from ._store_card_lock import held_connection_for_write
 from ._store_errors import RevisionConflictError
 from ._validate import WRITE_SOURCE, _validate_tasks
 
@@ -140,7 +141,8 @@ def write_card_or_raise(
     if not task_id:
         raise ValueError("write_card_or_raise: the card has no 'id'")
     _validate_tasks([card], source=WRITE_SOURCE, strict=True)
-    conn = _guarded_connection(target)
+    held = held_connection_for_write(target)
+    conn = _guarded_connection(target) if held is None else held
     try:
         counts = _write_card(conn, card, expected_revision=expected_revision)
         if counts.get("revision_skipped"):
@@ -170,7 +172,8 @@ def write_card_or_raise(
             pass
         raise
     finally:
-        conn.close()
+        if held is None:
+            conn.close()
 
 
 __all__ = ["CAS_ATTEMPTS", "read_card_or_raise", "write_card_or_raise"]

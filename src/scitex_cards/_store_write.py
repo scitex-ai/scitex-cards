@@ -130,8 +130,10 @@ def save_tasks(
     # read-modify-write must either use :func:`edit_tasks` (one lock across
     # the whole cycle) or pass ``expected_generation`` from
     # :func:`store_generation` so a stale write is refused, never applied.
+    from ._store_card_lock import card_lock
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    with _store_lock(path):
+    with card_lock(path):
         if expected_generation is not None:
             current = store_generation(path)
             if current != expected_generation:
@@ -232,8 +234,10 @@ def edit_tasks(path: str | Path):
     genuine stamp; only LEAVING ``done`` clears.
     """
     path = Path(path).expanduser()
+    from ._store_card_lock import card_lock
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    with _store_lock(path):
+    with card_lock(path):
         # THE DATABASE is the store: load_doc reads it (and fail-louds if it
         # is missing). The old `if path.exists() else {}` gated on the
         # YAML store PATH, which is NEVER a real file, so it

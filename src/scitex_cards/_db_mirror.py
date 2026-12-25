@@ -231,15 +231,21 @@ def mirror_doc_incremental(
     convert one at a time rather than on a flag day.
 
     THIS IS NOT A LOCK AND DOES NOT PRETEND TO BE. Two callers naming the SAME
-    card still race; that case wants ``pg_advisory_xact_lock``, and it is a much
-    smaller problem once the blast radius is one row instead of the whole board.
+    card are kept apart by :func:`scitex_cards._store_card_lock.card_lock`.
 
     Raises deliberately, like :func:`_db_bootstrap.mirror_doc` — the POLICY for a
     failed mirror (never break the user's write, never be silent) lives in
     :mod:`_dual_write`, not in the primitive.
     """
-    own_conn = conn is None
-    if own_conn:
+    own_conn = False
+    if conn is None:
+        # The transaction that already holds these cards, if a verb opened one
+        # (`_store_card_lock.card_lock`). Its commit below is what releases them.
+        from ._store_card_lock import held_connection_for_write
+
+        conn = held_connection_for_write(str(db_path))
+    if conn is None:
+        own_conn = True
         # open_db (NOT a bare driver connect) — it runs the client-version
         # gate AND init_schema, so a fresh DB has its tables. The old mirror
         # got this for free via _db_bootstrap; doing it by hand dropped it, and

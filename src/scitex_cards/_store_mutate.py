@@ -32,10 +32,10 @@ from pathlib import Path
 from ._model import (
     TaskValidationError,
     _save_doc_unlocked,
-    _store_lock,
 )
 from ._store_add import add_task  # noqa: F401 -- re-export, see module docstring
 from ._store_arg import refuse_ineffective_store
+from ._store_card_lock import card_lock
 from ._store_clocks import (
     _clear_completion_stamp_on_leaving_done,
     _stamp_blocked_at,
@@ -248,7 +248,7 @@ def update_task(
     # a place they never looked.
     from ._tolerated import collect as _collect_tolerated
 
-    with _collect_tolerated(task_id) as _tolerated, _store_lock(resolved):
+    with _collect_tolerated(task_id) as _tolerated, card_lock(resolved, task_id):
         doc, tasks = _read_write_doc(resolved)
         for task in tasks:
             # See `_task._is_tombstoned`: a deleted card's row is retained

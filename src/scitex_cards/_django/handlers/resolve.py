@@ -65,8 +65,15 @@ def handle_resolve(request, board):
         actor = os.environ.get("USER") or "operator"
 
     from scitex_cards import TaskValidationError
-    from scitex_cards._model import _save_doc_unlocked, _store_lock
-    from scitex_cards._store import _read_write_doc
+    from scitex_cards._model import _save_doc_unlocked
+    from scitex_cards._store_card_lock import card_lock
+    from scitex_cards._store import _read_write_doc, _utc_now_iso
+    from scitex_cards._store_events import (
+        _emit_card_event,
+        _emit_unblock_for_dependents,
+    )
+    from scitex_cards._task import _is_tombstoned
+    from scitex_cards._touch import touch_last_activity
 
     from ..services import _reset_cache
 
@@ -76,7 +83,7 @@ def handle_resolve(request, board):
     # ``_store.resolve_task`` sibling is not used here: this endpoint's pinned
     # contract differs — the audit comment names the prior status/blocker, and
     # the already-done noop must not write at all.)
-    with _store_lock(board.store_path):
+    with card_lock(board.store_path, task_id):
         doc, tasks = _read_write_doc(board.store_path)
         task = next(
             (t for t in tasks if isinstance(t, dict) and t.get("id") == task_id),

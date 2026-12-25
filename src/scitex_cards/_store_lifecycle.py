@@ -25,7 +25,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
-from ._model import _save_doc_unlocked, _store_lock
+from ._model import _save_doc_unlocked
+from ._store_card_lock import card_lock
 from ._store_arg import refuse_ineffective_store
 from ._store_events import _emit_card_event, _emit_unblock_for_dependents
 from ._store_list import _resolved_store
@@ -148,7 +149,7 @@ def complete_task(
     resolved = _resolved_store(store)
     result: dict | None = None
     transitioned = False
-    with _store_lock(resolved):
+    with card_lock(resolved, task_id):
         doc, tasks = _read_write_doc(resolved)
         # `not _task._is_tombstoned(task)`: a tombstoned row is retained on
         # disk forever but must behave as ABSENT — completing a deleted
@@ -246,7 +247,7 @@ def resolve_task(
     who = _default_agent(actor)
     refuse_ineffective_store(store, verb="resolve_task")
     tasks_path = _resolved_store(store)
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, task_id):
         doc, tasks = _read_write_doc(tasks_path)
         target = _task._find_live_task(tasks, task_id)
         if target is None:
@@ -327,7 +328,7 @@ def reopen_task(
     who = _default_agent(by)
     refuse_ineffective_store(store, verb="reopen_task")
     tasks_path = _resolved_store(store)
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, task_id):
         doc, tasks = _read_write_doc(tasks_path)
         target = _task._find_live_task(tasks, task_id)
         if target is None:

@@ -43,6 +43,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
+from ._store_card_lock import card_lock
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
 
@@ -152,7 +153,7 @@ def rescore_task(
     new_i = _axis_or_raise("importance", importance)
     actor = _default_agent(by)
 
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path):
         doc, tasks = _read_write_doc(tasks_path)
         # See `_task._is_tombstoned`: a deleted card's row is retained
         # forever but must behave as ABSENT here.
