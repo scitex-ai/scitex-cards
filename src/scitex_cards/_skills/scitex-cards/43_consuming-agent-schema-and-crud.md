@@ -54,7 +54,7 @@ blocker on a non-blocked row raises.
   the card to read well.
 - `project` (str) — your project's directory basename (e.g.
   `scitex-cards`). Matches the canonical id prefix.
-- `host` (str) — where the work happens (`spartan` / `ywata-note-win`
+- `host` (str) — where the work happens (`cluster-a` / `laptop-a`
   / etc.).
 - `goal` (str) — WHY (parent-goal text); rendered as the 🎯 line on the
   card. One short sentence.
