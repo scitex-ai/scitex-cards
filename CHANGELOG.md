@@ -20,9 +20,11 @@
   Its hint named a command that cannot change a deleted card.
 - The throughput numbers and the time view leave out deleted cards. A deleted
   card that still had a completion time was counted as finished work.
-- `watch --push` wakes agents again. The message had no text, so the agent
-  refused it and stayed asleep. It now carries one line of plain text with the
-  card, its title and what changed. (#1129)
+- The wake message of `watch --push` carries one line of plain text with the
+  card, its title and what changed. It had no text, so an agent refused it.
+  (#1129) This alone does not wake agents: with the PostgreSQL store the command
+  finds no port for an agent and sends nothing. The inbox and `notifyd` deliver
+  as before.
 - `skills install` wrote to the old folder `~/.scitex/dev/skills/`, so the
   current skills folder stayed out of date. It now installs into
   `~/.scitex/skills/cards/public/` and links the skills into `~/.agents/skills/`
@@ -52,6 +54,17 @@
   `error`, services refuse as well.
 - The "TOLERATED (read-side)" warning is logged once per card and process, and
   again when the value changes. A service wrote it on every tick.
+
+### Before you upgrade
+
+- This version needs `scitex-sdk` 0.3.18 or newer. If your project pins an older
+  one, raise that pin first.
+- With a remote hub, upgrade the hub before the clients. An older hub refuses
+  `complete_task` with a `pr_url` (HTTP 400). Without a link it works as before.
+- `skills install --claude-symlink` no longer creates the link
+  `~/.claude/skills/scitex`; the option has an effect only together with
+  `--dest`. To keep that link, run
+  `scitex-cards skills install --dest ~/.scitex/dev/skills --claude-symlink`.
 
 ### Changed
 
