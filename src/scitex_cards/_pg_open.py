@@ -15,7 +15,10 @@ from __future__ import annotations
 
 import os
 import re
-from typing import Any
+from typing import Any, Final
+
+#: libpq's own name for the limit; the user's value wins.
+_PGCONNECT_TIMEOUT_ENV: Final[str] = "PGCONNECT_TIMEOUT"
 
 #: libpq settings. ``tcp_user_timeout`` is in milliseconds, the others seconds.
 TIME_LIMITS = {
@@ -80,7 +83,7 @@ def open_postgres(dsn: str, **kwargs: Any):
     try:
         named = conninfo_to_dict(dsn)
         limits = {k: v for k, v in TIME_LIMITS.items() if k not in named}
-        if os.environ.get("PGCONNECT_TIMEOUT"):
+        if os.environ.get(_PGCONNECT_TIMEOUT_ENV):
             limits.pop("connect_timeout", None)
         return psycopg.connect(dsn, **limits, **kwargs)
     except psycopg.Error as exc:

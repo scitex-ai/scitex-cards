@@ -39,13 +39,21 @@ def _store_comment() -> None:
         )
 
 
+def _outcome_of_a_comment() -> str:
+    try:
+        _store_comment()
+    except psycopg.errors.LockNotAvailable:
+        return "had to wait"
+    return "stored"
+
+
 def test_a_comment_waits_while_the_card_is_written(open_write):
     # Arrange
-    store_comment = _store_comment
+    comment = _outcome_of_a_comment
     # Act
-    waiting = pytest.raises(psycopg.errors.LockNotAvailable, store_comment)
+    outcome = comment()
     # Assert
-    assert waiting is not None
+    assert outcome == "had to wait"
 
 
 def test_a_comment_that_no_card_text_knows_survives_the_next_write(open_write):
