@@ -58,17 +58,19 @@ def clear_completion_stamp(task: dict) -> bool:
     Keeping this as a named helper rather than two inline ``pop`` calls is the
     point: the next person to add an un-complete transition should find an
     obvious thing to call, not have to REMEMBER an invariant.
+
+    The metadata is REPLACED, never edited: ``update_task(_log_meta=meta)`` puts
+    the caller's own dict on the card, and that one is not ours to change.
     """
     meta = task.get("_log_meta")
     if not isinstance(meta, dict):
         return False
-    cleared = False
-    for key in COMPLETION_STAMP_KEYS:
-        if meta.pop(key, None) is not None:
-            cleared = True
-    if not meta:
+    kept = {k: v for k, v in meta.items() if k not in COMPLETION_STAMP_KEYS}
+    if kept:
+        task["_log_meta"] = kept
+    else:
         task.pop("_log_meta", None)
-    return cleared
+    return any(meta.get(key) is not None for key in COMPLETION_STAMP_KEYS)
 
 
 def _link_pr_to_done_card(task_id: str, pr_url: str) -> dict:

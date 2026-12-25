@@ -32,6 +32,8 @@
   command refused it with "No such option". The link and the completion are now
   saved together. On a card that is already done, only the link is added. The MCP
   tool `complete_task` takes `pr_url` too, also with a remote hub.
+- `update_task(_log_meta=...)` in Python no longer removes the completion time
+  from the dictionary that the caller passed in.
 - A service no longer ends at the start because a newer version is on PyPI.
   `notifyd`, `gui`, `board`, `mcp`, `serve`, `watch` and `watch-ci` write one
   warning and go on. Under systemd the refusal was an endless restart loop, so

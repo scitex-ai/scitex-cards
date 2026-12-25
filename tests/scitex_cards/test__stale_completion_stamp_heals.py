@@ -16,12 +16,13 @@ Two defects made that population both GROW and STAY:
 Store-touching tests request the ``postgres_dsn`` fail-LOUD fixture.
 """
 
+import contextlib
 import os
 
 from conftest import seed_db_from_doc
 
 from scitex_cards._health import _check_terminal_state_honest
-from scitex_cards._model import load_tasks
+from scitex_cards._model import TaskValidationError, load_tasks
 from scitex_cards._store_lifecycle import complete_task, delete_task, restore_task
 from scitex_cards._store_mutate import update_task
 
@@ -150,3 +151,14 @@ def test_an_already_deleted_stamped_card_is_not_reported(postgres_dsn):
     result = _check_terminal_state_honest(store)
     # Assert
     assert result["ok"] is True, result["detail"]
+
+
+def test_a_refused_update_leaves_the_callers_metadata_alone(postgres_dsn):
+    # Arrange
+    store = _store([{"id": "w", "title": "W", "status": "in_progress"}])
+    meta = dict(_STAMP)
+    # Act
+    with contextlib.suppress(TaskValidationError):
+        update_task(store, "w", _log_meta=meta, title="")
+    # Assert
+    assert meta == _STAMP
