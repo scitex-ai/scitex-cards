@@ -140,7 +140,7 @@ re-planned on the board, and it referenced a leaf filename that no longer
 exists — a rollout plan that outlived its rollout. The board is the live
 ordering; this file is the gap list.
 
-1. `scitex-cards skills install --claude-symlink` exposes the bundled
+1. `scitex-cards skills install --dest ~/.scitex/dev/skills --claude-symlink` exposes the bundled
    skills at `~/.claude/skills/scitex/scitex-cards/` (operator side).
 2. For container-side agents, the spec.yaml gains a
    `required_skills:` entry referencing the package-bundled path:
