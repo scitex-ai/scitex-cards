@@ -20,8 +20,8 @@ import concurrent.futures as cf
 import contextlib
 import os
 import time
-from collections.abc import Iterator
 import uuid
+from collections.abc import Iterator
 
 import psycopg
 import pytest
