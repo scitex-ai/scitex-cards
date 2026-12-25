@@ -91,7 +91,7 @@ def test_gate_sits_before_store_resolution_and_lock():
     gate_at = source.find("VALID_STATUSES")
     guard_at = source.find("refuse_ineffective_store")
     resolve_at = source.find("_resolved_store")
-    lock_at = source.find("_store_lock")
+    lock_at = source.find("card_lock")
     # Assert
     assert gate_at != -1 and guard_at != -1 and resolve_at != -1 and lock_at != -1 and gate_at < guard_at < resolve_at < lock_at
 

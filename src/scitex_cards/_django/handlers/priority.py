@@ -34,7 +34,8 @@ def handle_priority(request, board):
     (the validator's message names the offending field).
     """
     from scitex_cards import TaskValidationError
-    from scitex_cards._model import _save_doc_unlocked, _store_lock
+    from scitex_cards._model import _save_doc_unlocked
+    from scitex_cards._store_card_lock import card_lock
     from scitex_cards._store import _read_write_doc
 
     from ..services import _reset_cache
@@ -60,7 +61,7 @@ def handle_priority(request, board):
     # locked whole-order write, not N ``update_task`` calls: per-id delegation
     # would rewrite the store N times per drag and stamp ``last_activity`` on
     # every reordered card, silently resetting the fleet's inactivity clocks.)
-    with _store_lock(board.store_path):
+    with card_lock(board.store_path):
         doc, tasks = _read_write_doc(board.store_path)
         by_id = {t.get("id"): t for t in tasks if isinstance(t, dict) and t.get("id")}
 

@@ -286,7 +286,8 @@ def handle_archive(request, board):
     by = by.strip()
 
     from scitex_cards import TaskValidationError
-    from scitex_cards._model import _save_doc_unlocked, _store_lock
+    from scitex_cards._model import _save_doc_unlocked
+    from scitex_cards._store_card_lock import card_lock
     from scitex_cards._store import _read_write_doc
 
     from ..services import _reset_cache
@@ -300,7 +301,7 @@ def handle_archive(request, board):
     # chokepoint every `_store` verb uses. Mutating the request-scoped
     # board cache and saving the whole list (the old path) silently
     # clobbered any concurrent write landing in between.
-    with _store_lock(board.store_path):
+    with card_lock(board.store_path, task_id):
         doc, tasks = _read_write_doc(board.store_path)
         task = next(
             (t for t in tasks if isinstance(t, dict) and t.get("id") == task_id),
@@ -344,7 +345,9 @@ def handle_archive(request, board):
         task["_log_meta"] = log_meta
 
         try:
-            _save_doc_unlocked(doc, board.store_path, tasks=tasks)
+            _save_doc_unlocked(
+                doc, board.store_path, tasks=tasks, touched_ids=[task_id]
+            )
         except TaskValidationError as exc:
             return JsonResponse({"error": str(exc)}, status=400)
     _reset_cache()

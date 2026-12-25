@@ -31,6 +31,7 @@ there is no second flag to set wrongly.
 from __future__ import annotations
 
 __all__ = [
+    "CardLockReleasedError",
     "RevisionConflictError",
     "StoreNotProvisionedError",
     "StoreUnavailableError",
@@ -71,6 +72,23 @@ class RevisionConflictError(RuntimeError):
             f"card and re-apply your change -- retrying this same payload cannot "
             f"succeed."
         )
+
+
+class CardLockReleasedError(RuntimeError):
+    """A ``card_lock`` block went on using its cards after it had saved.
+
+    The save ends the transaction, and with it the lock. Another host can change
+    the card from that moment, so a second save would erase that change with the
+    copy read before, and a read would show a card that nobody holds.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(
+            "this card_lock block has already saved, which released its cards. "
+            "Nothing was read or written now. Save once per block; for another "
+            "change open a new card_lock block and read the card again in it."
+        )
+
 
 #: Deliberately says nothing about paths, backends or reasons. A stranger learns
 #: only that the server cannot serve them, which is all they need and all they

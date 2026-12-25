@@ -80,7 +80,7 @@ def test_reopen_source_validates_before_the_store_lock():
     # Act
     check_at = src.index('_check_status({"status": new_status})')
     # Assert
-    assert check_at < src.index("_store_lock")
+    assert check_at < src.index("card_lock")
 
 
 def test_reopen_doc_records_the_prior_status_400():

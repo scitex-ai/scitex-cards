@@ -42,12 +42,13 @@ def handle_delete(request, board):
         return JsonResponse({"error": "delete requires 'id'"}, status=400)
 
     from scitex_cards import TaskValidationError
-    from scitex_cards._model import _save_doc_unlocked, _store_lock
+    from scitex_cards._model import _save_doc_unlocked
+    from scitex_cards._store_card_lock import card_lock
     from scitex_cards._store import _read_write_doc
 
     from ..services import _reset_cache
 
-    with _store_lock(board.store_path):
+    with card_lock(board.store_path):
         doc, tasks = _read_write_doc(board.store_path)
         removed = next((t for t in tasks if t.get("id") == task_id), None)
         if removed is None:
@@ -77,7 +78,11 @@ def handle_delete(request, board):
             # explicit single-card removal must say what it removed or the row
             # survives. `remaining` omitting it is not enough on its own.
             _save_doc_unlocked(
-                doc, board.store_path, tasks=remaining, deleted_ids=[task_id]
+                doc,
+                board.store_path,
+                tasks=remaining,
+                deleted_ids=[task_id],
+                touched_ids=[ref["id"] for ref in scrubbed_refs],
             )
         except TaskValidationError as exc:
             return JsonResponse({"error": str(exc)}, status=400)
@@ -172,16 +177,25 @@ def handle_restore(request, board):
         clear_completion_stamp(task)
 
     from scitex_cards import TaskValidationError
-    from scitex_cards._model import _save_doc_unlocked, _store_lock
+    from scitex_cards._model import _save_doc_unlocked
+    from scitex_cards._store_card_lock import card_lock
     from scitex_cards._store import _read_write_doc
+    from scitex_cards._task import _is_tombstoned
 
     from ..services import _reset_cache
 
-    with _store_lock(board.store_path):
+    with card_lock(board.store_path):
         doc, tasks = _read_write_doc(board.store_path)
         by_id = {t.get("id"): t for t in tasks if isinstance(t, dict)}
-        if tid not in by_id:
+        current = by_id.get(tid)
+        changed_ids = []
+        if current is None:
             tasks.append(dict(task))
+            changed_ids.append(tid)
+        elif _is_tombstoned(current):
+            # Deleted by the `delete_task` verb, which keeps the row.
+            tasks[tasks.index(current)] = dict(task)
+            changed_ids.append(tid)
 
         for ref in payload.get("refs") or []:
             if not isinstance(ref, dict):
@@ -190,6 +204,7 @@ def handle_restore(request, board):
             field = ref.get("field")
             if owner is None:
                 continue
+            changed_ids.append(owner["id"])
             if field == "parent":
                 owner["parent"] = tid
             elif field in ("depends_on", "blocks"):
@@ -200,7 +215,9 @@ def handle_restore(request, board):
                 owner[field] = lst
 
         try:
-            _save_doc_unlocked(doc, board.store_path, tasks=tasks)
+            _save_doc_unlocked(
+                doc, board.store_path, tasks=tasks, touched_ids=changed_ids
+            )
         except TaskValidationError as exc:
             return JsonResponse({"error": str(exc)}, status=400)
     _reset_cache()

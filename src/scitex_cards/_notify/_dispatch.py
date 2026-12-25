@@ -352,6 +352,7 @@ def dispatch_notifications(
     event_ts = event.get("ts") if isinstance(event, Mapping) else getattr(
         event, "ts", None
     )
+    event_msg_id = extras.get("comment_id") if isinstance(extras, Mapping) else None
     for uid in sorted(recipients):
         try:
             from .._inbox import enqueue as _enqueue
@@ -363,6 +364,7 @@ def dispatch_notifications(
                 body=body,
                 actor=actor,
                 ts=event_ts,
+                msg_id=event_msg_id,
                 store=store,
             )
         except Exception as exc:  # noqa: BLE001 — inbox must not break emit

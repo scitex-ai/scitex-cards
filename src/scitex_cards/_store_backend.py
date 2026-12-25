@@ -65,13 +65,35 @@ def _current_stored_ids(db_target) -> set[str]:
     a bad write and a board wipe.
     """
     from ._db import open_db
+    from ._store_card_lock import held_connection
 
-    conn = open_db(db_target)
+    held = held_connection(str(db_target))
+    conn = open_db(db_target) if held is None else held
     try:
         rows = conn.execute("SELECT id FROM tasks").fetchall()
         return {str(r["id"]) for r in rows}
     finally:
-        conn.close()
+        if held is None:
+            conn.close()
+
+
+def _has_mirror_hashes(db_target) -> bool:
+    """False when the next write rebuilds the whole store from its document."""
+    from ._db import open_db
+    from ._db_mirror import HASH_TABLE
+    from ._schema_probe import has_table
+    from ._store_card_lock import held_connection
+
+    held = held_connection(str(db_target))
+    conn = open_db(db_target) if held is None else held
+    try:
+        return has_table(conn, HASH_TABLE) and (
+            conn.execute(f"SELECT 1 AS one FROM {HASH_TABLE} LIMIT 1").fetchone()
+            is not None
+        )
+    finally:
+        if held is None:
+            conn.close()
 
 
 def _assert_no_shrink(
@@ -197,9 +219,13 @@ def write_doc_to_db(
     # AFTER ownership (a write to the wrong store is a worse bug than a
     # shrink, and should raise as that first) but BEFORE the mirror ever
     # touches a row. See `_assert_no_shrink` for the invariant.
-    _assert_no_shrink(
-        doc, db_target, deleted_ids=deleted_ids, allow_shrink=allow_shrink
-    )
+    # A write that NAMES its cards removes none but ``deleted_ids``, so there a
+    # card missing from the document is one that another host added since the
+    # read, and refusing would lose this write for nothing.
+    if touched_ids is None or not _has_mirror_hashes(db_target):
+        _assert_no_shrink(
+            doc, db_target, deleted_ids=deleted_ids, allow_shrink=allow_shrink
+        )
 
     # `mirror_doc_incremental` already raises on failure — no try/except here
     # ON PURPOSE. Adding one could only make this quieter, which is the one

@@ -63,6 +63,7 @@ from ._db_payload import card_from_payload
 from ._mirror_hashes import _HASH_DDL, HASH_TABLE, _card_hash
 from ._mirror_rows import _write_card
 from ._store_canonical_read import _guarded_connection
+from ._store_card_lock import held_connection, held_connection_for_write
 from ._store_errors import RevisionConflictError
 from ._validate import WRITE_SOURCE, _validate_tasks
 
@@ -90,7 +91,10 @@ def read_card_or_raise(target: str, task_id: str) -> tuple[dict | None, int | No
     does not exist" — and ``comment_task`` turns that into ``TaskNotFoundError``,
     which is a lie the caller cannot detect.
     """
-    conn = _guarded_connection(target)
+    # Inside a `card_lock` on that lock's own connection: the row is held there,
+    # and a writer needs no second connection from the pooler.
+    held = held_connection(target)
+    conn = _guarded_connection(target) if held is None else held
     try:
         row = conn.execute(
             "SELECT card_json, revision, last_activity FROM tasks WHERE id = ?",
@@ -102,10 +106,11 @@ def read_card_or_raise(target: str, task_id: str) -> tuple[dict | None, int | No
             raise missing_payload_refusal(str(task_id), row["last_activity"])
         return card_from_payload(row["card_json"]), row["revision"]
     finally:
-        try:
-            conn.rollback()
-        finally:
-            conn.close()
+        if held is None:
+            try:
+                conn.rollback()
+            finally:
+                conn.close()
 
 
 def write_card_or_raise(
@@ -140,7 +145,8 @@ def write_card_or_raise(
     if not task_id:
         raise ValueError("write_card_or_raise: the card has no 'id'")
     _validate_tasks([card], source=WRITE_SOURCE, strict=True)
-    conn = _guarded_connection(target)
+    held = held_connection_for_write(target)
+    conn = _guarded_connection(target) if held is None else held
     try:
         counts = _write_card(conn, card, expected_revision=expected_revision)
         if counts.get("revision_skipped"):
@@ -170,7 +176,8 @@ def write_card_or_raise(
             pass
         raise
     finally:
-        conn.close()
+        if held is None:
+            conn.close()
 
 
 __all__ = ["CAS_ATTEMPTS", "read_card_or_raise", "write_card_or_raise"]

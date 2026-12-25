@@ -17,8 +17,8 @@ re-export the verb and a top-level import back would cycle.
 
 THE READ AND THE WRITE ARE ONE CARD EACH (``_store_single_card``), not the
 whole-document read-modify-write the other verbs still run. See that module
-for the measurement; the cycle here is read one row -> append -> compare-and-
-set one row, retried on a lost race.
+for the measurement; the cycle here is read one row -> append -> write one
+row, on the transaction that holds the card (``_store_card_lock``).
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
+from ._store_card_lock import card_lock
 from ._store_arg import refuse_ineffective_store
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
@@ -58,14 +59,9 @@ def comment_task(
     in-process consumers and by no-mock tests (PA-306-compliant) that
     observe the emitted event via a real fake handler.
     """
-    from . import _model, _task
+    from . import _task
     from ._store import _default_agent, _task_not_found, _utc_now_iso
-    from ._store_errors import RevisionConflictError
-    from ._store_single_card import (
-        CAS_ATTEMPTS,
-        read_card_or_raise,
-        write_card_or_raise,
-    )
+    from ._store_single_card import read_card_or_raise, write_card_or_raise
     from ._store_target import resolve_store_target
 
     refuse_ineffective_store(store, verb="comment_task")
@@ -88,7 +84,7 @@ def comment_task(
     )
     if kind:
         entry["kind"] = str(kind)
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, task_id, one_card=True):
         # ONE CARD IN, ONE CARD OUT. This verb used to run the whole-document
         # read-modify-write cycle: export every card (plus a COUNT(*)
         # cross-check), append to one, write the document back naming the one
@@ -98,39 +94,28 @@ def comment_task(
         # verb never does, so it now reads one row and writes one row through
         # the same guards (see _store_single_card).
         #
-        # COMPARE-AND-SET, RETRIED. The row's revision at read time is handed
-        # back with the write; a card written by another agent in between
-        # refuses BEFORE anything is dropped, and the loop re-reads and
-        # re-applies. Appending to an activity log is the one mutation that is
-        # provably safe to replay, which is why this verb can retry where a
-        # status change could not.
-        for attempt in range(1, CAS_ATTEMPTS + 1):
-            card, revision = read_card_or_raise(target, task_id)
-            # See `_task._is_tombstoned`: a deleted card's row is retained
-            # forever but must behave as ABSENT here.
-            if card is None or _task._is_tombstoned(card):
-                raise _task_not_found(task_id)
-            comments = card.setdefault("comments", [])
-            # Pre-append snapshot of comment authors — forms the
-            # `collaborators` list of the card-message event below.
-            prior_authors = [
-                c.get("author")
-                for c in comments
-                if isinstance(c, dict) and isinstance(c.get("author"), str)
-            ]
-            comments.append(entry)
-            # A comment IS activity. Without this stamp, an actively-discussed
-            # card reads as "untouched" to every staleness signal (idle_guard,
-            # list-stale, digests) — found 2026-07-10 when the idle guard kept
-            # flagging a card that had received progress comments minutes earlier.
-            card["last_activity"] = entry["ts"]
-            try:
-                write_card_or_raise(target, card, expected_revision=revision)
-            except RevisionConflictError:
-                if attempt == CAS_ATTEMPTS:
-                    raise
-                continue
-            break
+        # COMPARE-AND-SET on the revision that was read. It cannot lose a race
+        # here, because `card_lock` holds the row from the read to the write.
+        card, revision = read_card_or_raise(target, task_id)
+        # See `_task._is_tombstoned`: a deleted card's row is retained
+        # forever but must behave as ABSENT here.
+        if card is None or _task._is_tombstoned(card):
+            raise _task_not_found(task_id)
+        comments = card.setdefault("comments", [])
+        # Pre-append snapshot of comment authors — forms the
+        # `collaborators` list of the card-message event below.
+        prior_authors = [
+            c.get("author")
+            for c in comments
+            if isinstance(c, dict) and isinstance(c.get("author"), str)
+        ]
+        comments.append(entry)
+        # A comment IS activity. Without this stamp, an actively-discussed
+        # card reads as "untouched" to every staleness signal (idle_guard,
+        # list-stale, digests) — found 2026-07-10 when the idle guard kept
+        # flagging a card that had received progress comments minutes earlier.
+        card["last_activity"] = entry["ts"]
+        write_card_or_raise(target, card, expected_revision=revision)
         owner = card.get("agent") or card.get("assignee")
         # Persistent role lists (ADR-0009) — captured under the lock so
         # the bus emit below works off a consistent snapshot.
@@ -198,15 +183,16 @@ def comment_task(
     # path, IN ADDITION to the legacy `card-message` dispatch above (NOT a
     # replacement; any double-notify is C4's dedup concern). Fail-soft,
     # post-persist; reuses the comment's own ts so a downstream timeline
-    # can correlate. `extra` carries the comment body (no stable comment-
-    # id exists on the entry shape, so body is the available payload).
+    # can correlate. `extra` carries the comment body and its id.
     # (hook-bypass: line-limit)
     _emit_card_event(
         "commented",
         task_id,
         actor=author,
         ts=entry["ts"],
-        extra={"body": entry["text"]},
+        # The comment id tells two comments in one second apart: the inbox
+        # otherwise takes (type, card, second, actor) for the same event.
+        extra={"body": entry["text"], "comment_id": entry["id"]},
         store=tasks_path,  # hook-bypass: line-limit
         entry_points=entry_points,
     )

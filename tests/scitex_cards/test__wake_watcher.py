@@ -682,12 +682,9 @@ class TestNoChangeTick:
         # Assert — no real change → no push.
         assert out == []
 
-    def test_unchanged_mtime_short_circuits_before_parse(self, tmp_path, postgres_dsn):
-        # The mtime short-circuit must fire so a quiet board costs one
-        # stat(), not a full DB re-read. Re-seed the DB with task b (via
-        # _write_store) but reset the file mtime back to the seeded value:
-        # if the tick re-read the store it would wake on b; because it keys
-        # off mtime it must short-circuit and return [].
+    def test_a_change_is_seen_although_the_file_date_is_old(self, tmp_path, postgres_dsn):
+        # The store is a database: the date of the file at the label's path
+        # says nothing about it, and must not hide a new card.
         # Arrange
         import os as _os
 
@@ -697,8 +694,8 @@ class TestNoChangeTick:
             [{"id": "a", "title": "A", "status": "deferred", "agent": "proj-x"}],
         )
         state = WatcherState()
-        run_watcher_once(store, state, post=False)  # seed; records mtime
-        seeded_mtime = state.last_mtime
+        run_watcher_once(store, state, post=False)  # seed
+        seeded_mtime = store.stat().st_mtime
         _write_store(
             store,
             [
@@ -709,8 +706,8 @@ class TestNoChangeTick:
         _os.utime(store, (seeded_mtime, seeded_mtime))  # pin mtime back
         # Act
         out = run_watcher_once(store, state, post=False, min_wake_interval_s=0.0)
-        # Assert — mtime unchanged → short-circuit → no re-parse, no wake.
-        assert out == []
+        # Assert
+        assert [w.task_id for w in out] == ["b"]
 
     def test_real_change_after_tick_fires_wake(self, tmp_path, postgres_dsn):
         # Arrange — seed, then genuinely mutate the store (new task).

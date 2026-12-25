@@ -126,7 +126,7 @@ def test_help_wait_clear_runs_after_the_flip_before_the_save_case2():
     # Act
     clear_at = src.index("_clear_completion_stamp_on_leaving_done(existing, prior_status)")
     # Assert
-    assert clear_at < src.index("_save_tasks_unlocked(")
+    assert clear_at < src.index("write_card_or_raise(target, existing")
 
 
 def test_help_wait_doc_records_the_clear_case1():

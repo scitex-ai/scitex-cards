@@ -26,6 +26,19 @@ from ._db_bootstrap import _insert_tasks
 from ._mirror_hashes import HASH_TABLE
 
 
+def hold_card_rows(conn: StoreConnection, ids: list[str]) -> None:
+    """Lock the rows of ``ids`` to the end of the transaction, in ONE order.
+
+    Two writers that take the same rows in different orders each end up waiting
+    for the other, and the server ends one of them. An id without a row is
+    skipped: there is nothing to hold yet.
+    """
+    conn.execute(
+        "SELECT id FROM tasks WHERE id = ANY(?::text[]) ORDER BY id FOR UPDATE",
+        (ids,),
+    )
+
+
 def _drop_card_rows(conn: StoreConnection, task_id: str) -> None:
     """Remove one card's derived rows so it can be re-inserted cleanly.
 
@@ -87,11 +100,14 @@ def _write_card(
             "absence and at-revision are different assertions about the row. "
             "Pass one or the other."
         )
+    # HOLD THE ROW, always. A comment insert needs the row too (its foreign key),
+    # so from here to the commit nobody can add a comment that the merge below
+    # has not read and the drop would delete.
+    row = conn.execute(
+        "SELECT revision FROM tasks WHERE id = ? FOR UPDATE", (tid,)
+    ).fetchone()
+    found = None if row is None else row["revision"]
     if expected_revision is not None or expect_absent:
-        row = conn.execute(
-            "SELECT revision FROM tasks WHERE id = ?", (tid,)
-        ).fetchone()
-        found = None if row is None else row["revision"]
         if expect_absent:
             if found is not None:
                 # Refuse BEFORE the drop. Nothing has been touched — in
@@ -286,6 +302,7 @@ __all__ = [
     "_drop_card_rows",
     "_merge_unseen_comment_rows",
     "_write_card",
+    "hold_card_rows",
 ]
 
 # EOF

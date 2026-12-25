@@ -25,7 +25,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
-from ._model import _save_doc_unlocked, _store_lock
+from ._model import _save_doc_unlocked
+from ._store_card_lock import card_lock
 from ._store_arg import refuse_ineffective_store
 from ._store_events import _emit_card_event, _emit_unblock_for_dependents
 from ._store_list import _resolved_store
@@ -76,41 +77,29 @@ def clear_completion_stamp(task: dict) -> bool:
 def _link_pr_to_done_card(task_id: str, pr_url: str) -> dict:
     """Put ``pr_url`` on a card that is already ``done``; return the card.
 
-    One card, as a compare-and-set on the revision it was read at. The store
-    lock is a local file, so a writer on another host is not held back by it: an
-    unguarded write of our copy would bring back a card deleted meanwhile. A
-    lost race reads the card again. A card that is no longer ``done`` is refused
-    instead of being changed, because the caller asked about a completed card.
+    Called inside the ``card_lock`` block of ``complete_task``, so the card is
+    read again and written on the transaction that holds it. A card that is no
+    longer ``done`` is refused instead of being changed, because the caller
+    asked about a completed card.
     """
     from . import _task
     from ._store import _task_not_found, _utc_now_iso
     from ._store_errors import RevisionConflictError
-    from ._store_single_card import (
-        CAS_ATTEMPTS,
-        read_card_or_raise,
-        write_card_or_raise,
-    )
+    from ._store_single_card import read_card_or_raise, write_card_or_raise
     from ._store_target import resolve_store_target
 
     target = resolve_store_target(None)
-    expected, found = None, None
-    for _ in range(CAS_ATTEMPTS):
-        card, revision = read_card_or_raise(target, task_id)
-        if card is None or _task._is_tombstoned(card):
-            raise _task_not_found(task_id)
-        if card.get("status") != COMPLETED_STATUS:
-            raise RevisionConflictError(task_id, expected, revision)
-        if card.get("pr_url") == pr_url:
-            return card
-        card["pr_url"] = pr_url
-        touch_last_activity(card, _utc_now_iso())
-        try:
-            write_card_or_raise(target, card, expected_revision=revision)
-        except RevisionConflictError as exc:
-            expected, found = exc.expected, exc.found
-            continue
+    card, revision = read_card_or_raise(target, task_id)
+    if card is None or _task._is_tombstoned(card):
+        raise _task_not_found(task_id)
+    if card.get("status") != COMPLETED_STATUS:
+        raise RevisionConflictError(task_id, None, revision)
+    if card.get("pr_url") == pr_url:
         return card
-    raise RevisionConflictError(task_id, expected, found)
+    card["pr_url"] = pr_url
+    touch_last_activity(card, _utc_now_iso())
+    write_card_or_raise(target, card, expected_revision=revision)
+    return card
 
 
 def complete_task(
@@ -148,7 +137,7 @@ def complete_task(
     resolved = _resolved_store(store)
     result: dict | None = None
     transitioned = False
-    with _store_lock(resolved):
+    with card_lock(resolved, task_id):
         doc, tasks = _read_write_doc(resolved)
         # `not _task._is_tombstoned(task)`: a tombstoned row is retained on
         # disk forever but must behave as ABSENT — completing a deleted
@@ -246,7 +235,7 @@ def resolve_task(
     who = _default_agent(actor)
     refuse_ineffective_store(store, verb="resolve_task")
     tasks_path = _resolved_store(store)
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, task_id):
         doc, tasks = _read_write_doc(tasks_path)
         target = _task._find_live_task(tasks, task_id)
         if target is None:
@@ -327,7 +316,7 @@ def reopen_task(
     who = _default_agent(by)
     refuse_ineffective_store(store, verb="reopen_task")
     tasks_path = _resolved_store(store)
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, task_id):
         doc, tasks = _read_write_doc(tasks_path)
         target = _task._find_live_task(tasks, task_id)
         if target is None:

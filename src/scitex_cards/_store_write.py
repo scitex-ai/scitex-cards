@@ -37,6 +37,7 @@ import fcntl
 import hashlib
 import os
 import subprocess
+import time
 from pathlib import Path
 
 from ._model import (
@@ -50,8 +51,28 @@ from ._model import (
 )
 
 
+def _flock_or_give_up(fd, give_up_after_s: float) -> None:
+    import scitex_logging as slogging
+
+    deadline = time.monotonic() + give_up_after_s
+    while True:
+        try:
+            fcntl.flock(fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                slogging.getLogger(__name__).warning(
+                    "%s has been locked for %.0f s by another process here; "
+                    "going on with the database lock alone",
+                    fd.name,
+                    give_up_after_s,
+                )
+                return
+            time.sleep(0.01)
+
+
 @contextlib.contextmanager
-def _store_lock(path: Path):
+def _store_lock(path: Path, *, give_up_after_s: float | None = None):
     """Hold an exclusive `fcntl.flock` on a sibling `.<name>.lock` file.
 
     Phase 1 prerequisite for the cross-host sync substrate (Req 2): two
@@ -69,6 +90,13 @@ def _store_lock(path: Path):
     path : Path
         The store path (e.g. a legacy sidecar file). The lock sentinel
         sits next to it as ``.<name>.lock``.
+    give_up_after_s : float, optional
+        Go on WITHOUT the lock after this time. Only for a caller that holds a
+        database lock as well (``_store_card_lock``): there the file only keeps
+        the writers of one machine in a queue, and a stopped process at its
+        head must not hold all the others for ever. Such a caller writes no
+        file inside the block; one that does must wait, or two processes
+        write that file at once. ``None`` waits.
 
     Yields
     ------
@@ -83,7 +111,10 @@ def _store_lock(path: Path):
     # advisory lock via `fcntl.flock` after the open.
     fd = lock_path.open("a+")
     try:
-        fcntl.flock(fd.fileno(), fcntl.LOCK_EX)
+        if give_up_after_s is None:
+            fcntl.flock(fd.fileno(), fcntl.LOCK_EX)
+        else:
+            _flock_or_give_up(fd, give_up_after_s)
         yield
     finally:
         try:
@@ -130,8 +161,10 @@ def save_tasks(
     # read-modify-write must either use :func:`edit_tasks` (one lock across
     # the whole cycle) or pass ``expected_generation`` from
     # :func:`store_generation` so a stale write is refused, never applied.
+    from ._store_card_lock import card_lock
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    with _store_lock(path):
+    with card_lock(path):
         if expected_generation is not None:
             current = store_generation(path)
             if current != expected_generation:
@@ -232,8 +265,10 @@ def edit_tasks(path: str | Path):
     genuine stamp; only LEAVING ``done`` clears.
     """
     path = Path(path).expanduser()
+    from ._store_card_lock import card_lock
+
     path.parent.mkdir(parents=True, exist_ok=True)
-    with _store_lock(path):
+    with card_lock(path):
         # THE DATABASE is the store: load_doc reads it (and fail-louds if it
         # is missing). The old `if path.exists() else {}` gated on the
         # YAML store PATH, which is NEVER a real file, so it

@@ -66,7 +66,7 @@ def test_archive_gate_clear_runs_before_the_save():
     # refused by the validator (rule (b)), so order is the fix.
     pop_at = src.index('task.pop("blocker", None)')
     # Assert
-    assert pop_at < src.index("_save_doc_unlocked(doc")
+    assert pop_at < src.index("_save_doc_unlocked(")
 
 
 def test_archive_doc_records_the_gate_clear_case1():
