@@ -27,6 +27,11 @@
   tells the new one.
 - Every comment sends its own notification, also when two are written within the
   same second.
+- A database server that does not answer no longer blocks a command for ever:
+  connecting is given up after 10 seconds, a dead connection after about 60. A
+  limit in the address (`?connect_timeout=...`) wins.
+- Error messages no longer show the database password when it contains
+  characters that should be percent-encoded.
 
 ## [0.56.28] - 2026-12-25
 

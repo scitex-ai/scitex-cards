@@ -52,6 +52,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Final, Sequence
 
+from ._pg_open import open_postgres, without_password
 from ._inbox_record import notification_columns, notification_record
 from ._inbox_shape import POSTGRES_SHAPE
 
@@ -100,14 +101,14 @@ def _connect(store: "str | Path | None"):
     """Open a connection, or raise naming the DSN. Never returns None."""
     dsn = resolve_dsn(store)
     try:
-        import psycopg
+        import psycopg  # noqa: F401
     except ImportError as exc:  # pragma: no cover - environment-dependent
         raise InboxUnavailableError(
             "The Postgres inbox backend needs the 'psycopg' driver, which is "
             f"not installed ({exc}). Install psycopg[binary]."
         ) from None
     try:
-        return psycopg.connect(dsn, autocommit=False)
+        return open_postgres(dsn, autocommit=False)
     except Exception as exc:
         safe = _safe_dsn(dsn)
         raise InboxUnavailableError(
@@ -123,7 +124,7 @@ def _safe_dsn(dsn: str) -> str:
     """``postgres://<host>:<port>/<db>`` — never the password."""
     from urllib.parse import urlsplit
 
-    parts = urlsplit(dsn)
+    parts = urlsplit(without_password(dsn))
     host = parts.hostname or "?"
     port = f":{parts.port}" if parts.port else ""
     database = parts.path.lstrip("/") or "?"
