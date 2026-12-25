@@ -180,3 +180,20 @@ def test_release_test_job_runs_on_a_hosted_runner() -> None:
         "so the job must run on a hosted runner (ubuntu-latest), as the PR "
         "matrix leg does."
     )
+
+
+@pytest.mark.parametrize("name", ["SCITEX_STORE_DSN", "SCITEX_TEST_PG_DSN"])
+def test_release_test_job_signs_in_with_the_service_password(name: str) -> None:
+    """The address the tests get holds the password the service was started with."""
+    # Arrange
+    job = _release_test_job()
+    password = job["services"]["postgres"]["env"]["POSTGRES_PASSWORD"]
+    pattern = re.compile(name + r"=postgresql://[^:@\s]+:([^@\s]+)@127\.0\.0\.1:5432/")
+    # Act
+    used = [value for text in _step_texts(job) for value in pattern.findall(text)]
+    # Assert
+    assert used == [str(password)], (
+        f"{name} of the release test job does not sign in with the password of its "
+        "own postgres service (a masked value was pasted here once), so no test "
+        "that needs the store can run"
+    )
