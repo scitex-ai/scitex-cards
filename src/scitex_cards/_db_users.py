@@ -79,8 +79,9 @@ letting a database opener create a phantom store at the label's path.
 
 from __future__ import annotations
 
+import contextlib
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Iterator
 
 #: Read contract for a registry row. ``repair=True`` is the TOLERANT board-read
 #: contract (the backup rail uses ``False``), and tolerant is right here: a
@@ -310,9 +311,69 @@ def save_users_rows(users: list[dict], store: str | Path | None = None) -> None:
     _forget_cached_rows(store)
 
 
+@contextlib.contextmanager
+def registry_lock(store: str | Path | None = None) -> Iterator[None]:
+    """One registration or alias at a time, across hosts: names stay unique.
+
+    A transaction-level lock (see :mod:`scitex_cards._store_card_lock`), held
+    while the caller reads the registry, decides and writes its ONE user.
+    """
+    from ._db import open_db
+    from ._store_card_lock import _KEY, _TIMEOUTS
+
+    conn = open_db(_db_target(store))
+    try:
+        conn.execute(
+            f"SELECT {_TIMEOUTS}, pg_advisory_xact_lock(" + _KEY.format("'users'") + ")"
+        )
+        yield
+    finally:
+        try:
+            conn.rollback()
+        finally:
+            conn.close()
+
+
+def edit_user_row(
+    user_id: str,
+    change: Callable[[dict], None],
+    store: str | Path | None = None,
+) -> dict | None:
+    """Change ONE user on the row as it is NOW. ``None`` when it is absent.
+
+    ``change`` gets the stored record, read while the row is held, so a
+    heartbeat and an alias saved on two hosts at once both survive.
+    """
+    from ._db import open_db
+    from ._db_export import _record
+    from ._db_sections import _insert_users
+
+    conn = open_db(_db_target(store))
+    try:
+        row = conn.execute(
+            "SELECT * FROM users WHERE id = ? FOR UPDATE", (user_id,)
+        ).fetchone()
+        if row is None:
+            return None
+        user = _record(row, "users", repair=_REPAIR)
+        change(user)
+        _refuse_unserialisable([user])
+        _insert_users(conn, [user])
+        conn.commit()
+    finally:
+        try:
+            conn.rollback()
+        finally:
+            conn.close()
+    _forget_cached_rows(store)
+    return user
+
+
 __all__ = [
+    "edit_user_row",
     "load_users_rows",
     "load_users_rows_cached",
+    "registry_lock",
     "save_users_rows",
 ]
 

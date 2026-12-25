@@ -16,6 +16,8 @@
 - Undo on the board brings back a card that was deleted with `delete_task`. It
   answered success and the card stayed hidden.
 - A comment that another host stores during a card write is no longer deleted.
+- A heartbeat, a new alias or a new mute no longer undoes registrations and
+  aliases that another host has just saved. Each writes only its own user.
 
 ## [0.56.28] - 2026-12-25
 
