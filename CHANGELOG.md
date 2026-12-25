@@ -38,6 +38,18 @@
   also gives up when `gh` does not answer for two minutes.
 - "Resolve" on the board answers 404 for a deleted card.
 - `upsert_task` sends its notification for a created or reopened card.
+- The tests of a release reach their throw-away database again. The address held a
+  masked password, so the release of 0.56.29 stopped before it built anything.
+
+## [0.56.29] - 2026-12-25
+
+### Fixed
+
+- A registered agent can read its inbox again after a direct message. The poll
+  compared the recipient name in the delivery ledger with the inbox key, refused
+  every time, and hid all other notifications too; with `ack=True` they were
+  already marked as seen. A direct message whose ledger entry is missing no
+  longer blocks the inbox either.
 
 ## [0.56.28] - 2026-12-25
 
