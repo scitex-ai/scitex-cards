@@ -87,11 +87,14 @@ def _write_card(
             "absence and at-revision are different assertions about the row. "
             "Pass one or the other."
         )
+    # HOLD THE ROW, always. A comment insert needs the row too (its foreign key),
+    # so from here to the commit nobody can add a comment that the merge below
+    # has not read and the drop would delete.
+    row = conn.execute(
+        "SELECT revision FROM tasks WHERE id = ? FOR UPDATE", (tid,)
+    ).fetchone()
+    found = None if row is None else row["revision"]
     if expected_revision is not None or expect_absent:
-        row = conn.execute(
-            "SELECT revision FROM tasks WHERE id = ?", (tid,)
-        ).fetchone()
-        found = None if row is None else row["revision"]
         if expect_absent:
             if found is not None:
                 # Refuse BEFORE the drop. Nothing has been touched — in
