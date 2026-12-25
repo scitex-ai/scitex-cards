@@ -19,6 +19,9 @@ import time
 import pytest
 
 from scitex_cards import _store
+from scitex_cards._store_card_lock import card_lock, held_connection
+from scitex_cards._store_target import resolve_store_target
+from scitex_cards._store_write import _store_lock
 
 _CARDS = [f"race-{i}" for i in range(6)]
 _TICK_S = 0.8
@@ -106,6 +109,32 @@ def test_a_card_deleted_on_another_host_stays_deleted(cards, tmp_path):
     _race(tmp_path, *verbs)
     # Assert
     assert _store.list_tasks(None) == []
+
+
+def test_a_stalled_writer_is_ended_before_the_waiting_ones_give_up(tmp_path):
+    # Arrange
+    limits = (
+        "SELECT extract(epoch FROM current_setting("
+        "'idle_in_transaction_session_timeout')::interval) AS stalled, "
+        "extract(epoch FROM current_setting('lock_timeout')::interval) AS waiting"
+    )
+    # Act
+    with card_lock(tmp_path / "tasks.yaml", "c1"):
+        conn = held_connection(resolve_store_target(None))
+        row = conn.execute(limits).fetchone()
+    # Assert
+    assert 0 < row["stalled"] < row["waiting"]
+
+
+def test_a_stopped_process_on_this_machine_does_not_hold_the_queue_for_ever(tmp_path):
+    # Arrange
+    entered = []
+    # Act
+    with _store_lock(tmp_path / "tasks.yaml"):
+        with _store_lock(tmp_path / "tasks.yaml", give_up_after_s=0.2):
+            entered.append("second")
+    # Assert
+    assert entered == ["second"]
 
 
 # EOF

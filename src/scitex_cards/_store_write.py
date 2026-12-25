@@ -37,6 +37,7 @@ import fcntl
 import hashlib
 import os
 import subprocess
+import time
 from pathlib import Path
 
 from ._model import (
@@ -50,8 +51,28 @@ from ._model import (
 )
 
 
+def _flock_or_give_up(fd, give_up_after_s: float) -> None:
+    import scitex_logging as slogging
+
+    deadline = time.monotonic() + give_up_after_s
+    while True:
+        try:
+            fcntl.flock(fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                slogging.getLogger(__name__).warning(
+                    "%s has been locked for %.0f s by another process here; "
+                    "going on with the database lock alone",
+                    fd.name,
+                    give_up_after_s,
+                )
+                return
+            time.sleep(0.01)
+
+
 @contextlib.contextmanager
-def _store_lock(path: Path):
+def _store_lock(path: Path, *, give_up_after_s: float | None = None):
     """Hold an exclusive `fcntl.flock` on a sibling `.<name>.lock` file.
 
     Phase 1 prerequisite for the cross-host sync substrate (Req 2): two
@@ -69,6 +90,11 @@ def _store_lock(path: Path):
     path : Path
         The store path (e.g. a legacy sidecar file). The lock sentinel
         sits next to it as ``.<name>.lock``.
+    give_up_after_s : float, optional
+        Go on WITHOUT the lock after this time. Only for a caller that holds a
+        database lock as well (``_store_card_lock``): there the file only keeps
+        the writers of one machine in a queue, and a stopped process at its
+        head must not hold all the others for ever. ``None`` waits.
 
     Yields
     ------
@@ -83,7 +109,10 @@ def _store_lock(path: Path):
     # advisory lock via `fcntl.flock` after the open.
     fd = lock_path.open("a+")
     try:
-        fcntl.flock(fd.fileno(), fcntl.LOCK_EX)
+        if give_up_after_s is None:
+            fcntl.flock(fd.fileno(), fcntl.LOCK_EX)
+        else:
+            _flock_or_give_up(fd, give_up_after_s)
         yield
     finally:
         try:

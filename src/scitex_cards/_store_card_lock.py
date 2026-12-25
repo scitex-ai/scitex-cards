@@ -38,8 +38,12 @@ if TYPE_CHECKING:  # annotations only -- no driver is imported at runtime
 #: A writer that cannot get its card in this time fails with a clear database
 #: error instead of hanging. One write takes well under a second.
 LOCK_TIMEOUT = "30s"
-#: A holder that stalls (stopped process, lost host) must not block the fleet.
-IDLE_TIMEOUT = "60s"
+#: A holder that stalls (stopped process, lost host) must not block the fleet: the
+#: server ends its transaction, nothing of it is written, and the next writer goes
+#: on. SHORTER than LOCK_TIMEOUT, so that a waiting writer succeeds, not fails.
+IDLE_TIMEOUT = "20s"
+#: The file lock is only the queue of one machine, so nobody waits longer for it.
+FILE_LOCK_LIMIT_S = 20.0
 
 _KEY = "hashtextextended('scitex-cards:' || current_schema() || ':' || {}, 0)"
 _TIMEOUTS = (
@@ -103,7 +107,7 @@ def card_lock(
     from ._store_target import resolve_store_target
     from ._store_write import _store_lock
 
-    with _store_lock(Path(path)):
+    with _store_lock(Path(path), give_up_after_s=FILE_LOCK_LIMIT_S):
         target = resolve_store_target(None)
         conn = _guarded_connection(target)
         try:
