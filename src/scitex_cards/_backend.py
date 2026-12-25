@@ -334,7 +334,10 @@ class LocalBackend:
         # new immutable attempt. Reusing the failed xch would ask the consumer
         # to rewrite history; rotating here keeps the durable delivery id while
         # every poller observes the same successor exchange.
-        from ._dm.exchange import rotate_failed_notification_exchange
+        from ._dm.exchange import (
+            DmExchangeError,
+            rotate_failed_notification_exchange,
+        )
         from ._inbox_receipt import (
             outstanding_records_off_page,
             receipts,
@@ -348,18 +351,30 @@ class LocalBackend:
         }
 
         def _maybe_rotate(row: dict, recipient_key: str) -> dict:
-            """A failed-DM exchange gets one immutable successor per poll."""
-            return (
-                rotate_failed_notification_exchange(
+            """A failed-DM exchange gets one immutable successor per poll.
+
+            One unusable ledger entry must not hide the whole inbox (with
+            ack=True the rows are already seen, so raising would lose them).
+            """
+            if not (
+                row.get("event_type") == "dm"
+                and row.get("exchange_id")
+                and row.get("id") in outstanding
+            ):
+                return row
+            try:
+                return rotate_failed_notification_exchange(
                     row, recipient=recipient_key, store=store, ledger_store=ledger_store
                 )
-                if (
-                    row.get("event_type") == "dm"
-                    and row.get("exchange_id")
-                    and row.get("id") in outstanding
+            except DmExchangeError as exc:
+                import scitex_logging as slogging
+
+                slogging.getLogger(__name__).warning(
+                    "poll_notifications: exchange %s of notification %s cannot be "
+                    "renewed, returning the message unchanged: %s",
+                    row.get("exchange_id"), row.get("id"), exc,
                 )
-                else row
-            )
+                return row
 
         notifications = [
             _maybe_rotate(row, notification_recipients[str(row.get("id"))])
