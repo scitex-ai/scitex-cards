@@ -9,6 +9,12 @@
   both reported success. The read, the change and the write now happen in one
   database transaction that holds the card. A change of one card is also no
   longer refused because another host has just added a new card.
+- Python code that saves twice inside one `card_lock` block now
+  gets a `CardLockReleasedError`. The first save ends the lock, so the second one
+  could erase what another host had written in between. A read of the store after
+  the save in the same block is refused too. Open a new block for each save.
+- Two programs that write several cards in a different order no longer block each
+  other until the database ends one of them.
 - `next --auto-claim`, `help_wait`, `help_clear` and the archive, delete and
   undo buttons write only their own card. They wrote the whole board from an
   older copy and so undid what other hosts had done meanwhile. Two agents that

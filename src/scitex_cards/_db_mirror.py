@@ -75,6 +75,7 @@ from ._mirror_hashes import (  # noqa: F401
     _section_hash,
 )
 from ._mirror_rows import _delete_card, _drop_card_rows, _write_card  # noqa: F401
+from ._mirror_rows import hold_card_rows
 
 # Shape-agnostic row access. psycopg's dict_row is a real dict and raises
 # KeyError on a positional index, and since #693 open_db can hand this
@@ -446,6 +447,8 @@ def mirror_doc_incremental(
         written: list[str] = []
         refused: list[str] = []
         found: dict[str, int | None] = {}
+        # All rows first and sorted; the WRITES keep the order of the document.
+        hold_card_rows(conn, [*changed, *map(str, deleted_ids or [])])
         for tid in changed:
             row_guard = (
                 expected_revisions.get(tid)

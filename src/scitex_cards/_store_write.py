@@ -94,7 +94,9 @@ def _store_lock(path: Path, *, give_up_after_s: float | None = None):
         Go on WITHOUT the lock after this time. Only for a caller that holds a
         database lock as well (``_store_card_lock``): there the file only keeps
         the writers of one machine in a queue, and a stopped process at its
-        head must not hold all the others for ever. ``None`` waits.
+        head must not hold all the others for ever. Such a caller writes no
+        file inside the block; one that does must wait, or two processes
+        write that file at once. ``None`` waits.
 
     Yields
     ------

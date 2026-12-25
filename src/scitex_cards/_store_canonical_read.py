@@ -69,6 +69,9 @@ def _read_canonical_db_or_raise() -> dict:
 
 def _read_canonical_postgres(target: str) -> dict:
     """The canonical read against a PostgreSQL store: the guards, then the export."""
+    from ._store_card_lock import held_connection
+
+    held_connection(target)  # raises in a `card_lock` block that has already saved
     conn = _guarded_connection(target)
     try:
         conn.rollback()

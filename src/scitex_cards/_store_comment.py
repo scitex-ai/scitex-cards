@@ -17,8 +17,8 @@ re-export the verb and a top-level import back would cycle.
 
 THE READ AND THE WRITE ARE ONE CARD EACH (``_store_single_card``), not the
 whole-document read-modify-write the other verbs still run. See that module
-for the measurement; the cycle here is read one row -> append -> compare-and-
-set one row, retried on a lost race.
+for the measurement; the cycle here is read one row -> append -> write one
+row, on the transaction that holds the card (``_store_card_lock``).
 """
 
 from __future__ import annotations
@@ -61,12 +61,7 @@ def comment_task(
     """
     from . import _task
     from ._store import _default_agent, _task_not_found, _utc_now_iso
-    from ._store_errors import RevisionConflictError
-    from ._store_single_card import (
-        CAS_ATTEMPTS,
-        read_card_or_raise,
-        write_card_or_raise,
-    )
+    from ._store_single_card import read_card_or_raise, write_card_or_raise
     from ._store_target import resolve_store_target
 
     refuse_ineffective_store(store, verb="comment_task")
@@ -99,39 +94,28 @@ def comment_task(
         # verb never does, so it now reads one row and writes one row through
         # the same guards (see _store_single_card).
         #
-        # COMPARE-AND-SET, RETRIED. The row's revision at read time is handed
-        # back with the write; a card written by another agent in between
-        # refuses BEFORE anything is dropped, and the loop re-reads and
-        # re-applies. Appending to an activity log is the one mutation that is
-        # provably safe to replay, which is why this verb can retry where a
-        # status change could not.
-        for attempt in range(1, CAS_ATTEMPTS + 1):
-            card, revision = read_card_or_raise(target, task_id)
-            # See `_task._is_tombstoned`: a deleted card's row is retained
-            # forever but must behave as ABSENT here.
-            if card is None or _task._is_tombstoned(card):
-                raise _task_not_found(task_id)
-            comments = card.setdefault("comments", [])
-            # Pre-append snapshot of comment authors — forms the
-            # `collaborators` list of the card-message event below.
-            prior_authors = [
-                c.get("author")
-                for c in comments
-                if isinstance(c, dict) and isinstance(c.get("author"), str)
-            ]
-            comments.append(entry)
-            # A comment IS activity. Without this stamp, an actively-discussed
-            # card reads as "untouched" to every staleness signal (idle_guard,
-            # list-stale, digests) — found 2026-07-10 when the idle guard kept
-            # flagging a card that had received progress comments minutes earlier.
-            card["last_activity"] = entry["ts"]
-            try:
-                write_card_or_raise(target, card, expected_revision=revision)
-            except RevisionConflictError:
-                if attempt == CAS_ATTEMPTS:
-                    raise
-                continue
-            break
+        # COMPARE-AND-SET on the revision that was read. It cannot lose a race
+        # here, because `card_lock` holds the row from the read to the write.
+        card, revision = read_card_or_raise(target, task_id)
+        # See `_task._is_tombstoned`: a deleted card's row is retained
+        # forever but must behave as ABSENT here.
+        if card is None or _task._is_tombstoned(card):
+            raise _task_not_found(task_id)
+        comments = card.setdefault("comments", [])
+        # Pre-append snapshot of comment authors — forms the
+        # `collaborators` list of the card-message event below.
+        prior_authors = [
+            c.get("author")
+            for c in comments
+            if isinstance(c, dict) and isinstance(c.get("author"), str)
+        ]
+        comments.append(entry)
+        # A comment IS activity. Without this stamp, an actively-discussed
+        # card reads as "untouched" to every staleness signal (idle_guard,
+        # list-stale, digests) — found 2026-07-10 when the idle guard kept
+        # flagging a card that had received progress comments minutes earlier.
+        card["last_activity"] = entry["ts"]
+        write_card_or_raise(target, card, expected_revision=revision)
         owner = card.get("agent") or card.get("assignee")
         # Persistent role lists (ADR-0009) — captured under the lock so
         # the bus emit below works off a consistent snapshot.

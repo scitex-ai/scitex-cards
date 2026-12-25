@@ -26,6 +26,19 @@ from ._db_bootstrap import _insert_tasks
 from ._mirror_hashes import HASH_TABLE
 
 
+def hold_card_rows(conn: StoreConnection, ids: list[str]) -> None:
+    """Lock the rows of ``ids`` to the end of the transaction, in ONE order.
+
+    Two writers that take the same rows in different orders each end up waiting
+    for the other, and the server ends one of them. An id without a row is
+    skipped: there is nothing to hold yet.
+    """
+    conn.execute(
+        "SELECT id FROM tasks WHERE id = ANY(?::text[]) ORDER BY id FOR UPDATE",
+        (ids,),
+    )
+
+
 def _drop_card_rows(conn: StoreConnection, task_id: str) -> None:
     """Remove one card's derived rows so it can be re-inserted cleanly.
 
@@ -289,6 +302,7 @@ __all__ = [
     "_drop_card_rows",
     "_merge_unseen_comment_rows",
     "_write_card",
+    "hold_card_rows",
 ]
 
 # EOF

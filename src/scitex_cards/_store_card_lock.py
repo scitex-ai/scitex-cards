@@ -11,7 +11,8 @@ first with both callers told they had succeeded.
 :func:`card_lock` takes the file lock AND opens one transaction that holds the
 cards the verb is about to change. The write (``mirror_doc_incremental``,
 ``write_card_or_raise``) runs on that same transaction, so its commit is what
-lets the next writer read.
+lets the next writer read. The save ends the block's claim on the cards: a
+second save or a read after it is refused (``CardLockReleasedError``).
 
     named cards   shared board lock + one lock per id + ``SELECT .. FOR UPDATE``
     whole board   exclusive board lock
@@ -32,6 +33,9 @@ from contextvars import ContextVar
 from pathlib import Path
 from typing import TYPE_CHECKING, Iterator
 
+from ._mirror_rows import hold_card_rows
+from ._store_errors import CardLockReleasedError
+
 if TYPE_CHECKING:  # annotations only -- no driver is imported at runtime
     from ._backend_connect import StoreConnection
 
@@ -45,7 +49,14 @@ IDLE_TIMEOUT = "20s"
 #: The file lock is only the queue of one machine, so nobody waits longer for it.
 FILE_LOCK_LIMIT_S = 20.0
 
-_KEY = "hashtextextended('scitex-cards:' || current_schema() || ':' || {}, 0)"
+#: Keyed on the TABLE the cards are in, not on ``current_schema()``. Behind a
+#: pooler in transaction mode the search_path belongs to the server connection,
+#: which can still carry the setting of another client. The same ``tasks`` then
+#: had two different keys, and two writers of one card did not meet.
+_KEY = (
+    "hashtextextended('scitex-cards:' || 'tasks'::regclass::oid::text"
+    " || ':' || {}, 0)"
+)
 _TIMEOUTS = (
     f"set_config('lock_timeout', '{LOCK_TIMEOUT}', true), "
     f"set_config('idle_in_transaction_session_timeout', '{IDLE_TIMEOUT}', true)"
@@ -59,12 +70,9 @@ class _Held:
         self.target = target
         self.conn = conn
         self.ids = ids
-        self.locked = False
+        self.released = False
 
     def lock(self) -> None:
-        """Take the locks (again after a commit, which released them)."""
-        if self.locked:
-            return
         board = _KEY.format("'board'")
         if not self.ids:
             self.conn.execute(f"SELECT {_TIMEOUTS}, pg_advisory_xact_lock({board})")
@@ -79,11 +87,7 @@ class _Held:
                 + " AS key FROM unnest(?::text[]) AS id ORDER BY 1) AS keys",
                 (self.ids,),
             )
-            self.conn.execute(
-                "SELECT id FROM tasks WHERE id = ANY(?::text[]) ORDER BY id FOR UPDATE",
-                (self.ids,),
-            )
-        self.locked = True
+            hold_card_rows(self.conn, self.ids)
 
 
 _held: ContextVar["_Held | None"] = ContextVar("scitex_cards_held", default=None)
@@ -96,7 +100,8 @@ def card_lock(
     """Hold ``card_ids`` (none named: the whole board) for a read-change-write.
 
     Everything read inside the block is what the previous writer committed.
-    Nothing is written unless the block itself saves.
+    Nothing is written unless the block itself saves, and it saves ONCE: for a
+    second change open a new block and read the card again in it.
 
     ``one_card`` is for a verb that uses only ``read_card_or_raise`` and
     ``write_card_or_raise``. Those need no schema check, which costs more than
@@ -129,22 +134,28 @@ def card_lock(
 
 
 def held_connection(target: str) -> "StoreConnection | None":
-    """The surrounding :func:`card_lock`'s connection to ``target``, for READING."""
+    """The surrounding :func:`card_lock`'s connection to ``target``, for READING.
+
+    ``None`` outside a block. Raises ``CardLockReleasedError`` after the save.
+    """
     held = _held.get()
-    return held.conn if held is not None and held.target == str(target) else None
+    if held is None or held.target != str(target):
+        return None
+    if held.released:
+        raise CardLockReleasedError()
+    return held.conn
 
 
 def held_connection_for_write(target: str) -> "StoreConnection | None":
     """The same connection for a WRITE that ends in its own commit or rollback.
 
-    Either one releases the locks, so a second write in one block takes them
-    again here.
+    Either one releases the locks, so this is given out once per block. Taking
+    the locks again would not help a second write: what it writes was read
+    before another host had its turn.
     """
     conn = held_connection(target)
     if conn is not None:
-        held = _held.get()
-        held.lock()
-        held.locked = False
+        _held.get().released = True
     return conn
 
 
