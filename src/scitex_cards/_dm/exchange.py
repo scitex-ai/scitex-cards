@@ -132,6 +132,7 @@ def rotate_failed_notification_exchange(
 
     from psycopg import sql
 
+    from .._inbox_confirm import recipient_keys
     from .._inbox_postgres import _connect as connect_inbox
     from .._inbox_postgres import _row_by_name
 
@@ -214,7 +215,12 @@ def rotate_failed_notification_exchange(
                         RuntimeError("exchange initiator mismatch"), current_id
                     ),
                 )
-            if values.get("responder") != recipient:
+            # The ledger holds the recipient NAME, the inbox row its KEY (the
+            # u_* id once registered). Both name the same agent.
+            responder = str(values.get("responder") or "")
+            if recipient != responder and recipient not in recipient_keys(
+                responder, store
+            ):
                 raise DmExchangeError(
                     current_id,
                     failure_status(
