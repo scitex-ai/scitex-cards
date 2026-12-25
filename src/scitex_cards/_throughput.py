@@ -162,6 +162,17 @@ class GroupStats:
         return (self.completed / self.created) if self.created else 0.0
 
 
+def _finished_at(task: dict) -> str | None:
+    """When a done card was completed: its stamp, else its last activity.
+
+    ``last_activity`` alone also moves on a comment or a link added later, which
+    made old work look newly finished. Cards from before the stamp have only that.
+    """
+    meta = task.get("_log_meta")
+    stamp = meta.get("completed_at") if isinstance(meta, dict) else None
+    return stamp if _parse_iso(stamp) else task.get("last_activity")
+
+
 def aggregate(
     tasks: list[dict],
     *,
@@ -175,7 +186,7 @@ def aggregate(
 
     ``since`` is an ISO-8601 date (YYYY-MM-DD) used to:
       * scope ``created`` to tasks whose ``created_at >= since``
-      * scope ``completed`` to tasks whose ``last_activity >= since``
+      * scope ``completed`` to tasks finished (:func:`_finished_at`) since
         AND ``status == "done"``
       * compute ``velocity_per_day = completed / max(1, since→now days)``
 
@@ -216,7 +227,7 @@ def aggregate(
         if in_window:
             g.created += 1
             if status == "done":
-                lt = _parse_iso(last_activity)
+                lt = _parse_iso(_finished_at(t))
                 if since_dt is None or (lt and lt >= since_dt):
                     g.completed += 1
 
@@ -398,7 +409,7 @@ def build_notify_body(
             t
             for t in done_tasks
             if (
-                _parse_iso(t.get("last_activity"))
+                _parse_iso(_finished_at(t))
                 or _dt.datetime.min.replace(tzinfo=_dt.timezone.utc)
             )
             >= since_dt
@@ -465,11 +476,11 @@ def build_notify_body(
         lines.append("—" * 8)
         for t in sorted(
             done_window,
-            key=lambda x: _hours_since(x.get("last_activity"), now=cur) or 0.0,
+            key=lambda x: _hours_since(_finished_at(x), now=cur) or 0.0,
         ):
             short = _short_id(t.get("id") or "")
             ttl = _truncate(t.get("title") or "(untitled)", TITLE_TRUNC)
-            age_d = _days_since(t.get("last_activity"), now=cur)
+            age_d = _days_since(_finished_at(t), now=cur)
             age_s = f"{age_d}d ago" if age_d is not None else "—"
             lines.append(f"{short} · {ttl} · done {age_s}")
 

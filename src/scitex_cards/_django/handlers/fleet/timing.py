@@ -236,15 +236,14 @@ def compute_timing(
     for t in tasks:
         if _is_tombstoned(t):
             continue  # an old delete left the completion time in place
+        if (t.get("status") or "").lower() != "done":
+            continue  # a completion time on a card that is not done is an error
         completed_raw = _log_meta_ts(t, "completed_at")
         completed = _parse_iso(completed_raw)
         if completed is None:
-            # Not a done task (or done but the writer didn't stamp the
-            # log_meta) — it doesn't contribute to the window aggregates.
-            # We only count "done but incomplete metadata" against the
-            # missing counter when the task IS in a done status — see below.
-            status = (t.get("status") or "").lower()
-            if status == "done" and completed_raw is None:
+            # Done, but without a usable timestamp: it doesn't contribute to
+            # the window aggregates.
+            if completed_raw is None:
                 # Done card with no timestamp = data hole we want the
                 # operator to see, not silently swallow.
                 missing += 1

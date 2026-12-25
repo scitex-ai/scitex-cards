@@ -20,9 +20,11 @@
   Its hint named a command that cannot change a deleted card.
 - The throughput numbers and the time view leave out deleted cards. A deleted
   card that still had a completion time was counted as finished work.
-- `watch --push` wakes agents again. The message had no text, so the agent
-  refused it and stayed asleep. It now carries one line of plain text with the
-  card, its title and what changed. (#1129)
+- The wake message of `watch --push` carries one line of plain text with the
+  card, its title and what changed. It had no text, so an agent refused it.
+  (#1129) This alone does not wake agents: with the PostgreSQL store the command
+  finds no port for an agent and sends nothing. The inbox and `notifyd` deliver
+  as before.
 - `skills install` wrote to the old folder `~/.scitex/dev/skills/`, so the
   current skills folder stayed out of date. It now installs into
   `~/.scitex/skills/cards/public/` and links the skills into `~/.agents/skills/`
@@ -32,6 +34,37 @@
   command refused it with "No such option". The link and the completion are now
   saved together. On a card that is already done, only the link is added. The MCP
   tool `complete_task` takes `pr_url` too, also with a remote hub.
+- `update_task(_log_meta=...)` in Python no longer removes the completion time
+  from the dictionary that the caller passed in.
+- `print-stats` counts a card as done at its completion time. It used the last
+  activity, so a comment or a link added to an old card made it look newly
+  finished in the `--notify` message.
+- Undo with the data of a delete from 0.56.26 or older shows the card again. It
+  reported success while the card stayed hidden.
+- The timing numbers and the time view ignore a completion time on a card that
+  is not done, so cards with a wrong time from older versions need no repair.
+- Undo of a delete also restores the references of other cards to the card
+  (`depends_on`, `blocks`, `parent`). They were lost before. This works for
+  cards deleted with this version.
+- A service no longer ends at the start because a newer version is on PyPI.
+  `notifyd`, `gui`, `board`, `mcp`, `serve`, `watch` and `watch-ci` write one
+  warning and go on. Under systemd the refusal was an endless restart loop, so
+  every release stopped the notifications. Other commands still refuse. If you
+  set `SCITEX_DEV_CURRENCY_SEVERITY=error` or the `currency_severity` knob to
+  `error`, services refuse as well.
+- The "TOLERATED (read-side)" warning is logged once per card and process, and
+  again when the value changes. A service wrote it on every tick.
+
+### Before you upgrade
+
+- This version needs `scitex-sdk` 0.3.18 or newer. If your project pins an older
+  one, raise that pin first.
+- With a remote hub, upgrade the hub before the clients. An older hub refuses
+  `complete_task` with a `pr_url` (HTTP 400). Without a link it works as before.
+- `skills install --claude-symlink` no longer creates the link
+  `~/.claude/skills/scitex`; the option has an effect only together with
+  `--dest`. To keep that link, run
+  `scitex-cards skills install --dest ~/.scitex/dev/skills --claude-symlink`.
 
 ### Changed
 

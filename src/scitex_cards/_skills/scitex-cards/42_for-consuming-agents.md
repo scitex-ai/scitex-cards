@@ -169,7 +169,7 @@ This skill is the **teaching surface**: the operator's directive
    for the wiring rationale.)
 3. **Container boot resolves the reference** — the skill text loads
    into the agent's context; the agent now knows the protocol.
-4. **Operator host: `scitex-cards skills install --claude-symlink`**
+4. **Operator host: `scitex-cards skills install --dest ~/.scitex/dev/skills --claude-symlink`**
    back-fills the symlink under `~/.claude/skills/scitex/` so
    Claude Code on the operator's host sees the same skill.
 

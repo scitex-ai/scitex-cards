@@ -558,6 +558,26 @@ class TestNotifyBody:
         # Assert — composition succeeded (header present); no crash.
         assert body.startswith("a ·")
 
+    def test_old_work_touched_today_is_not_newly_done(self):
+        # Arrange - finished a month ago, a link was added today
+        tasks = [
+            {
+                "id": "d1",
+                "title": "Done one",
+                "status": "done",
+                "created_at": "2026-05-01T00:00:00Z",
+                "last_activity": "2026-06-12T11:00:00Z",
+                "_log_meta": {"completed_at": "2026-05-12T00:00:00Z"},
+                "agent": "a",
+            },
+        ]
+        # Act
+        body = build_notify_body(
+            "a", tasks, since="2026-06-11", now=_utc(2026, 6, 12, 12, 0, 0)
+        )
+        # Assert
+        assert "done 0 " in body.splitlines()[0]
+
 
 # --------------------------------------------------------------------------- #
 # _parse_iso                                                                  #
