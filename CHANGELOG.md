@@ -34,6 +34,9 @@
   tool `complete_task` takes `pr_url` too, also with a remote hub.
 - `update_task(_log_meta=...)` in Python no longer removes the completion time
   from the dictionary that the caller passed in.
+- `print-stats` counts a card as done at its completion time. It used the last
+  activity, so a comment or a link added to an old card made it look newly
+  finished in the `--notify` message.
 - A service no longer ends at the start because a newer version is on PyPI.
   `notifyd`, `gui`, `board`, `mcp`, `serve`, `watch` and `watch-ci` write one
   warning and go on. Under systemd the refusal was an endless restart loop, so
