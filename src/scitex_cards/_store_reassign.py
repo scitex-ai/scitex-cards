@@ -20,6 +20,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
+from ._store_card_lock import card_lock
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
 
@@ -106,7 +107,7 @@ def reassign_all(
     actor = _default_agent(by)
     tasks_path = _resolved_store(store)
     moved: list[str] = []
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path):
         doc, tasks = _read_write_doc(tasks_path)
         for task in tasks:
             # Current owner = `agent`, falling back to legacy `assignee`.
@@ -252,7 +253,7 @@ def reassign_task(
     changed = False
     old_owner: str | None = None
     result_task: dict | None = None
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, task_id):
         doc, tasks = _read_write_doc(tasks_path)
         target = _task._find_live_task(tasks, task_id)
         if target is None:

@@ -30,6 +30,7 @@ import click
 
 from .._model import load_tasks
 from .._paths import resolve_tasks_path
+from .._task import _is_tombstoned
 from ._compat import spec_command_kwargs
 
 
@@ -52,6 +53,7 @@ def _gh_merged_prs(since: str) -> list[dict]:
         ],
         capture_output=True,
         text=True,
+        timeout=120,
     )
     if proc.returncode != 0:
         raise click.ClickException(f"gh search prs failed: {proc.stderr.strip()}")
@@ -153,7 +155,14 @@ def sync_github_cmd(since: str | None, dry_run: bool, assume_yes: bool) -> None:
         )
     path = resolve_tasks_path(None)
     tasks = load_tasks(path)
-    by_pr_url = {t["pr_url"]: t for t in tasks if t.get("pr_url")}
+    # `load_tasks` also returns deleted cards. Someone deleted that card on
+    # purpose: it is neither updated (that is refused) nor created again.
+    deleted_urls = {
+        t["pr_url"] for t in tasks if t.get("pr_url") and _is_tombstoned(t)
+    }
+    by_pr_url = {
+        t["pr_url"]: t for t in tasks if t.get("pr_url") and not _is_tombstoned(t)
+    }
 
     prs = _gh_merged_prs(target_since)
     ci_speedup = [p for p in prs if _is_ci_speedup(p["title"])]
@@ -217,6 +226,8 @@ def sync_github_cmd(since: str | None, dry_run: bool, assume_yes: bool) -> None:
                 done_updates += 1
                 if not dry_run:
                     update_task(str(path), task_id=existing["id"], status="done")
+            continue
+        if url in deleted_urls:
             continue
 
         new_id = f"pr-{repo.replace('/', '-')}-{n}"

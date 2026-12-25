@@ -454,11 +454,16 @@ def describe_store_target(target: object) -> str:
     if is_postgres_url(text):
         from urllib.parse import urlsplit  # noqa: PLC0415
 
-        parts = urlsplit(text)
+        from ._pg_open import without_password  # noqa: PLC0415
+
+        # BEFORE the parser: it ends the host at the first "/", "?" or "#", so
+        # an unencoded password would show up in the path.
+        clean = without_password(text)
+        parts = urlsplit(clean)
         user = parts.username or ""
         host = parts.hostname or ""
         port = f":{parts.port}" if parts.port else ""
-        userinfo = f"{user}@" if (user or parts.password) else ""
+        userinfo = f"{user}@" if (user or clean != text) else ""
         return f"{parts.scheme}://{userinfo}{host}{port}{parts.path}"
     if is_attempted_dsn(text):
         # The MANGLED form - a DSN that went through Path() and lost a slash -

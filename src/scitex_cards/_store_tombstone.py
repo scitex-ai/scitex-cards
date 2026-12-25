@@ -33,6 +33,7 @@ from pathlib import Path
 
 from . import _task
 from ._comment_ids import stamp_comment_id
+from ._store_card_lock import card_lock
 from ._store_arg import refuse_ineffective_store
 from ._store_list import _resolved_store
 from ._touch import touch_last_activity
@@ -119,7 +120,7 @@ def delete_task(
             "delete_task: expected_revision must be an int (the revision the "
             f"tombstone asserts) or None (fence off); got {expected_revision!r}."
         )
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path):
         doc, tasks = _read_write_doc(tasks_path)
         target = _task._find_live_task(tasks, task_id)
         if target is None:
@@ -305,7 +306,7 @@ def restore_task(
     refuse_ineffective_store(store, verb="restore_task")
     tasks_path = _resolved_store(store)
     tid = task["id"]
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path):
         doc, tasks = _read_write_doc(tasks_path)
         # The row we write is a COPY, stamped as a fresh act. `delete_task`
         # advances `last_activity` when it tombstones (see its body), so a

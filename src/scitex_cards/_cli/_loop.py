@@ -105,9 +105,17 @@ def next_cmd(
         assignee = env
 
     path = resolve_tasks_path(None)
-    tasks = load_tasks(path)
+    taken: set[str] = set()
+    while True:
+        tasks = [t for t in load_tasks(path) if t.get("id") not in taken]
+        pick = next_task(tasks, assignee=assignee, project=project)
+        if not auto_claim or pick.task is None:
+            break
+        if _auto_claim(path, pick.task, assignee=assignee or "<unknown>"):
+            break
+        # Another agent took it in between: read the board again, pick the next.
+        taken.add(pick.task["id"])
 
-    pick = next_task(tasks, assignee=assignee, project=project)
     if pick.task is None:
         if as_json:
             click.echo(json.dumps({"task": None, "candidate_count": 0}))
@@ -118,9 +126,6 @@ def next_cmd(
                 err=True,
             )
         sys.exit(1)
-
-    if auto_claim:
-        _auto_claim(path, pick.task["id"], assignee=assignee or "<unknown>")
 
     if as_json:
         click.echo(json.dumps(pick.task, default=str))
@@ -134,33 +139,44 @@ def next_cmd(
         )
 
 
-def _auto_claim(path, task_id: str, *, assignee: str) -> None:
-    """Atomic flip → in_progress + stamp a starting comment.
+def _auto_claim(path, picked: dict, *, assignee: str) -> bool:
+    """Claim ``picked`` (in_progress + a starting comment); False if it is taken.
 
-    Reads the store, mutates in memory, re-saves under the writer's
-    file-lock so two parallel agents calling --auto-claim race on
-    the lock (not the task).
+    The card is held in the database while it is compared with what was picked
+    and written, so of several agents that picked it exactly one gets True, on
+    whatever host. Comparing the activity as well as the status matters: a card
+    in progress is runnable too, for the agent that resumes it.
     """
-    from .._model import load_tasks, save_tasks
+    from .._store_card_lock import card_lock
+    from .._store_single_card import read_card_or_raise, write_card_or_raise
+    from .._store_target import resolve_store_target
+    from .._task import _is_tombstoned
 
-    tasks = load_tasks(path)
+    task_id = picked["id"]
+    target = resolve_store_target(None)
     now = _dt.datetime.now(_dt.timezone.utc).isoformat()
-    stamp = stamp_comment_id(
-        {
-            "ts": now,
-            "author": assignee,
-            "text": f"starting (auto-claim by {assignee})",
-        }
-    )
-    for t in tasks:
-        if t.get("id") == task_id:
-            t["status"] = "in_progress"
-            comments = list(t.get("comments") or [])
-            comments.append(stamp)
-            t["comments"] = comments
-            t["last_activity"] = now
-            break
-    save_tasks(tasks, path)
+    with card_lock(path, task_id, one_card=True):
+        card, revision = read_card_or_raise(target, task_id)
+        if (
+            card is None
+            or _is_tombstoned(card)
+            or any(card.get(k) != picked.get(k) for k in ("status", "last_activity"))
+        ):
+            return False
+        card["status"] = "in_progress"
+        card["comments"] = [
+            *(card.get("comments") or []),
+            stamp_comment_id(
+                {
+                    "ts": now,
+                    "author": assignee,
+                    "text": f"starting (auto-claim by {assignee})",
+                }
+            ),
+        ]
+        card["last_activity"] = now
+        write_card_or_raise(target, card, expected_revision=revision)
+    return True
 
 
 @click.command(

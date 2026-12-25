@@ -32,10 +32,10 @@ from pathlib import Path
 from ._model import (
     TaskValidationError,
     _save_doc_unlocked,
-    _store_lock,
 )
 from ._store_add import add_task  # noqa: F401 -- re-export, see module docstring
 from ._store_arg import refuse_ineffective_store
+from ._store_card_lock import card_lock
 from ._store_clocks import (
     _clear_completion_stamp_on_leaving_done,
     _stamp_blocked_at,
@@ -241,6 +241,7 @@ def update_task(
     # so we can emit the matching card-event AFTER the lock. None = no flip.
     # (hook-bypass: line-limit)
     status_change: tuple[str | None, str | None] | None = None
+    owner_change: tuple[str | None, str] | None = None
     # COLLECT the tolerated-value warnings this write raises, so they reach the
     # caller rather than only the server's stderr. See `_tolerated`: three
     # `pending` cards were created after that status was abolished, by the
@@ -248,7 +249,7 @@ def update_task(
     # a place they never looked.
     from ._tolerated import collect as _collect_tolerated
 
-    with _collect_tolerated(task_id) as _tolerated, _store_lock(resolved):
+    with _collect_tolerated(task_id) as _tolerated, card_lock(resolved, task_id):
         doc, tasks = _read_write_doc(resolved)
         for task in tasks:
             # See `_task._is_tombstoned`: a deleted card's row is retained
@@ -257,11 +258,23 @@ def update_task(
             if task.get("id") == task_id and not _task._is_tombstoned(task):
                 prior_status = task.get("status")
                 prior_blocker = task.get("blocker")
+                prior_owner = task.get("agent") or task.get("assignee")
                 for key, value in fields.items():
                     if value is None:
                         task.pop(key, None)
                     else:
                         task[key] = value
+                # `agent` and `assignee` are two spellings of ONE owner. Setting
+                # one alone left the card with the old owner for every reader
+                # of the other: the new owner heard nothing, ever.
+                new_owner = fields.get("agent") or fields.get("assignee")
+                if new_owner:
+                    if not fields.get("agent"):
+                        task["agent"] = new_owner
+                    if not fields.get("assignee"):
+                        task["assignee"] = new_owner
+                    if new_owner != prior_owner:
+                        owner_change = (prior_owner, new_owner)
                 # D11 partial-fix (ADR-0008): auto-stamp ``last_activity``
                 # on every successful mutation (drives the recency-color
                 # signal on the board). Skip if the caller passed an
@@ -395,6 +408,15 @@ def update_task(
                 store=resolved,
                 entry_points=entry_points,
             )
+    if owner_change is not None:
+        _emit_card_event(
+            "reassigned",
+            task_id,
+            actor=_acting_agent(),
+            extra={"from_owner": owner_change[0], "to_owner": owner_change[1]},
+            store=resolved,
+            entry_points=entry_points,
+        )
     # Liveness (assignee-liveness feature). Heartbeat the acting agent
     # (best-effort from $SCITEX_CARDS_AGENT_ID — update_task has no `by`, and we
     # deliberately reuse the SAME env identity seam rather than inventing a

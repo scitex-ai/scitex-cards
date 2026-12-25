@@ -16,6 +16,7 @@ import re
 import secrets
 from pathlib import Path
 
+from .._db_users import edit_user_row, registry_lock
 from .._model import _store_lock
 from ._model import User, UserValidationError, validate_user
 from ._registry_home import _read_users, _write_users
@@ -311,7 +312,7 @@ def register_user(
         )
     path = _resolved_store(store)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with _store_lock(path):
+    with _store_lock(path), registry_lock(store):
         users = _read_users(store)
         existing_ids = {u.get("id") for u in users if u.get("id")}
         name_owner = _names_index(users)
@@ -352,8 +353,7 @@ def register_user(
             created_at=_utc_now_iso(),
         )
         validate_user(new)
-        users.append(new.to_dict())
-        _write_users(users, store)
+        _write_users([new.to_dict()], store)
     return new
 
 
@@ -380,7 +380,7 @@ def add_alias(
             f"add_alias: name must be a non-empty string (got {name!r})"
         )
     path = _resolved_store(store)
-    with _store_lock(path):
+    with _store_lock(path), registry_lock(store):
         users = _read_users(store)
         name_owner = _names_index(users)
         owner = name_owner.get(name)
@@ -392,12 +392,13 @@ def add_alias(
         target = next((u for u in users if u.get("id") == user_id), None)
         if target is None:
             raise UserValidationError(f"add_alias: unknown user id {user_id!r}")
-        current = list(target.get("names") or [])
-        if name not in current:
-            current.append(name)
-            target["names"] = current
-            validate_user(target)
-            _write_users(users, store)
+        if name not in (target.get("names") or []):
+
+            def _add(user: dict) -> None:
+                user["names"] = [*(user.get("names") or []), name]
+                validate_user(user)
+
+            target = edit_user_row(user_id, _add, store)
         return User.from_dict(target)
 
 
@@ -416,16 +417,15 @@ def set_notify(
         raise UserValidationError(
             f"set_notify: notify must be a mapping (got {notify!r})"
         )
-    path = _resolved_store(store)
-    with _store_lock(path):
-        users = _read_users(store)
-        target = next((u for u in users if u.get("id") == user_id), None)
-        if target is None:
-            raise UserValidationError(f"set_notify: unknown user id {user_id!r}")
-        target["notify"] = dict(notify)
-        validate_user(target)
-        _write_users(users, store)
-        return User.from_dict(target)
+
+    def _set(user: dict) -> None:
+        user["notify"] = dict(notify)
+        validate_user(user)
+
+    target = edit_user_row(user_id, _set, store)
+    if target is None:
+        raise UserValidationError(f"set_notify: unknown user id {user_id!r}")
+    return User.from_dict(target)
 
 
 def touch_user(
@@ -447,27 +447,22 @@ def touch_user(
     if not (isinstance(name_or_id, str) and name_or_id.strip()):
         return None
     key = name_or_id.strip()
-    path = _resolved_store(store)
-    with _store_lock(path):
-        users = _read_users(store)
-        target = None
-        # Resolution order mirrors resolve_user: exact id → name alias →
-        # host_at_name join key. One identity seam, no second path.
-        for u in users:
-            if u.get("id") == key or key in (u.get("names") or []):
-                target = u
-                break
-        if target is None:
-            for u in users:
-                if u.get("host_at_name") and u.get("host_at_name") == key:
-                    target = u
-                    break
-        if target is None:
-            return None
-        target["last_seen"] = _utc_now_iso()
-        validate_user(target)
-        _write_users(users, store)
-        return User.from_dict(target)
+    users = _read_users(store)
+    # Resolution order mirrors resolve_user: exact id → name alias →
+    # host_at_name join key. One identity seam, no second path.
+    target = next(
+        (u for u in users if u.get("id") == key or key in (u.get("names") or [])),
+        None,
+    ) or next((u for u in users if u.get("host_at_name") == key), None)
+    if target is None:
+        return None
+
+    def _stamp(user: dict) -> None:
+        user["last_seen"] = _utc_now_iso()
+        validate_user(user)
+
+    stamped = edit_user_row(target["id"], _stamp, store)
+    return None if stamped is None else User.from_dict(stamped)
 
 
 __all__ = [

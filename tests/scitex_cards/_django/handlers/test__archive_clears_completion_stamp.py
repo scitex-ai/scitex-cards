@@ -64,7 +64,7 @@ def test_archive_clear_runs_before_the_save():
     # between write and clear mints the phantom-delivery row.
     clear_at = src.index("clear_completion_stamp(task)")
     # Assert
-    assert clear_at < src.index("_save_doc_unlocked(doc")
+    assert clear_at < src.index("_save_doc_unlocked(")
 
 
 def test_archive_doc_records_the_clear_case1():
@@ -265,4 +265,4 @@ def test_archive_clear_sits_between_flip_and_save_case2():
     flip_at = src.index('task["status"] = "cancelled"')
     clear_at = src.index("clear_completion_stamp(task)")
     # Assert
-    assert clear_at < src.index("_save_doc_unlocked(doc")
+    assert clear_at < src.index("_save_doc_unlocked(")

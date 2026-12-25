@@ -19,6 +19,8 @@ _NOTIFY_DSN_ENV = "SCITEX_CARDS_NOTIFY_DSN"
 _PROBE_CHANNEL = "scitex_cards_notification_probe"
 _PROBE_TIMEOUT_S = 1.0
 _FAILED_PROBE_RETRY_S = 60.0
+#: A notice for a stranger reads the registry again, at most this often.
+_KEYS_MAX_AGE_S = 1.0
 _PROBE_RESULTS: dict[tuple[str, str], tuple[float, StatusCode | None]] = {}
 
 
@@ -90,8 +92,11 @@ def _doorbell_status(listener_dsn: str, writer_dsn: str) -> StatusCode | None:
 class _NotificationWatch:
     """A ready-on-return iterator over recipient-specific doorbell hints."""
 
-    def __init__(self, recipient_ids: set[str], *, timeout: float | None, store: Any):
-        self._recipient_ids = recipient_ids
+    def __init__(self, agent: str, *, timeout: float | None, store: Any):
+        self._agent = agent
+        self._store = store
+        self._recipient_ids = self._keys()
+        self._keys_read_at = time.monotonic()
         try:
             writer_dsn = resolve_dsn(store)
             listener_dsn = resolve_notification_dsn(store)
@@ -117,12 +122,27 @@ class _NotificationWatch:
                 )
             ) from exc
 
+    def _keys(self) -> set[str]:
+        from ._inbox_confirm import recipient_keys
+
+        return set(recipient_keys(self._agent, self._store))
+
+    def _is_mine(self, recipient_id: str) -> bool:
+        """Also under an id the agent got AFTER this watch began (registration)."""
+        if recipient_id in self._recipient_ids:
+            return True
+        if time.monotonic() - self._keys_read_at < _KEYS_MAX_AGE_S:
+            return False
+        self._recipient_ids = self._keys()
+        self._keys_read_at = time.monotonic()
+        return recipient_id in self._recipient_ids
+
     def __iter__(self):
         return self
 
     def __next__(self) -> dict:
         for notice in self._notices:
-            if notice.payload not in self._recipient_ids:
+            if not self._is_mine(notice.payload):
                 continue
             return {
                 "recipient_id": notice.payload,
@@ -164,11 +184,7 @@ def watch_notifications(
     """
     if not isinstance(agent, str) or not agent.strip():
         raise ValueError("watch_notifications requires a non-empty agent")
-    from ._inbox_confirm import recipient_keys
-
-    return _NotificationWatch(
-        set(recipient_keys(agent, store)), timeout=timeout, store=store
-    )
+    return _NotificationWatch(agent, timeout=timeout, store=store)
 
 
 # EOF

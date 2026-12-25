@@ -179,7 +179,7 @@ def connect(
     backend = BACKEND_POSTGRES
 
     try:
-        import psycopg  # noqa: PLC0415 -- optional dependency, resolved on demand
+        import psycopg  # noqa: F401, PLC0415 -- optional dependency, resolved on demand
     except ModuleNotFoundError as exc:  # pragma: no cover - environment-dependent
         # A BARE ModuleNotFoundError NAMES THE SYMPTOM, NOT THE FIX. Measured
         # 2026-07-31: psycopg is declared in the `all`, `dev` and `postgres`
@@ -203,12 +203,14 @@ def connect(
             f"target was: {describe_store_target(target)!r}"
         ) from exc
 
+    from ._pg_open import open_postgres  # noqa: PLC0415
+
     if rows_by_name:
         from psycopg.rows import dict_row  # noqa: PLC0415
 
-        raw = psycopg.connect(target, row_factory=dict_row)
+        raw = open_postgres(target, row_factory=dict_row)
     else:
-        raw = psycopg.connect(target)
+        raw = open_postgres(target)
 
     # A DSN THAT ASKS FOR A SEARCH_PATH IS NOT A SESSION THAT HAS ONE. Measured
     # 2026-09-05: a transaction-mode pooler accepted `options=-csearch_path=...`

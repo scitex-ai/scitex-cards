@@ -21,7 +21,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ._model import _save_doc_unlocked, _store_lock
+from ._model import _save_doc_unlocked
+from ._store_card_lock import card_lock
 from ._store_list import _resolved_store
 from ._touch import touch_last_activity
 
@@ -97,7 +98,7 @@ def set_edge(
         raise ValueError("set_edge: self-edge is forbidden")
     tasks_path = _resolved_store(store)
     subscribed: str | None = None
-    with _model._store_lock(tasks_path):
+    with card_lock(tasks_path, source, target):
         doc, tasks = _read_write_doc(tasks_path)
         # A tombstoned row (`_task._is_tombstoned`) is retained forever but
         # must behave as ABSENT — edging onto a deleted card would silently
@@ -212,7 +213,7 @@ def _set_list_member(
     from . import _task
     from ._store import _read_write_doc, _task_not_found, _utc_now_iso
 
-    with _store_lock(tasks_path):
+    with card_lock(tasks_path, task_id):
         doc, tasks = _read_write_doc(tasks_path)
         for task in tasks:
             # See `_task._is_tombstoned`: a deleted card's row is retained

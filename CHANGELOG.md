@@ -4,6 +4,46 @@
 
 ### Fixed
 
+- Two hosts that change the same card at the same time both keep their change.
+  The lock was a file on one machine, so the second write erased the first and
+  both reported success. The read, the change and the write now happen in one
+  database transaction that holds the card. A change of one card is also no
+  longer refused because another host has just added a new card.
+- Python code that saves twice inside one `card_lock` block now
+  gets a `CardLockReleasedError`. The first save ends the lock, so the second one
+  could erase what another host had written in between. A read of the store after
+  the save in the same block is refused too. Open a new block for each save.
+- Two programs that write several cards in a different order no longer block each
+  other until the database ends one of them.
+- `next --auto-claim`, `help_wait`, `help_clear` and the archive, delete and
+  undo buttons write only their own card. They wrote the whole board from an
+  older copy and so undid what other hosts had done meanwhile. Two agents that
+  claim at once get two different cards.
+- Undo on the board brings back a card that was deleted with `delete_task`. It
+  answered success and the card stayed hidden.
+- A comment that another host stores during a card write is no longer deleted.
+- A heartbeat, a new alias or a new mute no longer undoes registrations and
+  aliases that another host has just saved. Each writes only its own user.
+- `watch --push` wakes agents again: it takes the address from the users
+  registry, sees every change in the PostgreSQL store, sends a wake that came
+  too soon after another one later, and repeats one that the agent refused.
+- "Resolve" on the board tells the people on the card and the owners of waiting
+  cards, and records the completion time, like `complete_task`.
+- `update_task` with a new `assignee` or `agent` changes the whole owner and
+  tells the new one.
+- Every comment sends its own notification, also when two are written within the
+  same second.
+- A database server that does not answer no longer blocks a command for ever:
+  connecting is given up after 10 seconds, a dead connection after about 60. A
+  limit in the address (`?connect_timeout=...`) wins.
+- Error messages no longer show the database password when it contains
+  characters that should be percent-encoded.
+- An agent that registers while it is running keeps its doorbell and its open
+  receipts from before the registration.
+- `sync-github` skips deleted cards. One of them stopped every later import. It
+  also gives up when `gh` does not answer for two minutes.
+- "Resolve" on the board answers 404 for a deleted card.
+- `upsert_task` sends its notification for a created or reopened card.
 - The tests of a release reach their throw-away database again. The address held a
   masked password, so the release of 0.56.29 stopped before it built anything.
 
