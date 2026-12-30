@@ -87,6 +87,9 @@ import importlib.metadata as _md
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ._pyproject_version import find_source_root as _find_source_root
+from ._pyproject_version import read_pyproject_version as _read_pyproject_version
+
 #: Install shapes the probe can distinguish.
 #:
 #: ``wheel``    — code lives under site-packages, installed from a built dist.
@@ -111,11 +114,6 @@ KIND_ABSENT = "absent"
 
 #: Directory names that mark an installed-package root.
 _SITE_MARKERS = ("site-packages", "dist-packages")
-
-#: How far up from the module to look for the project file that carries the
-#: SOURCE-OF-TRUTH version. 5 covers ``<root>/src/<pkg>/__init__.py`` with room
-#: to spare; an unbounded walk would climb out of the project on a stray layout.
-_PYPROJECT_SEARCH_DEPTH = 5
 
 
 @dataclass
@@ -158,43 +156,6 @@ class InstallProbe:
            that the remedy for a stale process is a RESTART, not an upgrade.
         """
         return self.honest and self.kind in (KIND_WHEEL, KIND_EDITABLE)
-
-
-def _read_pyproject_version(root: Path) -> str | None:
-    """The version literal from ``root/pyproject.toml`` — the source's own claim.
-
-    This is the SSoT for an editable install: the code came from this tree, so
-    the tree's declared version is what the code IS, whatever a stale dist-info
-    left behind says.
-    """
-    try:
-        import tomllib
-    except ModuleNotFoundError:  # pragma: no cover - py<3.11
-        return None
-    path = root / "pyproject.toml"
-    try:
-        with path.open("rb") as fh:
-            data = tomllib.load(fh)
-    except (OSError, ValueError):
-        return None
-    project = data.get("project")
-    if isinstance(project, dict):
-        v = project.get("version")
-        if isinstance(v, str):
-            return v
-    return None
-
-
-def _find_source_root(module_file: Path) -> Path | None:
-    """Walk up from the module looking for the tree's ``pyproject.toml``."""
-    cur = module_file.parent
-    for _ in range(_PYPROJECT_SEARCH_DEPTH):
-        if (cur / "pyproject.toml").is_file():
-            return cur
-        if cur.parent == cur:  # hit the filesystem root
-            break
-        cur = cur.parent
-    return None
 
 
 def _find_dist_infos(module_file: Path, dist: str) -> list[Path]:
@@ -475,7 +436,8 @@ def probe_install(
         f"version-based deploy/drift check against {dist} is currently meaningless "
         f"(it will cry stale on a current install, or bless a stale one). Refresh "
         f"the metadata without touching anything else:\n"
-        f"    uv pip install -e {root} --no-deps      (or: pip install -e {root} --no-deps)\n"
+        f"    uv pip install -e {root} --no-deps"
+        f"      (or: pip install -e {root} --no-deps)\n"
         f"Then re-probe. Until then, trust ONLY content checks, never the version."
     )
     return probe
