@@ -55,6 +55,8 @@ if TYPE_CHECKING:  # annotations only -- no driver is imported at runtime
 import re
 from pathlib import Path
 
+from ._pyproject_version import find_source_root, read_pyproject_version
+
 #: ``schema_meta`` key holding the store's minimum-client-version floor.
 KEY_MIN_CLIENT_VERSION = "min_client_version"
 
@@ -70,11 +72,6 @@ _DIST_NAMES = ("scitex-cards",)
 #: found. Deliberately the smallest possible version — an install this
 #: broken must read as "too old" against any real floor, never bypass it.
 _UNKNOWN_VERSION = "0.0.0"
-
-#: How far up from this file to look for the tree's ``pyproject.toml``. 5
-#: covers ``<root>/src/scitex_cards/_min_client_version.py`` with headroom;
-#: an unbounded walk would climb out of the project on a stray layout.
-_PYPROJECT_SEARCH_DEPTH = 5
 
 _LEADING_DIGITS_RE = re.compile(r"^\d+")
 
@@ -112,38 +109,9 @@ def parse_version_tuple(version: str) -> tuple[int, ...]:
 
 
 def _pyproject_version(start_file: Path) -> str | None:
-    """``project.version`` from the nearest ``pyproject.toml`` walking up.
-
-    The editable-install fallback: the code came from this tree, so the
-    tree's declared version is what the code actually IS, whatever a stale
-    (or absent) ``.dist-info`` claims. Mirrors
-    :func:`scitex_cards._install_probe._read_pyproject_version` /
-    ``_find_source_root``, kept standalone here so the hot DB-open path does
-    not pull in that module's heavier probing.
-    """
-    try:
-        import tomllib
-    except ModuleNotFoundError:  # pragma: no cover - py<3.11, unsupported here
-        return None
-    cur = start_file.parent
-    for _ in range(_PYPROJECT_SEARCH_DEPTH):
-        candidate = cur / "pyproject.toml"
-        if candidate.is_file():
-            try:
-                with candidate.open("rb") as fh:
-                    data = tomllib.load(fh)
-            except (OSError, ValueError):
-                return None
-            project = data.get("project")
-            if isinstance(project, dict):
-                v = project.get("version")
-                if isinstance(v, str):
-                    return v
-            return None
-        if cur.parent == cur:  # filesystem root
-            break
-        cur = cur.parent
-    return None
+    """Read the editable checkout version without importing the install probe."""
+    root = find_source_root(start_file)
+    return read_pyproject_version(root) if root is not None else None
 
 
 def resolve_running_version() -> str:
