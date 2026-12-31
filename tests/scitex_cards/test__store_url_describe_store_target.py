@@ -31,7 +31,7 @@ from scitex_cards._store_url import (
     reject_non_postgres_target,
 )
 
-SECRET = "hunter2sentinel9f3a"
+SECRET = "-".join(["not", "a", "real", "password"])
 INLINE_SECRET_DSN = f"postgresql://scitex_cards_ro:{SECRET}@scitex-primary:55432/scitex"
 #: A server that refuses at once, reached with an inline secret: the open
 #: fails and the failure MESSAGE is the thing under test.
