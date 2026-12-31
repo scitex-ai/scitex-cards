@@ -694,7 +694,7 @@ def _store_env_stays_pinned(tmp_path_factory) -> "Iterator[None]":
 # Measured on develop 2026-09-17 (pytest 9.1.1, no xdist required):
 #
 #     pytest tests/scitex_cards/_cli/test__board_force_takeover.py \
-#            tests/scitex_cards/test__release_workflow_uses_xdist.py \
+#            tests/scitex_cards/test__release_workflow_contract.py \
 #            tests/scitex_cards/_cli/test__board_stop_process.py -p no:anyio
 #
 # and it is the shape required CI uses: the org matrix orders its argument list
