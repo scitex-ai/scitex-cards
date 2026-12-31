@@ -45,7 +45,7 @@ but is invisible to it:
 Reproduced 2026-09-17 with three arguments and no xdist, on pytest 9.1.1:
 
     pytest tests/scitex_cards/_cli/test__board_force_takeover.py \\
-           tests/scitex_cards/test__release_workflow_uses_xdist.py \\
+           tests/scitex_cards/test__release_workflow_contract.py \\
            tests/scitex_cards/_cli/test__board_stop_process.py -p no:anyio
 
 It is the shape CI hits: the org matrix builds its argument list ordered by

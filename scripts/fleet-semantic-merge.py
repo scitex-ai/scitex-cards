@@ -256,8 +256,7 @@ def main() -> int:
             "  peers, and it is the replica holding the stale statuses — a report\n"
             "  without it is not a fleet report.\n"
             "  Produce one with:  scp scripts/extract-cards-on-this-host.py ywata-note-win:/tmp/ &&\n"
-            "    ssh ywata-note-win /home/ywatanabe/proj/scitex-cards/.venv/bin/python \\\n"
-            "      /tmp/extract-cards-on-this-host.py\n"
+            "    ssh ywata-note-win '~/proj/scitex-cards/.venv/bin/python /tmp/extract-cards-on-this-host.py'\n"
             "  then scp back /tmp/ynw_cards_dump.json.gz, or set YNW_DUMP."
         )
 

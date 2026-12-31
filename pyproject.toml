@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scitex-cards"
-version = "0.57.0"
+version = "0.57.1"
 description = "Canonical task-card store with pluggable adapters (mermaid dependency graphs)"
 readme = "README.md"
 license = "AGPL-3.0-only"
@@ -34,6 +34,7 @@ dependencies = [
     "click",
     "ruamel.yaml",
     "scitex_config",
+    "tomli; python_version < '3.11'",
     # Levelled diagnostics and the byte-preserving CLI protocol console.
     "scitex-logging>=0.2.2",
     # PROMOTED FROM THE `postgres` EXTRA, 2026-08-02, by this test (scitex-dev):
@@ -440,32 +441,7 @@ exclude = [
     ".venv*",
     "venv",
 ]
-# AND THE SDIST MUST CARRY THE DOCS, BECAUSE THE WHEEL IS BUILT FROM IT.
-#
-# `uv build` does not build the two targets independently. Its own log:
-#
-#     Building source distribution...
-#     Building wheel from source distribution...
-#
-# So the wheel inherits exactly what the sdist contains. `_sphinx_html/` is
-# GENERATED at release time and gitignored on purpose, hatchling excludes
-# gitignored files, and `artifacts` was declared only on the WHEEL target — so
-# the docs never reached the sdist, and the wheel built from it shipped none:
-#
-#     ::error:: dist/scitex_cards-0.43.0-py3-none-any.whl ships no
-#     _sphinx_html/index.html - scitex-cloud would serve nothing for this
-#     package (PS-121)
-#
-# This was never observed before because #876 (which added the docs step) has
-# not been through a successful release: v0.42.0 predates it, and the first tag
-# after it died earlier in the same job on the docs VENV being swept into the
-# sdist. Fixing that exposed this. Two defects in one release path, the second
-# hidden behind the first.
-#
-# The list is deliberately identical to the wheel target's `artifacts` for the
-# docs entry. They are not redundant — one carries the files into the sdist, the
-# other keeps them in a wheel built directly — and the release job asserts on
-# the BUILT WHEEL, which is the only check that spans both.
+# Carry the committed release HTML into the sdist and wheels built from it.
 artifacts = [
     "src/scitex_cards/_sphinx_html/**/*",
     # Artifacts ignore `exclude`; negate the builder cache after the HTML glob.
@@ -483,12 +459,7 @@ artifacts = [
     "src/scitex_cards/_django/static/**/*",
     # Agent-facing skills — read at runtime by `scitex-cards skills get/install`.
     "src/scitex_cards/_skills/**/*",
-    # Sphinx HTML, GENERATED at release time and gitignored on purpose (see the
-    # release workflow's "Build docs into the package" step). `artifacts` is
-    # exactly hatchling's mechanism for shipping VCS-ignored files, so this
-    # line is what carries the docs into the wheel — without it the build stays
-    # green and the wheel ships no docs. The release workflow asserts on the
-    # built wheel for that reason.
+    # scitex-cloud serves this committed Sphinx HTML from the installed wheel.
     "src/scitex_cards/_sphinx_html/**/*",
     "!src/scitex_cards/_sphinx_html/.doctrees/**",
 ]

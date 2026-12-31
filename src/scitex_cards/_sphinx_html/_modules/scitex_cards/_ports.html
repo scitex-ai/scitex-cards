@@ -1,0 +1,844 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._ports &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._ports</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._ports</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Extension ports — the four interfaces that let `scitex-cards` stay</span>
+<span class="sd">standalone while fleet-specific behaviour plugs in.</span>
+
+<span class="sd">Architectural backbone per operator TG 9678 + lead a2a `fae53b8e`:</span>
+<span class="sd">`scitex-cards` IS a standalone package that knows nothing about</span>
+<span class="sd">`sac`, `a2a`, SSH-fanout, the 6-stream fleet — but exposes EXTENSION</span>
+<span class="sd">PORTS through which that fleet-specific behaviour can plug in. Clean</span>
+<span class="sd">architecture / dependency-inversion.</span>
+
+<span class="sd">Three layers:</span>
+
+<span class="sd">```</span>
+<span class="sd">┌──────────────────────────────────────────────────────────────────┐</span>
+<span class="sd">│  FLEET ADAPTERS — implement these ports against sac / SSH / a2a /│</span>
+<span class="sd">│  git. Live OUTSIDE this package (e.g. `scitex-cards-fleet`).      │</span>
+<span class="sd">└──────────────────────────────────────────────────────────────────┘</span>
+<span class="sd">                                ↑ implements</span>
+<span class="sd">┌──────────────────────────────────────────────────────────────────┐</span>
+<span class="sd">│  EXTENSION PORTS (this module) — `typing.Protocol` interfaces.   │</span>
+<span class="sd">└──────────────────────────────────────────────────────────────────┘</span>
+<span class="sd">                                ↑ used-by</span>
+<span class="sd">┌──────────────────────────────────────────────────────────────────┐</span>
+<span class="sd">│  CORE — the rest of `scitex_cards`. ZERO knowledge of fleet/sac.  │</span>
+<span class="sd">│  Consumes ports via constructor injection on `create_board(...)`.│</span>
+<span class="sd">└──────────────────────────────────────────────────────────────────┘</span>
+<span class="sd">```</span>
+
+<span class="sd">The core ships with default no-op / single-host implementations in</span>
+<span class="sd">:mod:`scitex_cards._adapters` (LocalFileSync, InProcessPubSub,</span>
+<span class="sd">NullLiveness, OpenACL) so :command:`pip install scitex-cards` is</span>
+<span class="sd">independently usable. Fleet deployments inject the real adapters.</span>
+
+<span class="sd">See ADR-0006 in ``docs/adr/`` for the full design rationale,</span>
+<span class="sd">deployment wiring examples, and the lead-approved Consequences.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">TYPE_CHECKING</span><span class="p">,</span>
+    <span class="n">Any</span><span class="p">,</span>
+    <span class="n">Callable</span><span class="p">,</span>
+    <span class="n">Iterable</span><span class="p">,</span>
+    <span class="n">Protocol</span><span class="p">,</span>
+    <span class="n">runtime_checkable</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="c1"># Import-time circular avoidance — Task is the shared payload type;</span>
+    <span class="c1"># we only need it for static typing here.</span>
+    <span class="k">pass</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">slogging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># TaskSyncPort — where does the durable data live, and how does it sync?</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TaskSyncPort</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Durable storage + cross-host sync of the task store.</span>
+
+<span class="sd">    The core writes through this port; the adapter decides what</span>
+<span class="sd">    "durable" means and how (if at all) state propagates across hosts.</span>
+
+<span class="sd">    **Default impl**: :class:`scitex_cards._adapters.LocalFileSync` —</span>
+<span class="sd">    atomic ruamel write to ``~/.scitex/cards/tasks.yaml``, no cross-host</span>
+<span class="sd">    awareness. A single-user installing ``scitex-cards`` gets a working</span>
+<span class="sd">    local board with this default.</span>
+
+<span class="sd">    **Fleet impl** (lives outside this package, e.g.</span>
+<span class="sd">    ``scitex_cards_fleet.GitTaskSyncAdapter``): write → git commit → push</span>
+<span class="sd">    to GitHub. Other hosts pull. Cross-host pull is a side-loop in the</span>
+<span class="sd">    adapter; the core never sees it.</span>
+
+<span class="sd">    The adapter is free to add caching / batching / mtime-fingerprinting;</span>
+<span class="sd">    the core only requires that ``load()`` and ``save()`` are atomic and</span>
+<span class="sd">    that ``reload_if_changed()`` returns True when the underlying store</span>
+<span class="sd">    has been mutated since the last ``load()``.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the current task list (oldest-first document order).</span>
+
+<span class="sd">        Each task is a plain dict matching the schema validated by</span>
+<span class="sd">        :func:`scitex_cards._model.load_tasks`. The adapter MAY enforce</span>
+<span class="sd">        additional validation; the core's :class:`Task` dataclass is the</span>
+<span class="sd">        canonical shape.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tasks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Persist the (already-mutated) task list atomically.</span>
+
+<span class="sd">        MUST round-trip preserve any hand-written YAML comments and key</span>
+<span class="sd">        order in the existing store (ruamel-style). MUST be safe to call</span>
+<span class="sd">        concurrently with another writer on the same host (file-lock or</span>
+<span class="sd">        equivalent).</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reload_if_changed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Detect external mutations; return True if the store changed.</span>
+
+<span class="sd">        Used by the board's AutoRefresh poll loop. The default impl</span>
+<span class="sd">        compares mtime against the last-loaded snapshot; fleet impls MAY</span>
+<span class="sd">        consult a sidecar `/agents-rev` style fingerprint endpoint.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># NotificationPort — pub/sub for "task changed" events</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NotificationPort</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Publish + subscribe to task-change events.</span>
+
+<span class="sd">    The core publishes on every mutation (status flip, blocker change,</span>
+<span class="sd">    comment append, …). Subscribers are decoupled from the core via the</span>
+<span class="sd">    channel name string; the adapter routes the event to the right</span>
+<span class="sd">    place.</span>
+
+<span class="sd">    **Default impl**: :class:`scitex_cards._adapters.InProcessPubSub` —</span>
+<span class="sd">    a simple in-process callback registry. Fine for a single-host</span>
+<span class="sd">    standalone installation.</span>
+
+<span class="sd">    **Fleet impl** (e.g. ``scitex_cards_fleet.SacChannelNotificationAdapter``):</span>
+<span class="sd">    publishes on ``scitex-cards:task:&lt;project&gt;/&lt;local-id&gt;`` over the sac</span>
+<span class="sd">    a2a/channel bus. The wake-generalize + empty-beacon-fix work in</span>
+<span class="sd">    ``scitex-agent-container`` makes this reliable for waking idle</span>
+<span class="sd">    agent subscribers — every task update can wake the relevant agent</span>
+<span class="sd">    (HANDOFF.md north-star pillar #4 synergy).</span>
+
+<span class="sd">    Channel naming convention (recommended, not enforced):</span>
+
+<span class="sd">    .. code-block:: text</span>
+
+<span class="sd">        scitex-cards:task:&lt;project&gt;/&lt;local-id&gt;     — a specific task changed</span>
+<span class="sd">        scitex-cards:task:&lt;project&gt;/*              — any task in a project</span>
+<span class="sd">        scitex-cards:task:*                        — every task (UI firehose)</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Publish an event on the named channel.</span>
+
+<span class="sd">        Payload shape (convention):</span>
+
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">            {</span>
+<span class="sd">                "task_id": "&lt;project&gt;/&lt;local-id&gt;",</span>
+<span class="sd">                "changes": {&lt;field&gt;: &lt;new-value&gt;, ...},</span>
+<span class="sd">                "ts": "&lt;ISO-8601 UTC&gt;",</span>
+<span class="sd">                "actor": "&lt;agent or operator name&gt;",</span>
+<span class="sd">            }</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">subscribe</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">channel</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">handler</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Register ``handler`` to be invoked with the payload each time</span>
+<span class="sd">        an event is published on ``channel`` (or any channel matching the</span>
+<span class="sd">        adapter's glob semantics; the default impl supports literal</span>
+<span class="sd">        match + suffix ``*`` glob).</span>
+
+<span class="sd">        Implementations SHOULD be idempotent on duplicate subscription</span>
+<span class="sd">        (same handler + same channel registered twice = single delivery</span>
+<span class="sd">        per event).</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># LivenessPort — fleet agent status feed for the liveness panel</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LivenessPort</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Surface "are these agents alive?" state for the FE liveness panel.</span>
+
+<span class="sd">    The core renders the colored dots / Fleet tab from this output; HOW</span>
+<span class="sd">    the state is gathered is the adapter's problem.</span>
+
+<span class="sd">    **Default impl**: :class:`scitex_cards._adapters.NullLiveness` —</span>
+<span class="sd">    returns ``[]``. The FE renders an empty Fleet tab + a "watcher not</span>
+<span class="sd">    installed" hint. Acceptable for standalone single-user installs.</span>
+
+<span class="sd">    **Fleet impl** (e.g.</span>
+<span class="sd">    ``scitex_cards_fleet.SacAgentsLivenessAdapter``): SSH-fanout per</span>
+<span class="sd">    fleet-liveness task's ADR-0002 to ``sac agents list --json`` on each</span>
+<span class="sd">    peer host, aggregated into one return value with UNREACHABLE markers</span>
+<span class="sd">    for peers that fail (per the fail-loud principle from ADR-0005).</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_agents</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Return one entry per agent the adapter knows about.</span>
+
+<span class="sd">        Entry shape (convention, the FE depends on these keys):</span>
+
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">            {</span>
+<span class="sd">                "name": "scitex-cards",</span>
+<span class="sd">                "host": "ywata-note-win",</span>
+<span class="sd">                "status": "running" | "idle" | "working" | "stopped" | "unreachable",</span>
+<span class="sd">                "heartbeat": "&lt;ISO-8601 UTC of last heartbeat&gt;",</span>
+<span class="sd">                "current_task": "&lt;one-line summary&gt;" | None,</span>
+<span class="sd">                "last_activity": "&lt;relative string, e.g. '12s ago'&gt;",</span>
+<span class="sd">                "context_pct": &lt;0-100 int or None&gt;,</span>
+<span class="sd">                "quota_pct": &lt;0-100 int or None&gt;,</span>
+<span class="sd">                "as_of": "&lt;ISO-8601 UTC of when this row was sampled&gt;",</span>
+<span class="sd">                "error": &lt;only on status='unreachable'; the SSH/transport error&gt;,</span>
+<span class="sd">            }</span>
+<span class="sd">        """</span>
+        <span class="o">...</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># IdentityACLPort — "can ACTOR perform ACTION on TASK?"</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IdentityACLPort</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Answer access-control queries before any write.</span>
+
+<span class="sd">    The core consults this on every mutation; the adapter decides</span>
+<span class="sd">    authority. The "actor" string is whatever identity scheme the</span>
+<span class="sd">    adapter uses (an agent name, an OS username, a Gitea user, etc.).</span>
+
+<span class="sd">    **Default impl**: :class:`scitex_cards._adapters.OpenACL` — everyone</span>
+<span class="sd">    can do everything. Acceptable for single-user installs.</span>
+
+<span class="sd">    **Fleet impl** (e.g.</span>
+<span class="sd">    ``scitex_cards_fleet.SacFleetGroupsACLAdapter``): consults</span>
+<span class="sd">    ``sac fleet groups list --json`` plus a future per-task</span>
+<span class="sd">    ``acl: {read: [&lt;groups&gt;], write: [&lt;groups&gt;]}`` field. Wires to</span>
+<span class="sd">    task #2 (``e1-sac-fleet-acl``) when that lands. Until then, the</span>
+<span class="sd">    fleet runs with OpenACL too — same default as standalone.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">can_read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""True iff ``actor`` may read ``task``."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">can_write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""True iff ``actor`` may write ``field`` on ``task``."""</span>
+        <span class="o">...</span>
+
+
+<span class="c1"># ===========================================================================</span>
+<span class="c1"># Agent career — the `host@name` identity join key + AgentDirectoryPort</span>
+<span class="c1"># ===========================================================================</span>
+<span class="c1">#</span>
+<span class="c1"># ADR-0009 ("task-driven-feedback / four careers"), Agent-career section.</span>
+<span class="c1">#</span>
+<span class="c1"># Two single-sources-of-truth meet here:</span>
+<span class="c1">#</span>
+<span class="c1">#   - scitex-agent-container (sac) is SSOT for agent RUNTIME — whether an</span>
+<span class="c1">#     agent exists / is running / is stopped on a given host.</span>
+<span class="c1">#   - scitex-cards is SSOT for board MEMBERSHIP — who may be an assignee,</span>
+<span class="c1">#     collaborator, or subscriber on the board (HUMANS included; humans</span>
+<span class="c1">#     have a board identity but no sac runtime).</span>
+<span class="c1">#</span>
+<span class="c1"># They join on the canonical agent id **`host@name`** and connect via the</span>
+<span class="c1"># :class:`AgentDirectoryPort` below (an entry-point provider). sac exposes</span>
+<span class="c1"># an agent-directory provider; scitex-cards ENRICHES its board when a</span>
+<span class="c1"># provider is installed and works STANDALONE otherwise. Rows from any</span>
+<span class="c1"># provider are deduped by their `host@name` join key.</span>
+<span class="c1">#</span>
+<span class="c1"># This is the scitex-cards SIDE only: the Protocol, the standalone-safe</span>
+<span class="c1"># :class:`EmptyAgentDirectory` default, the identity helpers, and the</span>
+<span class="c1"># resolver. The sac-side provider that implements the port is a separate</span>
+<span class="c1"># package concern (it registers under :data:`AGENT_DIRECTORY_GROUP`).</span>
+
+
+<span class="c1">#: Entry-point group an external agent-directory provider registers under.</span>
+<span class="c1">#: A provider (e.g. scitex-agent-container) ships a zero-arg factory that</span>
+<span class="c1">#: returns an :class:`AgentDirectoryPort`-shaped object::</span>
+<span class="c1">#:</span>
+<span class="c1">#:     [project.entry-points."scitex_cards.agent_directory"]</span>
+<span class="c1">#:     sac = "scitex_agent_container.cards_directory:provider"</span>
+<span class="c1">#:</span>
+<span class="c1">#: Mirrors :data:`scitex_cards._hooks.ENTRY_POINT_GROUP` ("scitex_cards.hooks").</span>
+<span class="n">AGENT_DIRECTORY_GROUP</span> <span class="o">=</span> <span class="s2">"scitex_cards.agent_directory"</span>
+
+
+<div class="viewcode-block" id="AgentIdentityError">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentIdentityError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A caller passed a malformed agent identity string.</span>
+
+<span class="sd">    Raised by :func:`canonical_agent_id` / :func:`parse_agent_id` on an</span>
+<span class="sd">    empty / whitespace-only name or a structurally invalid ``host@name``.</span>
+<span class="sd">    The message always echoes the offending value (fail-loud per the</span>
+<span class="sd">    SciTeX constitution).</span>
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="canonical_agent_id">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">canonical_agent_id</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the canonical agent id in **`host@name`** form.</span>
+
+<span class="sd">    The canonical join key between scitex-cards board membership and the</span>
+<span class="sd">    sac agent runtime (ADR-0009). One agent may run on exactly one host,</span>
+<span class="sd">    so the pair ``(host, name)`` uniquely identifies it.</span>
+
+<span class="sd">    Resolution rules (in order):</span>
+
+<span class="sd">    1. If ``name`` already contains ``@``, it is treated as an</span>
+<span class="sd">       *already-qualified* ``host@name`` and returned **as-is** after</span>
+<span class="sd">       validation — passing an already-joined id through this function is</span>
+<span class="sd">       idempotent (``canonical_agent_id("h@a") == "h@a"``). An explicit</span>
+<span class="sd">       ``host`` argument is ignored in this case (the embedded host wins);</span>
+<span class="sd">       this keeps the function a pure normaliser rather than a re-joiner.</span>
+<span class="sd">    2. Else, if ``host`` is truthy (non-empty after strip), return</span>
+<span class="sd">       ``f"{host}@{name}"``.</span>
+<span class="sd">    3. Else (no host known), fall back to the **bare** ``name``. A bare id</span>
+<span class="sd">       is valid and round-trips through :func:`parse_agent_id` with an</span>
+<span class="sd">       empty host — it represents an agent whose host is not yet known</span>
+<span class="sd">       (e.g. a board-only human member, or a row before the runtime</span>
+<span class="sd">       provider has reported in).</span>
+
+<span class="sd">    Fail-loud: an empty / whitespace-only ``name`` raises</span>
+<span class="sd">    :class:`AgentIdentityError`. A ``name`` containing ``@`` is validated</span>
+<span class="sd">    as a well-formed ``host@name`` (non-empty host AND non-empty name, a</span>
+<span class="sd">    single ``@``) before being returned.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        The agent's short name, OR an already-qualified ``host@name``.</span>
+<span class="sd">    host : str, optional</span>
+<span class="sd">        The host the agent runs on. Ignored when ``name`` already</span>
+<span class="sd">        contains ``@``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; canonical_agent_id("worker-1", "ywata-note-win")</span>
+<span class="sd">    'ywata-note-win@worker-1'</span>
+<span class="sd">    &gt;&gt;&gt; canonical_agent_id("ywata-note-win@worker-1")  # already-qualified</span>
+<span class="sd">    'ywata-note-win@worker-1'</span>
+<span class="sd">    &gt;&gt;&gt; canonical_agent_id("worker-1")  # no host → bare fallback</span>
+<span class="sd">    'worker-1'</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">AgentIdentityError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"agent name must be a non-empty string (got </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="s2">"@"</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+        <span class="c1"># Already-qualified: validate as host@name and return as-is.</span>
+        <span class="n">host_part</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">name_part</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"@"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">sep</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">host_part</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">name_part</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">AgentIdentityError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"malformed already-qualified agent id </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; expected "</span>
+                <span class="s2">"'host@name' with a non-empty host and name"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"@"</span> <span class="ow">in</span> <span class="n">name_part</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">AgentIdentityError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"malformed agent id </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; expected a single '@' "</span>
+                <span class="s2">"separating host and name"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">host_part</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">name_part</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="n">host</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">host</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">host</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">name</span></div>
+
+
+
+<div class="viewcode-block" id="parse_agent_id">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_agent_id</span><span class="p">(</span><span class="n">host_at_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Split a canonical agent id into its ``(host, name)`` pair.</span>
+
+<span class="sd">    Inverse of :func:`canonical_agent_id`. A bare id (no ``@``) yields an</span>
+<span class="sd">    **empty** host string — ``parse_agent_id("worker-1") == ("", "worker-1")``</span>
+<span class="sd">    — so callers can branch on ``host == ""`` to mean "host unknown".</span>
+
+<span class="sd">    Fail-loud: an empty / whitespace-only input, or a malformed</span>
+<span class="sd">    ``host@name`` (empty host, empty name, or more than one ``@``), raises</span>
+<span class="sd">    :class:`AgentIdentityError` echoing the bad value.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; parse_agent_id("ywata-note-win@worker-1")</span>
+<span class="sd">    ('ywata-note-win', 'worker-1')</span>
+<span class="sd">    &gt;&gt;&gt; parse_agent_id("worker-1")</span>
+<span class="sd">    ('', 'worker-1')</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">host_at_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">host_at_name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">AgentIdentityError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"agent id must be a non-empty string (got </span><span class="si">{</span><span class="n">host_at_name</span><span class="si">!r}</span><span class="s2">)"</span>
+        <span class="p">)</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">host_at_name</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="s2">"@"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span>
+    <span class="n">host_part</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">name_part</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"@"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"@"</span> <span class="ow">in</span> <span class="n">name_part</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AgentIdentityError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"malformed agent id </span><span class="si">{</span><span class="n">raw</span><span class="si">!r}</span><span class="s2">; expected a single '@' "</span>
+            <span class="s2">"separating host and name"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">host_part</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">name_part</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">AgentIdentityError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"malformed agent id </span><span class="si">{</span><span class="n">raw</span><span class="si">!r}</span><span class="s2">; expected 'host@name' with a "</span>
+            <span class="s2">"non-empty host and name"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">host_part</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">name_part</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="AgentInfo">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.AgentInfo">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentInfo</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One agent row surfaced by an :class:`AgentDirectoryPort`.</span>
+
+<span class="sd">    The shared shape scitex-cards uses to enrich board membership with</span>
+<span class="sd">    runtime facts from a provider. The ``host_at_name`` field is the</span>
+<span class="sd">    canonical join key (see :func:`canonical_agent_id`) and the dedup key</span>
+<span class="sd">    (see :func:`dedup_agents`).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    host_at_name : str</span>
+<span class="sd">        Canonical ``host@name`` join key. REQUIRED and the only field the</span>
+<span class="sd">        core relies on for identity; everything else is descriptive.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        The agent's short name (the part after ``@``).</span>
+<span class="sd">    host : str</span>
+<span class="sd">        The host the agent runs on (the part before ``@``); ``""`` when</span>
+<span class="sd">        the host is unknown (a bare id).</span>
+<span class="sd">    status : str | None</span>
+<span class="sd">        Runtime status as the provider reports it — conventionally one of</span>
+<span class="sd">        ``"running"`` / ``"idle"`` / ``"stopped"`` / ``"unknown"`` —</span>
+<span class="sd">        or ``None`` when the provider declines to say.</span>
+<span class="sd">    extra : dict</span>
+<span class="sd">        Open bag for provider-specific fields (heartbeat, current task,</span>
+<span class="sd">        quota %, …). The core never interprets these; downstream</span>
+<span class="sd">        consumers may. Defaults to an empty dict.</span>
+<span class="sd">    """</span>
+
+    <span class="n">host_at_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">extra</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="AgentDirectoryPort">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort">[docs]</a>
+<span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentDirectoryPort</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read-only feed of agent-runtime rows to enrich board membership.</span>
+
+<span class="sd">    scitex-cards is SSOT for board *membership*; scitex-agent-container is</span>
+<span class="sd">    SSOT for agent *runtime*. This port is how the runtime SSOT feeds the</span>
+<span class="sd">    board so a member row can show "running / stopped" without scitex-cards</span>
+<span class="sd">    importing sac (ADR-0009). The join key is ``host@name``.</span>
+
+<span class="sd">    **Default impl**: :class:`EmptyAgentDirectory` — ``list_agents()``</span>
+<span class="sd">    returns ``[]`` and ``get_agent()`` returns ``None``. Installed by</span>
+<span class="sd">    default so the board works STANDALONE when no provider is present</span>
+<span class="sd">    (mirrors how :class:`scitex_cards._adapters.OpenACL` is the default</span>
+<span class="sd">    :class:`IdentityACLPort`).</span>
+
+<span class="sd">    **Provider impl** (lives OUTSIDE this package, e.g. in</span>
+<span class="sd">    scitex-agent-container): registers a zero-arg factory under</span>
+<span class="sd">    :data:`AGENT_DIRECTORY_GROUP` that returns an object satisfying this</span>
+<span class="sd">    Protocol — typically wrapping ``sac agents list --json``. Discovered</span>
+<span class="sd">    by :func:`resolve_agent_directory`.</span>
+
+<span class="sd">    The port is a LIBRARY SEAM, not a board verb: there is intentionally</span>
+<span class="sd">    no MCP tool for it. Membership stays authoritative on the card side;</span>
+<span class="sd">    the directory only annotates.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="AgentDirectoryPort.list_agents">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_agents</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgentInfo</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return every agent the provider knows about (may be empty)."""</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="AgentDirectoryPort.get_agent">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">host_at_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgentInfo</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the agent whose canonical id is ``host_at_name``.</span>
+
+<span class="sd">        ``None`` when the provider has no such agent.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="EmptyAgentDirectory">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmptyAgentDirectory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Standalone-safe default :class:`AgentDirectoryPort`.</span>
+
+<span class="sd">    Knows about zero agents — the board runs with no runtime enrichment</span>
+<span class="sd">    and never depends on a provider being installed. This is what</span>
+<span class="sd">    :func:`resolve_agent_directory` returns when no entry-point provider</span>
+<span class="sd">    is registered.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; d = EmptyAgentDirectory()</span>
+<span class="sd">    &gt;&gt;&gt; d.list_agents()</span>
+<span class="sd">    []</span>
+<span class="sd">    &gt;&gt;&gt; d.get_agent("anyhost@anyname") is None</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="EmptyAgentDirectory.list_agents">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_agents</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgentInfo</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="EmptyAgentDirectory.get_agent">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_agent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">host_at_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgentInfo</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: ARG002</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="dedup_agents">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.dedup_agents">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dedup_agents</span><span class="p">(</span><span class="n">agents</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">AgentInfo</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgentInfo</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""De-duplicate ``agents`` by their ``host_at_name`` join key.</span>
+
+<span class="sd">    **First wins**: when two rows share a ``host_at_name``, the first one</span>
+<span class="sd">    encountered is kept and later duplicates are dropped. Order is</span>
+<span class="sd">    otherwise preserved (stable). Used to merge rows from one or more</span>
+<span class="sd">    providers onto the board without double-listing an agent.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; a = AgentInfo("h@x", "x", "h", "running")</span>
+<span class="sd">    &gt;&gt;&gt; b = AgentInfo("h@x", "x", "h", "stopped")  # same key, later</span>
+<span class="sd">    &gt;&gt;&gt; [r.status for r in dedup_agents([a, b])]</span>
+<span class="sd">    ['running']</span>
+<span class="sd">    """</span>
+    <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgentInfo</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">agent</span> <span class="ow">in</span> <span class="n">agents</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">host_at_name</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">agent</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_agent_directory">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_agent_directory</span><span class="p">(</span>
+    <span class="n">entry_points</span><span class="p">:</span> <span class="n">Iterable</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AgentDirectoryPort</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return an installed agent-directory provider, or the empty default.</span>
+
+<span class="sd">    Discovers a provider registered under :data:`AGENT_DIRECTORY_GROUP`</span>
+<span class="sd">    and calls its zero-arg factory to obtain the port object. Returns</span>
+<span class="sd">    :class:`EmptyAgentDirectory` when no provider is installed — so the</span>
+<span class="sd">    board is always usable STANDALONE.</span>
+
+<span class="sd">    Multi-provider resolution: if more than one provider is registered,</span>
+<span class="sd">    the one whose entry-point name sorts FIRST lexicographically wins</span>
+<span class="sd">    (deterministic + stable across packaging-metadata implementations).</span>
+<span class="sd">    A provider whose factory fails to load or raises is logged and</span>
+<span class="sd">    skipped — one broken provider must not break the board (mirrors</span>
+<span class="sd">    :func:`scitex_cards._hooks._run_plugins`).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    entry_points : iterable, optional</span>
+<span class="sd">        Explicit set of entry-point-shaped objects (each with a ``.name``</span>
+<span class="sd">        attribute and a ``.load()`` method returning the zero-arg</span>
+<span class="sd">        factory) to use instead of packaging-metadata discovery. ``None``</span>
+<span class="sd">        (the default) reads the real :data:`AGENT_DIRECTORY_GROUP` group</span>
+<span class="sd">        via :func:`_iter_agent_directory_entry_points`. This is the</span>
+<span class="sd">        in-process injection seam (mirrors</span>
+<span class="sd">        :func:`scitex_cards._hooks._run_plugins`'s ``entry_points=``): tests</span>
+<span class="sd">        pass a concrete list of real fake entry points — no monkeypatch of</span>
+<span class="sd">        ``importlib.metadata`` required (PA-306-compliant).</span>
+<span class="sd">    """</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">_iter_agent_directory_entry_points</span><span class="p">()</span> <span class="k">if</span> <span class="n">entry_points</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">entry_points</span>
+    <span class="c1"># Sort by entry-point name (lex asc) so multi-provider resolution is</span>
+    <span class="c1"># deterministic + stable across packaging-metadata implementations.</span>
+    <span class="k">for</span> <span class="n">ep</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">eps</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span><span class="o">.</span><span class="n">name</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">name</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">factory</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+            <span class="n">provider</span> <span class="o">=</span> <span class="n">factory</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — packaging/provider surprises</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"scitex_cards.agent_directory provider </span><span class="si">%r</span><span class="s2"> failed to load: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">name</span><span class="p">,</span>
+                <span class="n">exc</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">return</span> <span class="n">provider</span>
+    <span class="k">return</span> <span class="n">EmptyAgentDirectory</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_iter_agent_directory_entry_points</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Yield entry points in :data:`AGENT_DIRECTORY_GROUP`.</span>
+
+<span class="sd">    Wraps the cross-version ``importlib.metadata`` surface exactly like</span>
+<span class="sd">    :func:`scitex_cards._hooks._iter_entry_points` does for the hooks</span>
+<span class="sd">    group. Returns ``[]`` on any packaging surprise.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">eps</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">entry_points</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — packaging surprises</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="c1"># 3.10+: eps is an EntryPoints, supports .select(group=)</span>
+    <span class="n">select</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">eps</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">select</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">select</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="n">AGENT_DIRECTORY_GROUP</span><span class="p">)</span>
+    <span class="c1"># 3.9 fallback: dict-like keyed by group.</span>
+    <span class="k">return</span> <span class="n">eps</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">AGENT_DIRECTORY_GROUP</span><span class="p">,</span> <span class="p">[])</span>
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"TaskSyncPort"</span><span class="p">,</span>
+    <span class="s2">"NotificationPort"</span><span class="p">,</span>
+    <span class="s2">"LivenessPort"</span><span class="p">,</span>
+    <span class="s2">"IdentityACLPort"</span><span class="p">,</span>
+    <span class="c1"># Agent career — host@name identity join key + agent-directory port.</span>
+    <span class="s2">"AGENT_DIRECTORY_GROUP"</span><span class="p">,</span>
+    <span class="s2">"AgentDirectoryPort"</span><span class="p">,</span>
+    <span class="s2">"AgentIdentityError"</span><span class="p">,</span>
+    <span class="s2">"AgentInfo"</span><span class="p">,</span>
+    <span class="s2">"EmptyAgentDirectory"</span><span class="p">,</span>
+    <span class="s2">"canonical_agent_id"</span><span class="p">,</span>
+    <span class="s2">"dedup_agents"</span><span class="p">,</span>
+    <span class="s2">"parse_agent_id"</span><span class="p">,</span>
+    <span class="s2">"resolve_agent_directory"</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

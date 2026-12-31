@@ -1,0 +1,580 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._messaging &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._messaging</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._messaging</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""The messaging rail as a PYTHON API — notifications and direct messages.</span>
+
+<span class="sd">Five operations existed only as async MCP tool bodies, so a script, a cron</span>
+<span class="sd">job or another package could not reach them at all: the logic was welded to</span>
+<span class="sd">the transport. Audit §6 names exactly this ("MCP tools have no matching</span>
+<span class="sd">Python API") and it is not a bookkeeping rule — an operation you can only</span>
+<span class="sd">perform by speaking MCP is an operation the rest of the ecosystem cannot</span>
+<span class="sd">automate.</span>
+
+<span class="sd">WHAT MOVED, AND WHAT DELIBERATELY DID NOT. The composition these functions</span>
+<span class="sd">perform — user resolution, the fail-soft liveness heartbeat, the thread-key</span>
+<span class="sd">and ack handling — already lives in the BACKEND, so a remote backend can make</span>
+<span class="sd">it one round trip. That stays there. What lived in the MCP bodies and moves</span>
+<span class="sd">here is only the part above it: resolve the calling agent's identity, call the</span>
+<span class="sd">backend, hand back the result.</span>
+
+<span class="sd">TWO DIFFERENCES FROM THE MCP TOOLS, both deliberate:</span>
+
+<span class="sd">  * these return DICTS, not JSON strings. The string is the transport's</span>
+<span class="sd">    concern; a Python caller that has to `json.loads` its own library's return</span>
+<span class="sd">    value is being charged for someone else's encoding.</span>
+<span class="sd">  * these RAISE on failure instead of returning ``{"error": ...}``. Fail fast</span>
+<span class="sd">    and loud: a caller who ignores a returned error dict sends nothing and</span>
+<span class="sd">    hears nothing, which is the failure mode this package exists to stop. The</span>
+<span class="sd">    MCP wrappers catch these and re-emit the exact ``{"error": ...}`` payloads</span>
+<span class="sd">    they always did, so the tool contract is unchanged.</span>
+
+<span class="sd">``sender`` defaults to the environment identity ($SCITEX_CARDS_AGENT_ID) the</span>
+<span class="sd">way the MCP tools resolve it, and can be passed explicitly. The explicit form</span>
+<span class="sd">is not decoration: PA-306 forbids `monkeypatch`, so a parameter is how a test</span>
+<span class="sd">drives a sender without reaching into os.environ.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"AgentIdentityUnresolved"</span><span class="p">,</span>
+    <span class="s2">"RemoteHubAttachmentUnsupported"</span><span class="p">,</span>
+    <span class="s2">"ack_notifications"</span><span class="p">,</span>
+    <span class="s2">"dm_hide"</span><span class="p">,</span>
+    <span class="s2">"dm_list"</span><span class="p">,</span>
+    <span class="s2">"dm_send"</span><span class="p">,</span>
+    <span class="s2">"dm_send_document"</span><span class="p">,</span>
+    <span class="s2">"poll_notifications"</span><span class="p">,</span>
+    <span class="s2">"watch_notifications"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentIdentityUnresolved</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""No agent identity is configured, so a DM's ``from`` cannot be named.</span>
+
+<span class="sd">    Raised rather than defaulted. A blank or ``"unknown"`` sender would make</span>
+<span class="sd">    the message deliverable and untraceable at once — the recipient sees a DM</span>
+<span class="sd">    from nobody, and no reply can find its way back.</span>
+<span class="sd">    """</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RemoteHubAttachmentUnsupported</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A remote hub is configured, so a local attachment would not travel.</span>
+
+<span class="sd">    The bytes would land in the LOCAL attachment store while the message went</span>
+<span class="sd">    to the hub, and the recipient would receive a link to nothing.</span>
+<span class="sd">    """</span>
+
+
+<span class="c1"># The MCP tool's wording, kept verbatim: it is a published contract, it names</span>
+<span class="c1"># the env var AND the .mcp.json line to add, and callers may match on it.</span>
+<span class="n">_NO_IDENTITY_MESSAGE</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"dm: no agent identity configured. Set "</span>
+    <span class="s2">"SCITEX_CARDS_AGENT_ID=&lt;your-agent&gt; in the MCP server env "</span>
+    <span class="s1">'(.mcp.json: "SCITEX_CARDS_AGENT_ID": '</span>
+    <span class="s2">"</span><span class="se">\"</span><span class="s2">$</span><span class="si">{SCITEX_CARDS_AGENT_ID}</span><span class="se">\"</span><span class="s2">) so the DM 'from' field names a "</span>
+    <span class="s2">"real agent."</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">canonical_agent_identity</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the agent's durable address, accepting ``agent:`` scope syntax.</span>
+
+<span class="sd">    ``agent:&lt;name&gt;`` is the Cards *scope* spelling.  SAC's inbox subscriber</span>
+<span class="sd">    identity is the bare ``&lt;name&gt;``.  Treating both strings as inbox keys made</span>
+<span class="sd">    the documented ``dm send agent:worker`` example persist a notification no</span>
+<span class="sd">    running SAC subscriber could consume.  Canonicalise at the public message</span>
+<span class="sd">    boundary so every backend and transport sees one identity.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"agent identity must be a string"</span><span class="p">)</span>
+    <span class="n">identity</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">identity</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"agent:"</span><span class="p">):</span>
+        <span class="n">identity</span> <span class="o">=</span> <span class="n">identity</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"agent:"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">identity</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"agent identity must be non-empty"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">identity</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_sender</span><span class="p">(</span><span class="n">sender</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the DM sender identity, or raise :class:`AgentIdentityUnresolved`.</span>
+
+<span class="sd">    An explicit ``sender`` wins; otherwise the environment identity is used.</span>
+
+<span class="sd">    Resolution is STRICT, and deliberately not the MCP server's</span>
+<span class="sd">    ``resolve_agent_id_optional``: that one is the unified server's tools-only</span>
+<span class="sd">    fallback, and it logs a channel-server warning ("serving tools only, digest</span>
+<span class="sd">    push disabled") before returning ``None``. On a DM call that warning is</span>
+<span class="sd">    both WRONG (no channel server is involved, and the DM is not being</span>
+<span class="sd">    skipped in favour of serving tools) and a SECOND report of the failure</span>
+<span class="sd">    this function is about to raise. Worse, it is written to stderr, which</span>
+<span class="sd">    Click's ``CliRunner`` folds into ``result.output`` — so a ``dm send --json``</span>
+<span class="sd">    consumer received a channel-server diagnostic ahead of the JSON payload.</span>
+<span class="sd">    Resolving strictly keeps this API's own actionable error the single</span>
+<span class="sd">    message on every DM path (``dm send``, ``dm send-document``, ``dm list``).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">sender</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">canonical_agent_identity</span><span class="p">(</span><span class="n">sender</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._mcp_channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_agent_id</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">resolved</span> <span class="o">=</span> <span class="n">resolve_agent_id</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 - re-raised as the DM wording</span>
+        <span class="k">raise</span> <span class="n">AgentIdentityUnresolved</span><span class="p">(</span><span class="n">_NO_IDENTITY_MESSAGE</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">return</span> <span class="n">canonical_agent_identity</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="poll_notifications">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.poll_notifications">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">poll_notifications</span><span class="p">(</span>
+    <span class="n">agent</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">unseen_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">ack</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">notification_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">after</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ledger_store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""PULL ``agent``'s pending notifications. READING NEVER CONFIRMS.</span>
+
+<span class="sd">    Returns the inbox payload — ``{agent, recipient_id, store, notifications,</span>
+<span class="sd">    unconfirmed, confirm_with}``. Anything you do not pass to</span>
+<span class="sd">    :func:`ack_notifications` stays unseen and comes back on the next poll,</span>
+<span class="sd">    which is the point: a consumer that dies between reading and delivering</span>
+<span class="sd">    must lose nothing.</span>
+
+<span class="sd">    ``ack=True`` is DEPRECATED and destroys undelivered messages by advancing</span>
+<span class="sd">    the cursor at handover; it is honoured, not recommended. See the MCP</span>
+<span class="sd">    tool's docstring for the incident that named it.</span>
+
+<span class="sd">    For a finite recovery read use ``notification_id`` (one exact ID), or</span>
+<span class="sd">    ``limit=1..100`` and optional ``after=&lt;notification ID&gt;``. Set</span>
+<span class="sd">    ``unseen_only=False`` to recover seen history. These selectors refuse</span>
+<span class="sd">    ``ack=True`` and perform no heartbeat, rotation or confirmation. The</span>
+<span class="sd">    returned ``unconfirmed`` set describes only this bounded page.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_backend</span>
+
+    <span class="n">selectors</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span>
+        <span class="p">((</span><span class="s2">"notification_id"</span><span class="p">,</span> <span class="n">notification_id</span><span class="p">),</span> <span class="p">(</span><span class="s2">"limit"</span><span class="p">,</span> <span class="n">limit</span><span class="p">),</span> <span class="p">(</span><span class="s2">"after"</span><span class="p">,</span> <span class="n">after</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="p">}</span>
+    <span class="n">ledger_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ledger_store"</span><span class="p">:</span> <span class="n">ledger_store</span><span class="p">}</span> <span class="k">if</span> <span class="n">ledger_store</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="k">return</span> <span class="n">get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">poll_notifications</span><span class="p">(</span>
+        <span class="n">agent</span><span class="p">,</span> <span class="n">unseen_only</span><span class="o">=</span><span class="n">unseen_only</span><span class="p">,</span> <span class="n">ack</span><span class="o">=</span><span class="n">ack</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span> <span class="o">**</span><span class="n">selectors</span><span class="p">,</span> <span class="o">**</span><span class="n">ledger_kwargs</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="watch_notifications">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.watch_notifications">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">watch_notifications</span><span class="p">(</span><span class="n">agent</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Wait for PostgreSQL doorbell hints; poll the durable inbox after each.</span>
+
+<span class="sd">    Hints are event-driven latency improvements, not delivery. They carry no</span>
+<span class="sd">    message data and may be lost while disconnected, so a consumer must retain</span>
+<span class="sd">    long, jittered polling as its fallback.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scitex_dev.status</span><span class="w"> </span><span class="kn">import</span> <span class="n">StatusCode</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">_HUB_URL_ENV</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._notification_watch</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationWatchUnavailable</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._notification_watch</span><span class="w"> </span><span class="kn">import</span> <span class="n">watch_notifications</span> <span class="k">as</span> <span class="n">_watch</span>
+
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_HUB_URL_ENV</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">NotificationWatchUnavailable</span><span class="p">(</span>
+            <span class="n">StatusCode</span><span class="p">(</span>
+                <span class="n">kind</span><span class="o">=</span><span class="s2">"http"</span><span class="p">,</span>
+                <span class="n">code</span><span class="o">=</span><span class="mi">503</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="p">(</span>
+                    <span class="s2">"OBSERVED: a remote Cards hub is configured, but this "</span>
+                    <span class="s2">"release has no streaming hub watch route. NEXT: use long, "</span>
+                    <span class="s2">"jittered `poll_notifications` calls; do not open the hub "</span>
+                    <span class="s2">"database directly."</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_watch</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ack_notifications">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.ack_notifications">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ack_notifications</span><span class="p">(</span><span class="n">agent</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""CONFIRM delivery of ``ids`` — the only cursor-advancing verb.</span>
+
+<span class="sd">    Idempotent. Returns ``{agent, recipient_id, store, requested, confirmed,</span>
+<span class="sd">    already_confirmed, unknown}``. Compare the returned ``store`` with the one</span>
+<span class="sd">    :func:`poll_notifications` reported: DIFFERENT positively identifies a</span>
+<span class="sd">    split; EQUAL is cannot-tell, not all-clear.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_backend</span>
+
+    <span class="k">return</span> <span class="n">get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">ack_notifications</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="dm_send">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.dm_send">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dm_send</span><span class="p">(</span>
+    <span class="n">to</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">client_request_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">ledger_store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Persist a text DM and return its responder-issued delivery exchange.</span>
+
+<span class="sd">    The result extends the stored DM record with ``exchange_id`` and a native</span>
+<span class="sd">    HTTP ``status``. Immediate 202 means the DM and its SAC notification are</span>
+<span class="sd">    durable; live visibility and recipient acknowledgement remain non-final.</span>
+<span class="sd">    Pass a stable ``client_request_id`` before the first attempt and reuse it</span>
+<span class="sd">    after an uncertain timeout; the retry returns the original message,</span>
+<span class="sd">    notification, and responder-issued exchange ids. When omitted, the API</span>
+<span class="sd">    generates and returns a key, which is convenient but cannot repair a</span>
+<span class="sd">    timeout that hid the first response.</span>
+
+<span class="sd">    ``store`` selects DM data only; the status ledger keeps its canonical</span>
+<span class="sd">    target. ``ledger_store`` is an internal trusted-host credential hint,</span>
+<span class="sd">    checked against that exact target, and is never forwarded over HTTP.</span>
+
+<span class="sd">    TEXT ONLY — use :func:`dm_send_document` to send a file. Describing a file</span>
+<span class="sd">    in prose, or pasting a filesystem path, hands the operator something they</span>
+<span class="sd">    cannot open from a browser.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_backend</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">client_request_id</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._dm.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">new_client_request_id</span>
+
+        <span class="n">client_request_id</span> <span class="o">=</span> <span class="n">new_client_request_id</span><span class="p">()</span>
+    <span class="n">ledger_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ledger_store"</span><span class="p">:</span> <span class="n">ledger_store</span><span class="p">}</span> <span class="k">if</span> <span class="n">ledger_store</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="k">return</span> <span class="n">get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">dm_send</span><span class="p">(</span>
+        <span class="n">resolve_sender</span><span class="p">(</span><span class="n">sender</span><span class="p">),</span>
+        <span class="n">canonical_agent_identity</span><span class="p">(</span><span class="n">to</span><span class="p">),</span>
+        <span class="n">body</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span>
+        <span class="n">client_request_id</span><span class="o">=</span><span class="n">client_request_id</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">ledger_kwargs</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="dm_send_document">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.dm_send_document">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dm_send_document</span><span class="p">(</span>
+    <span class="n">to</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">caption</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Send a FILE to ``to`` as a direct message — READABLE ON THIS HOST ONLY.</span>
+
+<span class="sd">    Copies the bytes into the board's attachment store — the same store, url</span>
+<span class="sd">    shape and renderer the operator's own uploads use — so a file the caller</span>
+<span class="sd">    later moves or deletes is still served. Returns ``{"message": &lt;DM record&gt;,</span>
+<span class="sd">    "attachment": {url, filename, mime_type, size, host, replicated}}``.</span>
+
+<span class="sd">    THE BYTES DO NOT CROSS HOSTS AND THE RECORD DOES. The attachment root is a</span>
+<span class="sd">    local directory; the DM record replicates to every seat. So a recipient</span>
+<span class="sd">    reading from another host receives a message ending in a url that resolves</span>
+<span class="sd">    to nothing, and neither side is told. Measured 2026-08-23 against a peer on</span>
+<span class="sd">    another seat: 84KB "sent", nothing received, success reported both ways.</span>
+
+<span class="sd">    ``attachment["host"]`` therefore names the ONE machine that can serve the</span>
+<span class="sd">    result, and the caller is expected to read it rather than to read ``size``</span>
+<span class="sd">    as delivery. For a recipient elsewhere, paste the content inline instead —</span>
+<span class="sd">    an ugly message that arrives beats a tidy one that does not. The reader's</span>
+<span class="sd">    counterpart is ``_attachments.attachment_status(url)``, which answers</span>
+<span class="sd">    whether the bytes are reachable from where IT is standing.</span>
+
+<span class="sd">    Raises :class:`RemoteHubAttachmentUnsupported` when a remote hub is</span>
+<span class="sd">    configured — the same divergence, caught for the one topology the process</span>
+<span class="sd">    can actually detect — and ``_attachments.AttachmentError`` for a missing</span>
+<span class="sd">    file, a non-regular file, or one over the size ceiling.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._attachments</span><span class="w"> </span><span class="kn">import</span> <span class="n">store_local_file</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">_HUB_URL_ENV</span><span class="p">,</span> <span class="n">get_backend</span>
+
+    <span class="n">resolved_sender</span> <span class="o">=</span> <span class="n">resolve_sender</span><span class="p">(</span><span class="n">sender</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_HUB_URL_ENV</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">RemoteHubAttachmentUnsupported</span><span class="p">(</span>
+            <span class="s2">"dm_send_document: a remote hub is configured "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">_HUB_URL_ENV</span><span class="si">}</span><span class="s2">), so the file would be copied into the "</span>
+            <span class="s2">"LOCAL attachment store while the message went to the hub — "</span>
+            <span class="s2">"the operator would receive a link to nothing. Upload through "</span>
+            <span class="s2">"the hub's /dm/upload endpoint instead."</span>
+        <span class="p">)</span>
+    <span class="n">meta</span> <span class="o">=</span> <span class="n">store_local_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span>
+    <span class="c1"># THE BODY IS THE REFERENCE: the url goes on its own line, which is what</span>
+    <span class="c1"># operator-side uploads produce and what the chat pane already renders.</span>
+    <span class="c1"># No second convention, and an older client still shows something.</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="p">(</span><span class="n">caption</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"filename"</span><span class="p">]</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._dm.exchange</span><span class="w"> </span><span class="kn">import</span> <span class="n">new_client_request_id</span>
+
+    <span class="n">record</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">dm_send</span><span class="p">(</span>
+        <span class="n">resolved_sender</span><span class="p">,</span>
+        <span class="n">canonical_agent_identity</span><span class="p">(</span><span class="n">to</span><span class="p">),</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'url'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span>
+        <span class="n">client_request_id</span><span class="o">=</span><span class="n">new_client_request_id</span><span class="p">(),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="n">record</span><span class="p">,</span> <span class="s2">"attachment"</span><span class="p">:</span> <span class="n">meta</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="dm_list">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.dm_list">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dm_list</span><span class="p">(</span>
+    <span class="n">peer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ack</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read this agent's DM thread with ``peer`` (default: the operator).</span>
+
+<span class="sd">    Returns ``{"thread": &lt;id&gt;, "peer": &lt;peer&gt;, "messages": [...]}`` in</span>
+<span class="sd">    chronological order. ``ack=True`` marks the messages addressed to this</span>
+<span class="sd">    agent read, advancing the unread cursor the board's /chat view shows.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_backend</span>
+
+    <span class="n">canonical_peer</span> <span class="o">=</span> <span class="n">canonical_agent_identity</span><span class="p">(</span><span class="n">peer</span><span class="p">)</span> <span class="k">if</span> <span class="n">peer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">dm_list</span><span class="p">(</span>
+        <span class="n">resolve_sender</span><span class="p">(</span><span class="n">sender</span><span class="p">),</span> <span class="n">peer</span><span class="o">=</span><span class="n">canonical_peer</span><span class="p">,</span> <span class="n">ack</span><span class="o">=</span><span class="n">ack</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="dm_hide">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.dm_hide">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dm_hide</span><span class="p">(</span>
+    <span class="n">peer</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">hidden</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hide (or unhide) this agent's DM conversation with ``peer``.</span>
+
+<span class="sd">    View state, not content: the thread's messages are untouched, so this is</span>
+<span class="sd">    NOT deletion under the append-only ruling — it only decides whether this</span>
+<span class="sd">    agent's list shows the row. Returns ``{\"thread\": &lt;id&gt;, \"peer\":</span>
+<span class="sd">    &lt;peer&gt;, \"hidden\": &lt;bool&gt;, \"changed\": &lt;bool&gt;}``; ``changed`` answers</span>
+<span class="sd">    the state flip, so repeating the current state changes nothing.</span>
+<span class="sd">    ``peer`` is required (hiding names an existing conversation) and the</span>
+<span class="sd">    thread id is derived server-side from the resolved sender, the same</span>
+<span class="sd">    authority rule the HTTP endpoint enforces.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_backend</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">()</span><span class="o">.</span><span class="n">dm_hide</span><span class="p">(</span>
+        <span class="n">resolve_sender</span><span class="p">(</span><span class="n">sender</span><span class="p">),</span>
+        <span class="n">canonical_agent_identity</span><span class="p">(</span><span class="n">peer</span><span class="p">),</span>
+        <span class="n">hidden</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"thread"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"thread_id"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"thread"</span><span class="p">)),</span>
+        <span class="s2">"peer"</span><span class="p">:</span> <span class="n">peer</span><span class="p">,</span>
+        <span class="s2">"hidden"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hidden"</span><span class="p">,</span> <span class="n">hidden</span><span class="p">),</span>
+        <span class="s2">"changed"</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"changed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

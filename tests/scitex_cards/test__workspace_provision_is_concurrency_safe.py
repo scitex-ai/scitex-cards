@@ -34,7 +34,7 @@ WHAT THIS CANNOT COVER, named rather than implied: threads in one process
 share a client but take separate connections, which is enough for the
 catalogue race. It is NOT a substitute for the cross-PROCESS case, and it
 cannot prove the lock is released on a crashed backend -- that rests on
-PostgreSQL releasing session locks when the connection dies.
+PostgreSQL ending the transaction, and its locks, when the connection dies.
 """
 
 from __future__ import annotations

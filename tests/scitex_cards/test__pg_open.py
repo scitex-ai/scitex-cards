@@ -77,6 +77,21 @@ def test_a_connection_has_a_network_time_limit(open_it):
     assert limits.get("tcp_user_timeout") == "30000"
 
 
+@pytest.mark.parametrize("open_it", [connect, connect_inbox])
+def test_a_repeated_query_leaves_no_prepared_statement_on_the_server(open_it):
+    # Arrange -- through a transaction pooler the next client would find it.
+    conn = open_it(os.environ["SCITEX_STORE_DSN"])
+    try:
+        # Act
+        for _ in range(10):
+            conn.execute("SELECT 1")
+        left = conn.execute("SELECT name FROM pg_prepared_statements").fetchall()
+    finally:
+        conn.close()
+    # Assert
+    assert left == []
+
+
 def test_a_limit_named_in_the_address_wins(silent_server):
     # Arrange
     dsn = f"postgresql://u@127.0.0.1:{silent_server}/db?connect_timeout=2"

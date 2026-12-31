@@ -1,0 +1,1331 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards — Python API &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="CLI Reference" href="../cli_reference.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">scitex_cards — Python API</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/scitex-ai/scitex-cards/blob/develop/docs/sphinx/api/scitex_cards.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-scitex_cards">
+<span id="scitex-cards-python-api"></span><h1>scitex_cards — Python API<a class="headerlink" href="#module-scitex_cards" title="Link to this heading"></a></h1>
+<p>scitex-cards: a canonical task-card store with pluggable adapters.</p>
+<p>The task store (one <code class="docutils literal notranslate"><span class="pre">tasks</span></code> table in the canonical database) is the source of
+truth. Adapters render or import it; the mermaid adapter (store -&gt; dependency
+PNG) ships today. See the project roadmap for org and Web-UI adapters.</p>
+<section id="quick-start">
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">scitex_cards</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cards</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cards</span><span class="o">.</span><span class="n">add_task</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"c1"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Wire the notify rail"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cards</span><span class="o">.</span><span class="n">list_tasks</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="s2">"in_progress"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="scitex_cards.AgentDirectoryPort">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">AgentDirectoryPort</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#AgentDirectoryPort"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.AgentDirectoryPort" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Read-only feed of agent-runtime rows to enrich board membership.</p>
+<p>scitex-cards is SSOT for board <em>membership</em>; scitex-agent-container is
+SSOT for agent <em>runtime</em>. This port is how the runtime SSOT feeds the
+board so a member row can show “running / stopped” without scitex-cards
+importing sac (ADR-0009). The join key is <code class="docutils literal notranslate"><span class="pre">host&#64;name</span></code>.</p>
+<p><strong>Default impl</strong>: <a class="reference internal" href="#scitex_cards.EmptyAgentDirectory" title="scitex_cards.EmptyAgentDirectory"><code class="xref py py-class docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a> — <code class="docutils literal notranslate"><span class="pre">list_agents()</span></code>
+returns <code class="docutils literal notranslate"><span class="pre">[]</span></code> and <code class="docutils literal notranslate"><span class="pre">get_agent()</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code>. Installed by
+default so the board works STANDALONE when no provider is present
+(mirrors how <code class="xref py py-class docutils literal notranslate"><span class="pre">scitex_cards._adapters.OpenACL</span></code> is the default
+<code class="xref py py-class docutils literal notranslate"><span class="pre">IdentityACLPort</span></code>).</p>
+<p><strong>Provider impl</strong> (lives OUTSIDE this package, e.g. in
+scitex-agent-container): registers a zero-arg factory under
+<code class="xref py py-data docutils literal notranslate"><span class="pre">AGENT_DIRECTORY_GROUP</span></code> that returns an object satisfying this
+Protocol — typically wrapping <code class="docutils literal notranslate"><span class="pre">sac</span> <span class="pre">agents</span> <span class="pre">list</span> <span class="pre">--json</span></code>. Discovered
+by <a class="reference internal" href="#scitex_cards.resolve_agent_directory" title="scitex_cards.resolve_agent_directory"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a>.</p>
+<p>The port is a LIBRARY SEAM, not a board verb: there is intentionally
+no MCP tool for it. Membership stays authoritative on the card side;
+the directory only annotates.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="scitex_cards.AgentDirectoryPort.list_agents">
+<span class="sig-name descname"><span class="pre">list_agents</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#AgentDirectoryPort.list_agents"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.AgentDirectoryPort.list_agents" title="Link to this definition"></a></dt>
+<dd><p>Return every agent the provider knows about (may be empty).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#scitex_cards.AgentInfo" title="scitex_cards._ports.AgentInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentInfo</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scitex_cards.AgentDirectoryPort.get_agent">
+<span class="sig-name descname"><span class="pre">get_agent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host_at_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#AgentDirectoryPort.get_agent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.AgentDirectoryPort.get_agent" title="Link to this definition"></a></dt>
+<dd><p>Return the agent whose canonical id is <code class="docutils literal notranslate"><span class="pre">host_at_name</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> when the provider has no such agent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#scitex_cards.AgentInfo" title="scitex_cards._ports.AgentInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentInfo</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="scitex_cards.AgentIdentityError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">AgentIdentityError</span></span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#AgentIdentityError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.AgentIdentityError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>A caller passed a malformed agent identity string.</p>
+<p>Raised by <a class="reference internal" href="#scitex_cards.canonical_agent_id" title="scitex_cards.canonical_agent_id"><code class="xref py py-func docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a> / <a class="reference internal" href="#scitex_cards.parse_agent_id" title="scitex_cards.parse_agent_id"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a> on an
+empty / whitespace-only name or a structurally invalid <code class="docutils literal notranslate"><span class="pre">host&#64;name</span></code>.
+The message always echoes the offending value (fail-loud per the
+SciTeX constitution).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="scitex_cards.AgentInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">AgentInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host_at_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">dict()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#AgentInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.AgentInfo" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>One agent row surfaced by an <a class="reference internal" href="#scitex_cards.AgentDirectoryPort" title="scitex_cards.AgentDirectoryPort"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a>.</p>
+<p>The shared shape scitex-cards uses to enrich board membership with
+runtime facts from a provider. The <code class="docutils literal notranslate"><span class="pre">host_at_name</span></code> field is the
+canonical join key (see <a class="reference internal" href="#scitex_cards.canonical_agent_id" title="scitex_cards.canonical_agent_id"><code class="xref py py-func docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a>) and the dedup key
+(see <a class="reference internal" href="#scitex_cards.dedup_agents" title="scitex_cards.dedup_agents"><code class="xref py py-func docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>host_at_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Canonical <code class="docutils literal notranslate"><span class="pre">host&#64;name</span></code> join key. REQUIRED and the only field the
+core relies on for identity; everything else is descriptive.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The agent’s short name (the part after <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>).</p></li>
+<li><p><strong>host</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The host the agent runs on (the part before <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>); <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> when
+the host is unknown (a bare id).</p></li>
+<li><p><strong>status</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Runtime status as the provider reports it — conventionally one of
+<code class="docutils literal notranslate"><span class="pre">&quot;running&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;idle&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;stopped&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;unknown&quot;</span></code> —
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the provider declines to say.</p></li>
+<li><p><strong>extra</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Open bag for provider-specific fields (heartbeat, current task,
+quota %, …). The core never interprets these; downstream
+consumers may. Defaults to an empty dict.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scitex_cards.AgentInfo.host_at_name">
+<span class="sig-name descname"><span class="pre">host_at_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#scitex_cards.AgentInfo.host_at_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scitex_cards.AgentInfo.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#scitex_cards.AgentInfo.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scitex_cards.AgentInfo.host">
+<span class="sig-name descname"><span class="pre">host</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#scitex_cards.AgentInfo.host" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scitex_cards.AgentInfo.status">
+<span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#scitex_cards.AgentInfo.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scitex_cards.AgentInfo.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#scitex_cards.AgentInfo.extra" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="scitex_cards.DmExchangeError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">DmExchangeError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exchange_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">message_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_dm/exchange.html#DmExchangeError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.DmExchangeError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
+<p>A DM exchange failed, retaining its safe canonical wire facts.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="scitex_cards.EmptyAgentDirectory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">EmptyAgentDirectory</span></span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#EmptyAgentDirectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.EmptyAgentDirectory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Standalone-safe default <a class="reference internal" href="#scitex_cards.AgentDirectoryPort" title="scitex_cards.AgentDirectoryPort"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a>.</p>
+<p>Knows about zero agents — the board runs with no runtime enrichment
+and never depends on a provider being installed. This is what
+<a class="reference internal" href="#scitex_cards.resolve_agent_directory" title="scitex_cards.resolve_agent_directory"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a> returns when no entry-point provider
+is registered.</p>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="n">EmptyAgentDirectory</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">list_agents</span><span class="p">()</span>
+<span class="go">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">.</span><span class="n">get_agent</span><span class="p">(</span><span class="s2">"anyhost@anyname"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="scitex_cards.EmptyAgentDirectory.list_agents">
+<span class="sig-name descname"><span class="pre">list_agents</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#EmptyAgentDirectory.list_agents"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.EmptyAgentDirectory.list_agents" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#scitex_cards.AgentInfo" title="scitex_cards._ports.AgentInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentInfo</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scitex_cards.EmptyAgentDirectory.get_agent">
+<span class="sig-name descname"><span class="pre">get_agent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host_at_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#EmptyAgentDirectory.get_agent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.EmptyAgentDirectory.get_agent" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#scitex_cards.AgentInfo" title="scitex_cards._ports.AgentInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentInfo</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="scitex_cards.NotificationWatchUnavailable">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">NotificationWatchUnavailable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_notification_watch.html#NotificationWatchUnavailable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.NotificationWatchUnavailable" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
+<p>The shared PostgreSQL LISTEN door could not be opened.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="scitex_cards.TaskNotFoundError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">TaskNotFoundError</span></span><a class="reference internal" href="../_modules/scitex_cards/_store.html#TaskNotFoundError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.TaskNotFoundError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a></p>
+<p>Raised when an update/complete target id is not in the store.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="scitex_cards.TaskValidationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">TaskValidationError</span></span><a class="reference internal" href="../_modules/scitex_cards/_task.html#TaskValidationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.TaskValidationError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Raised when a task store fails structural validation.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.ack_notifications">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">ack_notifications</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_messaging.html#ack_notifications"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.ack_notifications" title="Link to this definition"></a></dt>
+<dd><p>CONFIRM delivery of <code class="docutils literal notranslate"><span class="pre">ids</span></code> — the only cursor-advancing verb.</p>
+<p>Idempotent. Returns <code class="docutils literal notranslate"><span class="pre">{agent,</span> <span class="pre">recipient_id,</span> <span class="pre">store,</span> <span class="pre">requested,</span> <span class="pre">confirmed,</span>
+<span class="pre">already_confirmed,</span> <span class="pre">unknown}</span></code>. Compare the returned <code class="docutils literal notranslate"><span class="pre">store</span></code> with the one
+<a class="reference internal" href="#scitex_cards.poll_notifications" title="scitex_cards.poll_notifications"><code class="xref py py-func docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a> reported: DIFFERENT positively identifies a
+split; EQUAL is cannot-tell, not all-clear.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.add_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">add_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'deferred'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assignee</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">priority</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depends_on</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_revision</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">extras</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_add.html#add_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.add_task" title="Link to this definition"></a></dt>
+<dd><p>Append a new task to <code class="docutils literal notranslate"><span class="pre">store</span></code> and persist via <code class="xref py py-func docutils literal notranslate"><span class="pre">save_tasks()</span></code>.</p>
+<p>Returns the inserted task mapping (a fresh dict, not the underlying
+YAML node) for convenient round-trip use by callers — the CLI prints
+it, the MCP tools serialize it as the JSON result.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">**extras</span></code> keyword catches operator-co-designed Task dataclass
+fields (<code class="docutils literal notranslate"><span class="pre">task</span></code> / <code class="docutils literal notranslate"><span class="pre">project</span></code> / <code class="docutils literal notranslate"><span class="pre">host</span></code> / <code class="docutils literal notranslate"><span class="pre">agent</span></code> / <code class="docutils literal notranslate"><span class="pre">goal</span></code> /
+<code class="docutils literal notranslate"><span class="pre">last_activity</span></code> / <code class="docutils literal notranslate"><span class="pre">blocker</span></code> / <code class="docutils literal notranslate"><span class="pre">pr_url</span></code> / <code class="docutils literal notranslate"><span class="pre">issue_url</span></code> / <code class="docutils literal notranslate"><span class="pre">kind</span></code>
++ compute metadata <code class="docutils literal notranslate"><span class="pre">job_id</span></code> / <code class="docutils literal notranslate"><span class="pre">command</span></code> / <code class="docutils literal notranslate"><span class="pre">started_at</span></code> /
+<code class="docutils literal notranslate"><span class="pre">finished_at</span></code>) without an explosion of named parameters. <code class="docutils literal notranslate"><span class="pre">None</span></code>
+values are dropped; non-<code class="docutils literal notranslate"><span class="pre">None</span></code> values flow into the new task dict
+and the writer’s validator checks closed enums (<code class="docutils literal notranslate"><span class="pre">status</span></code> / <code class="docutils literal notranslate"><span class="pre">kind</span></code> /
+<code class="docutils literal notranslate"><span class="pre">blocker</span></code>) — but a bad VALUE only warns, never refuses, per the
+2026-07-10 ruling (a status value must never cost someone their
+card): the write lands and the warning is returned in
+<code class="docutils literal notranslate"><span class="pre">result[&quot;warnings&quot;]</span></code> (see <code class="xref py py-mod docutils literal notranslate"><span class="pre">scitex_cards._validate</span></code> and
+<code class="docutils literal notranslate"><span class="pre">test__tolerated_warnings_reach_the_writer.py</span></code>). That warn-only
+contract belongs to the STORE layer (shared-store writes, where the
+bad row may be another, newer agent’s). This verb is a SOURCE, so it
+stays strict on ABOLISHED values like <code class="docutils literal notranslate"><span class="pre">update_task</span></code> / <code class="docutils literal notranslate"><span class="pre">upsert_task</span></code>
+and the board create handler: a caller-supplied <code class="docutils literal notranslate"><span class="pre">status</span></code> in
+<code class="docutils literal notranslate"><span class="pre">ABOLISHED_STATUSES</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;pending&quot;</span></code>, abolished 2026-07-10) raises
+<code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code> BEFORE the store guard, carrying the abolition
+hint. A merely-UNKNOWN value is not refused — it may be a newer
+agent’s status, so it flows to the warn-only save path. Only
+STRUCTURAL faults (duplicate id, missing id/title, …) raise
+<code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code> at save time. Unknown keys are accepted at this layer
+(forward-compat); the validator decides whether they’re shape-valid.</p>
+<p>An explicit <code class="docutils literal notranslate"><span class="pre">status=None</span></code> is refused: <code class="docutils literal notranslate"><span class="pre">None</span></code> is the store’s delete
+signal, and a status-less card has no lane on the board, so it would
+HIDE the card rather than create it. Omit <code class="docutils literal notranslate"><span class="pre">status</span></code> for the
+<code class="docutils literal notranslate"><span class="pre">'deferred'</span></code> default, or set one of <code class="docutils literal notranslate"><span class="pre">VALID_STATUSES</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#scitex_cards.TaskValidationError" title="scitex_cards.TaskValidationError"><strong>TaskValidationError</strong></a> – On duplicate id or any other structural fault — <cite>save_tasks</cite>
+    re-runs the full validation gate before touching disk — on an
+    explicit <code class="docutils literal notranslate"><span class="pre">status=None</span></code> (a card cannot be born status-less), or
+    on an ABOLISHED <code class="docutils literal notranslate"><span class="pre">status</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;pending&quot;</span></code>, which carries the
+    abolition hint naming what to pick instead).</p></li>
+<li><p><strong>RevisionConflictError</strong> – When <code class="docutils literal notranslate"><span class="pre">expected_revision</span></code> is armed and the id is already held —
+    by a live row OR a tombstone (resurrection rides <code class="docutils literal notranslate"><span class="pre">restore_task</span></code>,
+    never create). NOTHING is written: the winner’s row, comments,
+    edges and roles are untouched.</p></li>
+<li><p><strong>expected_revision` makes the create a COMPARE-AND-SET on absence</strong> – </p></li>
+<li><p><strong>and it is OPT-IN exactly like update_task's</strong> – <code class="docutils literal notranslate"><span class="pre">None</span></code> (the default):</p></li>
+<li><p><strong>is byte-identical to before. The fence closes the cross-reader race the</strong> – </p></li>
+<li><p><strong>in-doc duplicate check cannot see — two writers on different containers</strong> – </p></li>
+<li><p><strong>share PostgreSQL but not the file lock</strong><strong>, </strong><strong>so both can pass validation and</strong> – </p></li>
+<li><p><strong>the second's upsert silently overwrites the first's card. Armed</strong><strong>, </strong><strong>the</strong> – </p></li>
+<li><p><strong>loser is refused loudly instead.</strong> – </p></li>
+<li><p><strong>On a create there is no prior revision to compare — compare against WHAT</strong> – </p></li>
+<li><p><strong>does not exist — so the predicate is ABSENCE</strong><strong>, </strong><strong>not equality</strong><strong> (</strong><strong>the same</strong> – </p></li>
+<li><p><strong>reason scitex-dev's store uses the NEW_RECORD sentinel rather than a</strong> – </p></li>
+<li><p><strong>number</strong><strong>)</strong><strong>. Pass any int to arm it; the value is the caller's fencing</strong> – </p></li>
+<li><p><strong>declaration</strong><strong>, </strong><strong>echoed verbatim in the conflict report</strong><strong>, </strong><strong>and a bool or</strong> – </p></li>
+<li><p><strong>non-int is refused up front. A tombstoned id counts as HELD</strong> – re-creating:</p></li>
+<li><p><strong>a deleted card must go through restore_task</strong><strong> (</strong><strong>guarded update-only</strong><strong>)</strong><strong>,</strong> – </p></li>
+<li><p><strong>never through create.</strong> – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.canonical_agent_id">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">canonical_agent_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#canonical_agent_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.canonical_agent_id" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical agent id in <strong>`host&#64;name`</strong> form.</p>
+<p>The canonical join key between scitex-cards board membership and the
+sac agent runtime (ADR-0009). One agent may run on exactly one host,
+so the pair <code class="docutils literal notranslate"><span class="pre">(host,</span> <span class="pre">name)</span></code> uniquely identifies it.</p>
+<p>Resolution rules (in order):</p>
+<ol class="arabic simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">name</span></code> already contains <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, it is treated as an
+<em>already-qualified</em> <code class="docutils literal notranslate"><span class="pre">host&#64;name</span></code> and returned <strong>as-is</strong> after
+validation — passing an already-joined id through this function is
+idempotent (<code class="docutils literal notranslate"><span class="pre">canonical_agent_id(&quot;h&#64;a&quot;)</span> <span class="pre">==</span> <span class="pre">&quot;h&#64;a&quot;</span></code>). An explicit
+<code class="docutils literal notranslate"><span class="pre">host</span></code> argument is ignored in this case (the embedded host wins);
+this keeps the function a pure normaliser rather than a re-joiner.</p></li>
+<li><p>Else, if <code class="docutils literal notranslate"><span class="pre">host</span></code> is truthy (non-empty after strip), return
+<code class="docutils literal notranslate"><span class="pre">f&quot;{host}&#64;{name}&quot;</span></code>.</p></li>
+<li><p>Else (no host known), fall back to the <strong>bare</strong> <code class="docutils literal notranslate"><span class="pre">name</span></code>. A bare id
+is valid and round-trips through <a class="reference internal" href="#scitex_cards.parse_agent_id" title="scitex_cards.parse_agent_id"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a> with an
+empty host — it represents an agent whose host is not yet known
+(e.g. a board-only human member, or a row before the runtime
+provider has reported in).</p></li>
+</ol>
+<p>Fail-loud: an empty / whitespace-only <code class="docutils literal notranslate"><span class="pre">name</span></code> raises
+<a class="reference internal" href="#scitex_cards.AgentIdentityError" title="scitex_cards.AgentIdentityError"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a>. A <code class="docutils literal notranslate"><span class="pre">name</span></code> containing <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> is validated
+as a well-formed <code class="docutils literal notranslate"><span class="pre">host&#64;name</span></code> (non-empty host AND non-empty name, a
+single <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>) before being returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The agent’s short name, OR an already-qualified <code class="docutils literal notranslate"><span class="pre">host&#64;name</span></code>.</p></li>
+<li><p><strong>host</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The host the agent runs on. Ignored when <code class="docutils literal notranslate"><span class="pre">name</span></code> already
+contains <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+</dl>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">canonical_agent_id</span><span class="p">(</span><span class="s2">"worker-1"</span><span class="p">,</span> <span class="s2">"ywata-note-win"</span><span class="p">)</span>
+<span class="go">'ywata-note-win@worker-1'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">canonical_agent_id</span><span class="p">(</span><span class="s2">"ywata-note-win@worker-1"</span><span class="p">)</span>  <span class="c1"># already-qualified</span>
+<span class="go">'ywata-note-win@worker-1'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">canonical_agent_id</span><span class="p">(</span><span class="s2">"worker-1"</span><span class="p">)</span>  <span class="c1"># no host → bare fallback</span>
+<span class="go">'worker-1'</span>
+</pre></div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.comment_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">comment_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_comment.html#comment_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.comment_task" title="Link to this definition"></a></dt>
+<dd><p>Append an entry to <code class="docutils literal notranslate"><span class="pre">task.comments[]</span></code> (the established Issue-
+activity-log shape from skill 30, Gitea-compatible field).</p>
+<p><cite>by</cite> overrides the $SCITEX_CARDS_AGENT_ID → $USER precedence used by
+add_task / complete_task.</p>
+<p><cite>kind</cite> is an optional feedback-ring / event tag (e.g. <code class="docutils literal notranslate"><span class="pre">push</span></code> /
+<code class="docutils literal notranslate"><span class="pre">done</span></code> / <code class="docutils literal notranslate"><span class="pre">card-message</span></code>) stamped onto the entry so the board can
+render “how the card was routed” (operator 2026-06-17). Lenient: the
+model only requires <code class="docutils literal notranslate"><span class="pre">text</span></code>, so the extra key round-trips cleanly.</p>
+<p><cite>entry_points</cite> is forwarded to <code class="xref py py-func docutils literal notranslate"><span class="pre">scitex_cards._hooks.dispatch_event()</span></code>
+for the <code class="docutils literal notranslate"><span class="pre">card-message</span></code> bus emit below: an explicit iterable of
+entry-point-shaped objects to receive the event instead of the ones
+discovered from packaging metadata. <code class="docutils literal notranslate"><span class="pre">None</span></code> (the default) uses the
+real installed plugins. This is the in-process injection seam used by
+in-process consumers and by no-mock tests (PA-306-compliant) that
+observe the emitted event via a real fake handler.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.complete_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">complete_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pr_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_lifecycle.html#complete_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.complete_task" title="Link to this definition"></a></dt>
+<dd><p>Mark <code class="docutils literal notranslate"><span class="pre">task_id</span></code> as <code class="docutils literal notranslate"><span class="pre">done</span></code> and stamp <code class="docutils literal notranslate"><span class="pre">_log_meta.completed_{at,by}</span></code>.</p>
+<p>Idempotent per <code class="docutils literal notranslate"><span class="pre">GITIGNORED/QUESTIONS.md</span></code> #3: re-completing a
+<code class="docutils literal notranslate"><span class="pre">done</span></code> task is a no-op (timestamps stay frozen from the first
+completion). Pass <code class="docutils literal notranslate"><span class="pre">by=</span></code> to override the
+<code class="docutils literal notranslate"><span class="pre">$SCITEX_CARDS_AGENT_ID</span></code> → <code class="docutils literal notranslate"><span class="pre">$USER</span></code> → <code class="docutils literal notranslate"><span class="pre">&quot;unknown&quot;</span></code> precedence chain.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pr_url</span></code> is stored on the card in the SAME write as the completion, so
+a failure never leaves a done card without its link. On a card that is
+already <code class="docutils literal notranslate"><span class="pre">done</span></code> only the link is written; the stamp stays frozen.</p>
+<p>Returns the (post-mutation) task mapping.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#scitex_cards.TaskNotFoundError" title="scitex_cards.TaskNotFoundError"><strong>TaskNotFoundError</strong></a> – If no task matches <code class="docutils literal notranslate"><span class="pre">task_id</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.dedup_agents">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">dedup_agents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agents</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#dedup_agents"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.dedup_agents" title="Link to this definition"></a></dt>
+<dd><p>De-duplicate <code class="docutils literal notranslate"><span class="pre">agents</span></code> by their <code class="docutils literal notranslate"><span class="pre">host_at_name</span></code> join key.</p>
+<p><strong>First wins</strong>: when two rows share a <code class="docutils literal notranslate"><span class="pre">host_at_name</span></code>, the first one
+encountered is kept and later duplicates are dropped. Order is
+otherwise preserved (stable). Used to merge rows from one or more
+providers onto the board without double-listing an agent.</p>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">AgentInfo</span><span class="p">(</span><span class="s2">"h@x"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"h"</span><span class="p">,</span> <span class="s2">"running"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">AgentInfo</span><span class="p">(</span><span class="s2">"h@x"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"h"</span><span class="p">,</span> <span class="s2">"stopped"</span><span class="p">)</span>  <span class="c1"># same key, later</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">status</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">dedup_agents</span><span class="p">([</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">])]</span>
+<span class="go">['running']</span>
+</pre></div>
+</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="#scitex_cards.AgentInfo" title="scitex_cards._ports.AgentInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentInfo</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.delete_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">delete_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_revision</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_tombstone.html#delete_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.delete_task" title="Link to this definition"></a></dt>
+<dd><p>TOMBSTONE a task + scrub references to it. Returns the lossless
+payload the client can pass to <code class="docutils literal notranslate"><span class="pre">restore_task</span></code> for Undo.</p>
+<p>2026-07-21 P0 (third board wipe) — operator ruling 一度書いたものは
+消えない, “a written card never disappears”: this NO LONGER physically
+removes the row. It marks it in place — <code class="docutils literal notranslate"><span class="pre">status</span></code> flips to
+<code class="docutils literal notranslate"><span class="pre">cancelled</span></code>, <code class="docutils literal notranslate"><span class="pre">_log_meta.deleted_at</span></code> (+ <code class="docutils literal notranslate"><span class="pre">deleted_by</span></code>) records when
+and who — and the row is retained forever (see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">_task._is_tombstoned()</span></code>). Physical removal is IMPOSSIBLE through
+this, the normal API; a genuine purge is a deliberate admin verb, not
+this one.</p>
+<p>The board v3 Delete-with-Undo flow uses this via <code class="docutils literal notranslate"><span class="pre">handlers/crud.py</span></code>;
+exposing the same operation here lets MCP agents do the same delete +
+later undo without round-tripping HTTP. Reads (<code class="docutils literal notranslate"><span class="pre">list_tasks</span></code> /
+<code class="docutils literal notranslate"><span class="pre">get_task</span></code> / <code class="docutils literal notranslate"><span class="pre">set_edge</span></code> / every other lookup) treat a tombstoned
+row as ABSENT by default, so board behaviour is unchanged.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">{&quot;removed&quot;:</span> <span class="pre">&lt;full</span> <span class="pre">pre-tombstone</span> <span class="pre">task</span> <span class="pre">dict&gt;,</span> <span class="pre">&quot;refs&quot;:</span> <span class="pre">[&lt;refs</span>
+<span class="pre">scrubbed&gt;]}</span></code> where each ref is the id of another task whose
+depends_on / blocks / parent pointed at the deleted task (the client
+passes <code class="docutils literal notranslate"><span class="pre">removed</span></code> back to <code class="docutils literal notranslate"><span class="pre">restore_task</span></code> to lossless-revert).</p>
+<p><code class="docutils literal notranslate"><span class="pre">expected_revision</span></code> makes the tombstone a COMPARE-AND-SET, OPT-IN
+exactly like <code class="docutils literal notranslate"><span class="pre">update_task</span></code>’s: <code class="docutils literal notranslate"><span class="pre">None</span></code> (the default) is byte-identical
+to before. Armed, the tombstone lands ONLY if the live row is still at
+that revision — a racing update between the caller’s read and this write
+is refused with <code class="xref py py-class docutils literal notranslate"><span class="pre">RevisionConflictError</span></code> instead of deleting a card
+the caller never saw. The ref-scrubs travel in the same atomic batch and
+a refused fence rolls the whole batch back, so a lost race leaves the
+target live AND the dependents pointing at it: nothing is half-deleted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.dm_hide">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">dm_hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">peer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_messaging.html#dm_hide"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.dm_hide" title="Link to this definition"></a></dt>
+<dd><p>Hide (or unhide) this agent’s DM conversation with <code class="docutils literal notranslate"><span class="pre">peer</span></code>.</p>
+<p>View state, not content: the thread’s messages are untouched, so this is
+NOT deletion under the append-only ruling — it only decides whether this
+agent’s list shows the row. Returns <code class="docutils literal notranslate"><span class="pre">{&quot;thread&quot;:</span> <span class="pre">&lt;id&gt;,</span> <span class="pre">&quot;peer&quot;:</span>
+<span class="pre">&lt;peer&gt;,</span> <span class="pre">&quot;hidden&quot;:</span> <span class="pre">&lt;bool&gt;,</span> <span class="pre">&quot;changed&quot;:</span> <span class="pre">&lt;bool&gt;}</span></code>; <code class="docutils literal notranslate"><span class="pre">changed</span></code> answers
+the state flip, so repeating the current state changes nothing.
+<code class="docutils literal notranslate"><span class="pre">peer</span></code> is required (hiding names an existing conversation) and the
+thread id is derived server-side from the resolved sender, the same
+authority rule the HTTP endpoint enforces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.dm_list">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">dm_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">peer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_messaging.html#dm_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.dm_list" title="Link to this definition"></a></dt>
+<dd><p>Read this agent’s DM thread with <code class="docutils literal notranslate"><span class="pre">peer</span></code> (default: the operator).</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">{&quot;thread&quot;:</span> <span class="pre">&lt;id&gt;,</span> <span class="pre">&quot;peer&quot;:</span> <span class="pre">&lt;peer&gt;,</span> <span class="pre">&quot;messages&quot;:</span> <span class="pre">[...]}</span></code> in
+chronological order. <code class="docutils literal notranslate"><span class="pre">ack=True</span></code> marks the messages addressed to this
+agent read, advancing the unread cursor the board’s /chat view shows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.dm_send">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">dm_send</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_request_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ledger_store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_messaging.html#dm_send"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.dm_send" title="Link to this definition"></a></dt>
+<dd><p>Persist a text DM and return its responder-issued delivery exchange.</p>
+<p>The result extends the stored DM record with <code class="docutils literal notranslate"><span class="pre">exchange_id</span></code> and a native
+HTTP <code class="docutils literal notranslate"><span class="pre">status</span></code>. Immediate 202 means the DM and its SAC notification are
+durable; live visibility and recipient acknowledgement remain non-final.
+Pass a stable <code class="docutils literal notranslate"><span class="pre">client_request_id</span></code> before the first attempt and reuse it
+after an uncertain timeout; the retry returns the original message,
+notification, and responder-issued exchange ids. When omitted, the API
+generates and returns a key, which is convenient but cannot repair a
+timeout that hid the first response.</p>
+<p><code class="docutils literal notranslate"><span class="pre">store</span></code> selects DM data only; the status ledger keeps its canonical
+target. <code class="docutils literal notranslate"><span class="pre">ledger_store</span></code> is an internal trusted-host credential hint,
+checked against that exact target, and is never forwarded over HTTP.</p>
+<p>TEXT ONLY — use <a class="reference internal" href="#scitex_cards.dm_send_document" title="scitex_cards.dm_send_document"><code class="xref py py-func docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a> to send a file. Describing a file
+in prose, or pasting a filesystem path, hands the operator something they
+cannot open from a browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.dm_send_document">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">dm_send_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">caption</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sender</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_messaging.html#dm_send_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.dm_send_document" title="Link to this definition"></a></dt>
+<dd><p>Send a FILE to <code class="docutils literal notranslate"><span class="pre">to</span></code> as a direct message — READABLE ON THIS HOST ONLY.</p>
+<p>Copies the bytes into the board’s attachment store — the same store, url
+shape and renderer the operator’s own uploads use — so a file the caller
+later moves or deletes is still served. Returns <code class="docutils literal notranslate"><span class="pre">{&quot;message&quot;:</span> <span class="pre">&lt;DM</span> <span class="pre">record&gt;,</span>
+<span class="pre">&quot;attachment&quot;:</span> <span class="pre">{url,</span> <span class="pre">filename,</span> <span class="pre">mime_type,</span> <span class="pre">size,</span> <span class="pre">host,</span> <span class="pre">replicated}}</span></code>.</p>
+<p>THE BYTES DO NOT CROSS HOSTS AND THE RECORD DOES. The attachment root is a
+local directory; the DM record replicates to every seat. So a recipient
+reading from another host receives a message ending in a url that resolves
+to nothing, and neither side is told. Measured 2026-08-23 against a peer on
+another seat: 84KB “sent”, nothing received, success reported both ways.</p>
+<p><code class="docutils literal notranslate"><span class="pre">attachment[&quot;host&quot;]</span></code> therefore names the ONE machine that can serve the
+result, and the caller is expected to read it rather than to read <code class="docutils literal notranslate"><span class="pre">size</span></code>
+as delivery. For a recipient elsewhere, paste the content inline instead —
+an ugly message that arrives beats a tidy one that does not. The reader’s
+counterpart is <code class="docutils literal notranslate"><span class="pre">_attachments.attachment_status(url)</span></code>, which answers
+whether the bytes are reachable from where IT is standing.</p>
+<p>Raises <code class="xref py py-class docutils literal notranslate"><span class="pre">RemoteHubAttachmentUnsupported</span></code> when a remote hub is
+configured — the same divergence, caught for the one topology the process
+can actually detect — and <code class="docutils literal notranslate"><span class="pre">_attachments.AttachmentError</span></code> for a missing
+file, a non-regular file, or one over the size ceiling.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.get_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">get_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store.html#get_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.get_task" title="Link to this definition"></a></dt>
+<dd><p>Return a single task by id, or raise <code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code>.</p>
+<p>Companion to <code class="docutils literal notranslate"><span class="pre">add_task</span></code> / <code class="docutils literal notranslate"><span class="pre">update_task</span></code> / <code class="docutils literal notranslate"><span class="pre">list_tasks</span></code> — the
+natural “read one” verb every CRUD surface expects but the Python
+API was missing (PR #56 audit gap). The MCP wrapper exposes this as
+<code class="docutils literal notranslate"><span class="pre">get_task</span></code> per Convention A.</p>
+<p>A TOMBSTONED row (see <code class="xref py py-func docutils literal notranslate"><span class="pre">scitex_cards._task._is_tombstoned()</span></code>) is
+treated as NOT FOUND — the 2026-07-21 tombstone change keeps a
+deleted card’s row on disk forever, but this read must behave exactly
+as it did when <code class="docutils literal notranslate"><span class="pre">delete_task</span></code> physically removed it.</p>
+<p>READS ONE ROW. This verb used to load the whole board under the store lock
+and scan it for the id — a full export per call, which the notification
+dispatcher pays on EVERY card event (measured 2026-09-02: 1.2 s of a 2.7 s
+comment). It now reads the one row through the canonical read’s own guards
+(<code class="xref py py-mod docutils literal notranslate"><span class="pre">scitex_cards._store_single_card</span></code>), takes no lock (a one-row read has
+nothing to serialise against), and returns the card exactly as the export
+would have rebuilt it. <code class="docutils literal notranslate"><span class="pre">store</span></code> still names the caller’s logical store for
+messages and sidecars; the row is read from the resolved store target, as
+the whole-document read always did.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.health">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">health</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unseen_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_health.html#health"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.health" title="Link to this definition"></a></dt>
+<dd><p>Run every scitex-cards health check and return the standard report.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>store</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Task-store override. <code class="docutils literal notranslate"><span class="pre">None</span></code> resolves via the package precedence chain
+(and enables project-shadow detection); an explicit path is taken as the
+intended store (hermetic tests, <code class="docutils literal notranslate"><span class="pre">--tasks</span></code>).</p></li>
+<li><p><strong>agent_id</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Agent identity override. <code class="docutils literal notranslate"><span class="pre">None</span></code> resolves <code class="docutils literal notranslate"><span class="pre">$SCITEX_CARDS_AGENT_ID</span></code>.</p></li>
+<li><p><strong>unseen_threshold</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Unseen-backlog ceiling for <code class="xref py py-func docutils literal notranslate"><span class="pre">_check_channel_drain()</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><p><code class="docutils literal notranslate"><span class="pre">{&quot;package&quot;,</span> <span class="pre">&quot;ok&quot;,</span> <span class="pre">&quot;checks&quot;,</span> <span class="pre">&quot;summary&quot;}</span></code> — EXACTLY these four keys,
+and each check record has exactly <code class="docutils literal notranslate"><span class="pre">{name,</span> <span class="pre">ok,</span> <span class="pre">detail,</span> <span class="pre">hint}</span></code>. That
+shape is a cross-package contract sac and cct parse; severity is
+therefore expressed through <code class="docutils literal notranslate"><span class="pre">ok</span></code> and <code class="docutils literal notranslate"><span class="pre">summary</span></code> rather than through
+keys they would not read.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ok</span></code> IS TRUE IFF NO <strong>BLOCKING</strong> CHECK FAILED — not iff every check
+passed. It answers “can I use this cards database”, which is the
+question every caller actually has. Delivery and advisory failures are
+named in <code class="docutils literal notranslate"><span class="pre">summary</span></code> and keep their own <code class="docutils literal notranslate"><span class="pre">ok:</span> <span class="pre">false</span></code> in <code class="docutils literal notranslate"><span class="pre">checks</span></code>, so
+nothing is hidden; they simply no longer decide availability. Before
+this, thirteen untidy rows could report the store as broken, and on
+2026-08-12 an agent believed it and stopped working for hours.</p>
+<p>NEVER raises.</p>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.help_clear">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">help_clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_help_wait.html#help_clear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.help_clear" title="Link to this definition"></a></dt>
+<dd><p>Resolve the agent’s <code class="docutils literal notranslate"><span class="pre">help-&lt;agent&gt;-waiting</span></code> card (status=done, clear blocker).</p>
+<p>No-op when the card does not exist — returns <code class="docutils literal notranslate"><span class="pre">{&quot;task_id&quot;:</span> <span class="pre">&lt;id&gt;,</span>
+<span class="pre">&quot;cleared&quot;:</span> <span class="pre">False}</span></code> rather than raising, so the thin hook trigger can call
+this unconditionally (the operator may have already resolved the card on
+the board). When the card IS present it flips <code class="docutils literal notranslate"><span class="pre">status</span></code> to <code class="docutils literal notranslate"><span class="pre">done</span></code> and
+drops the <code class="docutils literal notranslate"><span class="pre">blocker</span></code> field (same in-place mutation contract as the board
+Resolve button).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.help_wait">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">help_wait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">question</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_help_wait.html#help_wait"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.help_wait" title="Link to this definition"></a></dt>
+<dd><p>UPSERT the canonical “agent is waiting on the operator” card.</p>
+<p>Idempotent: exactly ONE <code class="docutils literal notranslate"><span class="pre">help-&lt;agent&gt;-waiting</span></code> card per agent. A re-run
+refreshes <code class="docutils literal notranslate"><span class="pre">note</span></code> + <code class="docutils literal notranslate"><span class="pre">last_activity</span></code> (and <code class="docutils literal notranslate"><span class="pre">host</span></code> / status / blocker)
+in place rather than inserting a duplicate. The whole read-decide-write
+runs under the store lock so two concurrent callers can’t both miss the
+existing card and double-insert.</p>
+<p><code class="docutils literal notranslate"><span class="pre">agent</span></code> is taken as already-sanitized by the caller (the hook owns
+sanitization); this only trims surrounding whitespace. Returns the
+upserted card mapping (a fresh dict).</p>
+<p>A re-wait on a <code class="docutils literal notranslate"><span class="pre">done``+stamped</span> <span class="pre">card</span> <span class="pre">(completed</span> <span class="pre">elsewhere,</span> <span class="pre">e.g.</span> <span class="pre">via</span> <span class="pre">the</span>
+<span class="pre">``done</span></code> verb) leaves <code class="docutils literal notranslate"><span class="pre">done</span></code> for <code class="docutils literal notranslate"><span class="pre">blocked</span></code> — that transition clears
+<code class="docutils literal notranslate"><span class="pre">_log_meta.completed_{at,by}</span></code> via the named
+<code class="docutils literal notranslate"><span class="pre">_clear_completion_stamp_on_leaving_done</span></code> clock (phantom-delivery:
+<code class="docutils literal notranslate"><span class="pre">fleet/timing.py</span></code> + <code class="docutils literal notranslate"><span class="pre">timeline.py</span></code> aggregate <code class="docutils literal notranslate"><span class="pre">completed_at</span></code> alone),
+same honesty class as the board <code class="docutils literal notranslate"><span class="pre">/reopen</span></code> fix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.list_tasks">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">list_tasks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assignee</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statuses</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking_me</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overdue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_list.html#list_tasks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.list_tasks" title="Link to this definition"></a></dt>
+<dd><p>Snapshot the store, then filter by any combination of fields.</p>
+<p>Filter semantics:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scope=None</span></code> (default): use <code class="docutils literal notranslate"><span class="pre">$SCITEX_CARDS_SCOPE</span></code> if set, else
+no filter. <code class="docutils literal notranslate"><span class="pre">scope=&quot;&quot;</span></code> opts out of the env default explicitly.
+<code class="docutils literal notranslate"><span class="pre">scope=&quot;agent:&lt;id&gt;&quot;</span></code> names an OWNER, not a lens: it returns every
+card assigned to <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;</span></code> as well as those filed under that scope,
+so work a peer filed under <code class="docutils literal notranslate"><span class="pre">fleet</span></code> or under no scope still reaches
+the agent responsible for it (<code class="xref py py-func docutils literal notranslate"><span class="pre">_in_scope()</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">assignee</span></code> / <code class="docutils literal notranslate"><span class="pre">agent</span></code> / <code class="docutils literal notranslate"><span class="pre">project</span></code> / <code class="docutils literal notranslate"><span class="pre">host</span></code> / <code class="docutils literal notranslate"><span class="pre">repo</span></code> /
+<code class="docutils literal notranslate"><span class="pre">status</span></code>: <code class="docutils literal notranslate"><span class="pre">None</span></code> = no filter; any string = exact match.
+(Generic Req 8 — no fuzzy / glob; callers compose.) <code class="docutils literal notranslate"><span class="pre">repo</span></code> matches
+the card’s <code class="docutils literal notranslate"><span class="pre">repo</span></code> field (<code class="docutils literal notranslate"><span class="pre">owner/repo</span></code>) — the reusable seam a
+producer uses to resolve repo-&gt;card at emit time (find-card verb).
+(hook-bypass: line-limit)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">statuses</span></code> (list) AND <code class="docutils literal notranslate"><span class="pre">status</span></code> (single) are OR-combined.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blocker=&quot;__none&quot;</span></code> matches rows with no blocker field; any other
+value is an exact match (closed-enum gating at the CLI layer).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kind=&quot;task&quot;</span></code> matches both explicit <code class="docutils literal notranslate"><span class="pre">&quot;task&quot;</span></code> AND absent rows
+(since absent ≡ <code class="docutils literal notranslate"><span class="pre">&quot;task&quot;</span></code> per ADR-0002).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">id_prefix</span></code> matches the front of <code class="docutils literal notranslate"><span class="pre">id</span></code> (cheap project-rollup
+lookup without exact id).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blocking_me=True</span></code> is the board’s BLOCKING-YOU predicate
+(<code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">==</span> <span class="pre">&quot;blocked&quot;</span> <span class="pre">AND</span> <span class="pre">blocker</span> <span class="pre">==</span> <span class="pre">&quot;operator-decision&quot;</span></code>);
+composes with the other filters via AND.</p></li>
+</ul>
+<p>The returned list contains fresh dicts, safe to mutate without
+affecting the on-disk store (no save here).</p>
+<p>Reads always go through <code class="xref py py-func docutils literal notranslate"><span class="pre">scitex_cards._model.load_tasks()</span></code>, which reads the
+ONE canonical database and raises rather than returning an empty or
+stale document when the store cannot be resolved (see the module docstring —
+the S2 index-backed accelerator that used to dispatch here is deleted).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.parse_agent_id">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">parse_agent_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host_at_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#parse_agent_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.parse_agent_id" title="Link to this definition"></a></dt>
+<dd><p>Split a canonical agent id into its <code class="docutils literal notranslate"><span class="pre">(host,</span> <span class="pre">name)</span></code> pair.</p>
+<p>Inverse of <a class="reference internal" href="#scitex_cards.canonical_agent_id" title="scitex_cards.canonical_agent_id"><code class="xref py py-func docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a>. A bare id (no <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>) yields an
+<strong>empty</strong> host string — <code class="docutils literal notranslate"><span class="pre">parse_agent_id(&quot;worker-1&quot;)</span> <span class="pre">==</span> <span class="pre">(&quot;&quot;,</span> <span class="pre">&quot;worker-1&quot;)</span></code>
+— so callers can branch on <code class="docutils literal notranslate"><span class="pre">host</span> <span class="pre">==</span> <span class="pre">&quot;&quot;</span></code> to mean “host unknown”.</p>
+<p>Fail-loud: an empty / whitespace-only input, or a malformed
+<code class="docutils literal notranslate"><span class="pre">host&#64;name</span></code> (empty host, empty name, or more than one <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>), raises
+<a class="reference internal" href="#scitex_cards.AgentIdentityError" title="scitex_cards.AgentIdentityError"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a> echoing the bad value.</p>
+<div class="admonition-examples admonition">
+<p class="admonition-title">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">parse_agent_id</span><span class="p">(</span><span class="s2">"ywata-note-win@worker-1"</span><span class="p">)</span>
+<span class="go">('ywata-note-win', 'worker-1')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_agent_id</span><span class="p">(</span><span class="s2">"worker-1"</span><span class="p">)</span>
+<span class="go">('', 'worker-1')</span>
+</pre></div>
+</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.poll_notifications">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">poll_notifications</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unseen_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">notification_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">after</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ledger_store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_messaging.html#poll_notifications"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.poll_notifications" title="Link to this definition"></a></dt>
+<dd><p>PULL <code class="docutils literal notranslate"><span class="pre">agent</span></code>’s pending notifications. READING NEVER CONFIRMS.</p>
+<p>Returns the inbox payload — <code class="docutils literal notranslate"><span class="pre">{agent,</span> <span class="pre">recipient_id,</span> <span class="pre">store,</span> <span class="pre">notifications,</span>
+<span class="pre">unconfirmed,</span> <span class="pre">confirm_with}</span></code>. Anything you do not pass to
+<a class="reference internal" href="#scitex_cards.ack_notifications" title="scitex_cards.ack_notifications"><code class="xref py py-func docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a> stays unseen and comes back on the next poll,
+which is the point: a consumer that dies between reading and delivering
+must lose nothing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ack=True</span></code> is DEPRECATED and destroys undelivered messages by advancing
+the cursor at handover; it is honoured, not recommended. See the MCP
+tool’s docstring for the incident that named it.</p>
+<p>For a finite recovery read use <code class="docutils literal notranslate"><span class="pre">notification_id</span></code> (one exact ID), or
+<code class="docutils literal notranslate"><span class="pre">limit=1..100</span></code> and optional <code class="docutils literal notranslate"><span class="pre">after=&lt;notification</span> <span class="pre">ID&gt;</span></code>. Set
+<code class="docutils literal notranslate"><span class="pre">unseen_only=False</span></code> to recover seen history. These selectors refuse
+<code class="docutils literal notranslate"><span class="pre">ack=True</span></code> and perform no heartbeat, rotation or confirmation. The
+returned <code class="docutils literal notranslate"><span class="pre">unconfirmed</span></code> set describes only this bounded page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.reassign_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">reassign_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_owner</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_reassign.html#reassign_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.reassign_task" title="Link to this definition"></a></dt>
+<dd><p>Atomically change a card’s owner — the primitive the board lacked.</p>
+<p>C5 (<code class="docutils literal notranslate"><span class="pre">cards-reassign-verb-with-owner-notify</span></code>). In ONE locked write:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>set <code class="docutils literal notranslate"><span class="pre">agent</span> <span class="pre">=</span> <span class="pre">assignee</span> <span class="pre">=</span> <span class="pre">new_owner</span></code> (keep the legacy <code class="docutils literal notranslate"><span class="pre">assignee</span></code>
+in lock-step with the operator-co-designed <code class="docutils literal notranslate"><span class="pre">agent</span></code> so every
+reader — old dict-style and new — agrees on the owner), AND</p></li>
+<li><p>set <code class="docutils literal notranslate"><span class="pre">scope</span> <span class="pre">=</span> <span class="pre">&quot;agent:&lt;new_owner&gt;&quot;</span></code> (the convention the fleet
+slices on), AND</p></li>
+<li><p>append an audit comment <code class="docutils literal notranslate"><span class="pre">&quot;reassigned</span> <span class="pre">&lt;old&gt;</span> <span class="pre">-&gt;</span> <span class="pre">&lt;new&gt;</span> <span class="pre">by</span> <span class="pre">&lt;actor&gt;&quot;</span></code>.</p></li>
+</ul>
+</div></blockquote>
+<p>THEN (post-persist, outside the lock, fail-soft) emit a canonical
+<code class="docutils literal notranslate"><span class="pre">reassigned</span></code> card-event with <code class="docutils literal notranslate"><span class="pre">extra={&quot;from_owner&quot;,</span> <span class="pre">&quot;to_owner&quot;}</span></code>.
+The EVENT is the notification path — there is intentionally NO bespoke
+notify/delivery here (delivery is C4, a separate card; this primitive
+EMITS, it does not deliver).</p>
+<p>Idempotent: reassigning to the SAME current owner is a no-op — no
+write, no audit comment, no spurious event — so a replayed/duplicate
+reassign is harmless.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>task_id</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The card to reassign (required).</p></li>
+<li><p><strong>new_owner</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The new owning agent (required, non-empty).</p></li>
+<li><p><strong>by</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The actor performing the reassignment; resolved through the usual
+<code class="docutils literal notranslate"><span class="pre">$SCITEX_CARDS_AGENT_ID</span></code> → <code class="docutils literal notranslate"><span class="pre">$USER</span></code> → <code class="docutils literal notranslate"><span class="pre">&quot;unknown&quot;</span></code> chain.</p></li>
+<li><p><strong>entry_points</strong> (<em>iterable</em><em>, </em><em>optional</em>) – In-process injection seam forwarded to the event emit (real fake
+handler in tests); <code class="docutils literal notranslate"><span class="pre">None</span></code> uses real plugin discovery.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">{&quot;task_id&quot;,</span> <span class="pre">&quot;from_owner&quot;,</span> <span class="pre">&quot;to_owner&quot;,</span> <span class="pre">&quot;actor&quot;,</span> <span class="pre">&quot;changed&quot;,</span> <span class="pre">&quot;task&quot;}</span></code>
+where <code class="docutils literal notranslate"><span class="pre">changed</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code> on the same-owner no-op path.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">task_id</span></code> or <code class="docutils literal notranslate"><span class="pre">new_owner</span></code> is missing/empty.</p></li>
+<li><p><a class="reference internal" href="#scitex_cards.TaskNotFoundError" title="scitex_cards.TaskNotFoundError"><strong>TaskNotFoundError</strong></a> – If no task matches <code class="docutils literal notranslate"><span class="pre">task_id</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.reopen_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">reopen_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_lifecycle.html#reopen_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.reopen_task" title="Link to this definition"></a></dt>
+<dd><p>Un-resolve a task — flip <code class="docutils literal notranslate"><span class="pre">status=done</span></code> back to <code class="docutils literal notranslate"><span class="pre">blocked</span></code> with
+<code class="docutils literal notranslate"><span class="pre">blocker=operator-decision</span></code> (the original LOUD halo state). Used
+by the board v3 Resolve→Undo loop.</p>
+<p>ALSO CLEARS <code class="docutils literal notranslate"><span class="pre">_log_meta.completed_{at,by}</span></code>. Un-completing a card that
+keeps its completion stamp is not a reopen — it is a card that is open
+and completed at the same time, and the stamp is the half that gets
+believed: <code class="docutils literal notranslate"><span class="pre">_django/handlers/fleet/timing.py</span></code> and <code class="docutils literal notranslate"><span class="pre">timeline.py</span></code>
+aggregate throughput <em>solely</em> on <code class="docutils literal notranslate"><span class="pre">completed_at</span></code>, never on <code class="docutils literal notranslate"><span class="pre">status</span></code>.
+So a stamped-but-open card is counted as delivered work forever, while
+simultaneously nagging its owner as backlog.</p>
+<p>(2026-07-14: found 5 such cards on the live board — one of them
+<code class="docutils literal notranslate"><span class="pre">sac-keystone</span></code>, whose status had just been corrected from a mistaken
+<code class="docutils literal notranslate"><span class="pre">done</span></code> to <code class="docutils literal notranslate"><span class="pre">cancelled</span></code>. The STATUS was fixed; the STAMP was not, so
+the false completion survived the correction. A lie outlives its
+retraction if it is written in two places and you only fix one.)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.rescore_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">rescore_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">urgency</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">importance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_rescore.html#rescore_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.rescore_task" title="Link to this definition"></a></dt>
+<dd><p>Set one card’s axes and recompute the whole rank order — one write.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">{&quot;task&quot;:</span> <span class="pre">&lt;card</span> <span class="pre">copy&gt;,</span> <span class="pre">&quot;rank&quot;:</span> <span class="pre">r,</span> <span class="pre">&quot;of&quot;:</span> <span class="pre">N}</span></code> where <code class="docutils literal notranslate"><span class="pre">r</span></code> is the
+card’s new rank (<code class="docutils literal notranslate"><span class="pre">None</span></code> when the card is terminal) and <code class="docutils literal notranslate"><span class="pre">N</span></code> the
+scored-set size.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.resolve_agent_directory">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">resolve_agent_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_ports.html#resolve_agent_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.resolve_agent_directory" title="Link to this definition"></a></dt>
+<dd><p>Return an installed agent-directory provider, or the empty default.</p>
+<p>Discovers a provider registered under <code class="xref py py-data docutils literal notranslate"><span class="pre">AGENT_DIRECTORY_GROUP</span></code>
+and calls its zero-arg factory to obtain the port object. Returns
+<a class="reference internal" href="#scitex_cards.EmptyAgentDirectory" title="scitex_cards.EmptyAgentDirectory"><code class="xref py py-class docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a> when no provider is installed — so the
+board is always usable STANDALONE.</p>
+<p>Multi-provider resolution: if more than one provider is registered,
+the one whose entry-point name sorts FIRST lexicographically wins
+(deterministic + stable across packaging-metadata implementations).
+A provider whose factory fails to load or raises is logged and
+skipped — one broken provider must not break the board (mirrors
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scitex_cards._hooks._run_plugins()</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>entry_points</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterable</span></code></a>]</span>) – Explicit set of entry-point-shaped objects (each with a <code class="docutils literal notranslate"><span class="pre">.name</span></code>
+attribute and a <code class="docutils literal notranslate"><span class="pre">.load()</span></code> method returning the zero-arg
+factory) to use instead of packaging-metadata discovery. <code class="docutils literal notranslate"><span class="pre">None</span></code>
+(the default) reads the real <code class="xref py py-data docutils literal notranslate"><span class="pre">AGENT_DIRECTORY_GROUP</span></code> group
+via <code class="xref py py-func docutils literal notranslate"><span class="pre">_iter_agent_directory_entry_points()</span></code>. This is the
+in-process injection seam (mirrors
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scitex_cards._hooks._run_plugins()</span></code>’s <code class="docutils literal notranslate"><span class="pre">entry_points=</span></code>): tests
+pass a concrete list of real fake entry points — no monkeypatch of
+<code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code> required (PA-306-compliant).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#scitex_cards.AgentDirectoryPort" title="scitex_cards._ports.AgentDirectoryPort"><code class="xref py py-class docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.resolve_store">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">resolve_store</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store.html#resolve_store"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.resolve_store" title="Link to this definition"></a></dt>
+<dd><p>Return the resolved task store path and the precedence chain.</p>
+<p>Mirrors the data the <cite>scitex-cards resolve-store</cite> CLI verb and the
+<cite>resolve_store</cite> MCP tool emit. Keeping a Python API by the same name
+as the MCP tool satisfies audit §6 (Convention A: tool_name == api_name).</p>
+<p>Output shape:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{
+  "resolved":         "/abs/path/to/cards.db",
+  "explicit":         &lt;the `store` arg you passed, or None&gt;,
+  "db_env":           &lt;value of $SCITEX_STORE_DSN, or None&gt;,
+  "user_store":       "/abs/path/to/~/.scitex/cards/cards.db",
+  "pkg_short":        "cards",
+  "exists":           bool,
+  "store_uuid":       &lt;the database's own identity, or None&gt;,
+  "expected_uuid":    &lt;$SCITEX_CARDS_STORE_UUID, or None&gt;,
+  "instance_id":      &lt;the SERVER's own identity, or None&gt;,
+  "expected_instance": &lt;$SCITEX_CARDS_STORE_INSTANCE, or None&gt;,
+  "identity_verdict": "matches" | "differs" | "cannot-tell",
+  "identity_reason":  &lt;why, when the verdict is not "matches"&gt;,
+  "may_proceed":      bool,
+}
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">store_uuid</span></code> is contract point 8, machine-readable half (design §11). The
+identity is what a host registry must record next to this board’s endpoint,
+and “open the database and run a SQL query” is archaeology. This function
+already answers “WHICH store did I actually resolve”; it answers “and WHAT
+IS IT” in the same breath. <code class="docutils literal notranslate"><span class="pre">None</span></code> means the database is absent or carries
+no identity yet — bind it with <code class="docutils literal notranslate"><span class="pre">scitex-cards</span> <span class="pre">store</span> <span class="pre">adopt-uuid</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">expected_uuid</span></code> is reported beside it deliberately: the two most useful
+facts about an identity mismatch are the value the database carries and the
+value this process was told to expect, and reading them from two different
+surfaces is how a mismatch stays undiagnosed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">instance_id</span></code> AND WHY <code class="docutils literal notranslate"><span class="pre">store_uuid</span></code> WAS NOT ENOUGH. On 2026-08-12 three
+live PostgreSQL databases all answered <code class="docutils literal notranslate"><span class="pre">store_uuid</span> <span class="pre">=</span>
+<span class="pre">1d55dd6e-3d2a-4c24-a429-a78835ab988f</span></code> while holding 3843, 3743 and 3422
+cards. <code class="docutils literal notranslate"><span class="pre">store_uuid</span></code> is a <code class="docutils literal notranslate"><span class="pre">schema_meta</span></code> ROW and a dump/restore carries
+rows, so every field reported here was byte-identical across stores that
+were hundreds of cards apart — a report that cannot distinguish them is a
+report that confirms whichever one you happened to reach. <code class="docutils literal notranslate"><span class="pre">instance_id</span></code>
+is the SERVER’s own <code class="docutils literal notranslate"><span class="pre">system_identifier</span></code>, minted by <code class="docutils literal notranslate"><span class="pre">initdb</span></code> and present
+in no dump, so it is the one value a copy cannot carry. See
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">_store_instance</span></code> and <code class="xref py py-mod docutils literal notranslate"><span class="pre">_store_pin</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">may_proceed</span></code> IS THE FIELD TO BRANCH ON, never <code class="docutils literal notranslate"><span class="pre">identity_verdict</span></code>. A
+caller testing <code class="docutils literal notranslate"><span class="pre">verdict</span> <span class="pre">!=</span> <span class="pre">&quot;differs&quot;</span></code> reads “I cannot tell which store
+this is” as a pass, which is exactly how three databases shared one
+identity for five days without anything complaining.</p>
+<p>THIS FUNCTION IS PURE REPORTING — AND THAT INCLUDES THE VERDICT. It reports
+a refusal; it does not perform one. Reading the identity here never mints
+one, never stamps one, and never changes what resolves, and a <code class="docutils literal notranslate"><span class="pre">differs</span></code>
+verdict raises nothing: this is the verb an operator runs WHEN THINGS ARE
+ALREADY BROKEN, and on 2026-07-31 it was the one verb that CRASHED on the
+case being diagnosed. The enforcing twin is
+<code class="xref py py-func docutils literal notranslate"><span class="pre">_store_pin.require_pinned_store()</span></code>, which raises.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.resolve_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">resolve_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_lifecycle.html#resolve_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.resolve_task" title="Link to this definition"></a></dt>
+<dd><p>Flip a task from <code class="docutils literal notranslate"><span class="pre">status=blocked</span></code> (typically <code class="docutils literal notranslate"><span class="pre">blocker=operator-</span>
+<span class="pre">decision</span></code>) to <code class="docutils literal notranslate"><span class="pre">done</span></code> and clear the blocker. Appends an audit
+comment naming the actor.</p>
+<p>Idempotent on already-resolved tasks (re-resolves are no-ops, just
+log a “noop” comment).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.restore_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">restore_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_tombstone.html#restore_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.restore_task" title="Link to this definition"></a></dt>
+<dd><p>Undo a <code class="docutils literal notranslate"><span class="pre">delete_task</span></code>: UN-TOMBSTONE the row back to its pre-delete
+state (or, for a row with no tombstone at all — legacy/never-deleted
+— re-insert it, the original pre-tombstone-era behaviour).</p>
+<p>Idempotent on a duplicate id that is NOT a tombstone — raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (use <code class="docutils literal notranslate"><span class="pre">update_task</span></code> to mutate; this verb is the
+Delete-Undo partner only). A tombstoned row is exactly what this verb
+expects to find and reverses in place.</p>
+<p>On a <code class="docutils literal notranslate"><span class="pre">task.status</span></code> outside <code class="docutils literal notranslate"><span class="pre">VALID_STATUSES</span></code> (including abolished
+<code class="docutils literal notranslate"><span class="pre">&quot;pending&quot;</span></code>) — before any store resolution, lock, or write, so a
+rejected restore never touches the store. A mapping with NO status at
+all defaults to <code class="docutils literal notranslate"><span class="pre">&quot;deferred&quot;</span></code> (the <code class="docutils literal notranslate"><span class="pre">handle_restore</span></code> twin default),
+never a status-less row. A restored status other than <code class="docutils literal notranslate"><span class="pre">&quot;blocked&quot;</span></code>
+drops the <code class="docutils literal notranslate"><span class="pre">blocker</span></code> gate (the schema validator rejects a real blocker
+on a non-<code class="docutils literal notranslate"><span class="pre">blocked</span></code> row — without this a status-less+blocked mapping
+defaulted to <code class="docutils literal notranslate"><span class="pre">deferred</span></code> fails on its own gate). A snapshot stamp
+does not survive the restore unless the card re-enters AS <code class="docutils literal notranslate"><span class="pre">done</span></code> —
+<code class="docutils literal notranslate"><span class="pre">completed_at</span></code> on a live row is the phantom-delivery row the
+throughput aggregates count forever.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – <code class="docutils literal notranslate"><span class="pre">task</span></code> is not a dict with an <code class="docutils literal notranslate"><span class="pre">id</span></code>.</p></li>
+<li><p><a class="reference internal" href="#scitex_cards.TaskValidationError" title="scitex_cards.TaskValidationError"><strong>TaskValidationError</strong></a> – <code class="docutils literal notranslate"><span class="pre">task.status</span></code> is present but outside
+    <code class="docutils literal notranslate"><span class="pre">VALID_STATUSES</span></code> (abolished values carry the abolition hint).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.set_collaborator">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">set_collaborator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">who</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'add'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_relations.html#set_collaborator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.set_collaborator" title="Link to this definition"></a></dt>
+<dd><p>Add or remove <code class="docutils literal notranslate"><span class="pre">who</span></code> on a card’s <code class="docutils literal notranslate"><span class="pre">collaborators</span></code> (ADR-0009).</p>
+<p><code class="docutils literal notranslate"><span class="pre">action</span></code> in {“add”, “remove”}. Adding a collaborator ALSO subscribes
+them (the ADR default — subscribers ⊇ collaborators), so they get
+feedback by default. Removing a collaborator leaves their subscription
+intact; call <a class="reference internal" href="#scitex_cards.set_subscriber" title="scitex_cards.set_subscriber"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">action=&quot;remove&quot;</span></code> to also
+stop their notices. Returns the (post-mutation) task mapping.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.set_edge">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">set_edge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_relations.html#set_edge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.set_edge" title="Link to this definition"></a></dt>
+<dd><p>Add or remove a depends_on / blocks edge — and SUBSCRIBE THE WAITER.</p>
+<p><code class="docutils literal notranslate"><span class="pre">action</span></code> in {“add”, “remove”}. <code class="docutils literal notranslate"><span class="pre">kind</span></code> in {“depends_on”, “blocks”}.
+Mutates <code class="docutils literal notranslate"><span class="pre">tasks[source][kind]</span></code> (adding/removing <code class="docutils literal notranslate"><span class="pre">target</span></code>).</p>
+<p><strong>* ADDING AN EDGE SUBSCRIBES THE WAITING CARD’S OWNER TO THE CARD THEY ARE
+WAITING ON. Until 2026-07-13 it did not, and that was a SILENT NO-OP. *</strong></p>
+<p>Measured by scitex-writer, with a controlled experiment:</p>
+<blockquote>
+<div><p>depends_on edge + set_subscriber  -&gt;  notification FIRES
+depends_on edge ALONE             -&gt;  NOTHING. Total silence.</p>
+</div></blockquote>
+<p>The entire reason to record “A depends_on B” is so that FINISHING B TELLS A.
+An agent who wants to hear when their blocker clears reaches for
+<code class="docutils literal notranslate"><span class="pre">depends_on</span></code> — it is the semantically obvious call and it is literally
+named for the relationship — and got silence. And SILENCE IS
+INDISTINGUISHABLE FROM “the gate has not cleared yet”, so nobody ever finds
+out. A silent no-op wearing the costume of a working mechanism is strictly
+WORSE than no mechanism at all: with no mechanism, you go and check.</p>
+<p>Not hypothetical. FOUR cards on the live board sat blocked on gates that had
+ALREADY CLEARED — including a mutual deadlock between two agents, each
+recorded as waiting on the other, built out of two stale sentences, neither
+ever told.</p>
+<p>THE RULE, stated once and applied to both kinds — THE OWNER OF THE WAITING
+CARD IS SUBSCRIBED TO THE CARD THEY WAIT ON:</p>
+<blockquote>
+<div><p>A depends_on B   — A waits on B  =&gt;  subscribe A’s owner to B
+A blocks B       — B waits on A  =&gt;  subscribe B’s owner to A</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">blocks</span></code> is the same relationship pointing the other way; leaving it silent
+would just move the landmine one call to the left.</p>
+<p>REMOVING an edge does NOT unsubscribe. The owner may have subscribed for
+their own reasons, and silently dropping that subscription would re-create
+this very bug from the other side. An extra notification is a nuisance; a
+missing one strands a card for weeks. Unsubscribe explicitly with
+<a class="reference internal" href="#scitex_cards.set_subscriber" title="scitex_cards.set_subscriber"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a> when you mean it.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">subscribed</span></code>: WHO will now be told when the awaited card completes,
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the edge was removed or the waiting card has no owner. The
+caller can SEE that delivery is wired instead of assuming it — which is the
+whole complaint this fixes.</p>
+<p>CAVEAT WORTH KNOWING WHEN YOU TEST THIS: a self-completion does not notify,
+because <code class="docutils literal notranslate"><span class="pre">actor</span> <span class="pre">==</span> <span class="pre">subscriber</span></code> is suppressed. Anyone who exercises the
+mechanism on their OWN card sees nothing and concludes it is broken. That
+suppression is correct — it just needs saying.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.set_subscriber">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">set_subscriber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">who</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'add'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_relations.html#set_subscriber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.set_subscriber" title="Link to this definition"></a></dt>
+<dd><p>Add or remove <code class="docutils literal notranslate"><span class="pre">who</span></code> on a card’s <code class="docutils literal notranslate"><span class="pre">subscribers</span></code> — the notify list
+(ADR-0009).</p>
+<p><code class="docutils literal notranslate"><span class="pre">action</span></code> in {“add”, “remove”}. Anyone may unsubscribe — even a
+collaborator (the ADR’s “always unsubscribable” rule): a <code class="docutils literal notranslate"><span class="pre">remove</span></code>
+here drops them from the notify list without touching collaborators.
+Returns the (post-mutation) task mapping.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.summarize_tasks">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">summarize_tasks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assignee</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_list.html#summarize_tasks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.summarize_tasks" title="Link to this definition"></a></dt>
+<dd><p>Return numeric progress counts grouped by status, scope, assignee.</p>
+<p>Output shape (always present keys):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"store"</span><span class="p">:</span> <span class="s2">"/abs/path/to/cards.db"</span><span class="p">,</span>
+  <span class="s2">"total"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+  <span class="s2">"by_status"</span><span class="p">:</span> <span class="p">{</span><span class="o">&lt;</span><span class="n">status</span><span class="o">&gt;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">},</span>  <span class="c1"># one key per VALID_STATUSES</span>
+  <span class="s2">"by_scope"</span><span class="p">:</span> <span class="p">{</span><span class="o">&lt;</span><span class="n">scope</span><span class="o">|</span><span class="s2">""</span><span class="o">&gt;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">},</span>
+  <span class="s2">"by_assignee"</span><span class="p">:</span> <span class="p">{</span><span class="o">&lt;</span><span class="n">assignee</span><span class="o">|</span><span class="s2">""</span><span class="o">&gt;</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Tasks with no scope / assignee bucket under the empty string <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">by_status</span></code> map is densified to all <code class="xref py py-data docutils literal notranslate"><span class="pre">VALID_STATUSES</span></code> so
+consumers (web UI, progress widgets) don’t have to special-case
+zero-count keys.</p>
+<p>AGGREGATED IN PYTHON, ON PURPOSE. It could be a handful of <code class="docutils literal notranslate"><span class="pre">GROUP</span> <span class="pre">BY</span></code>
+queries, and that is precisely the temptation to resist: a second
+aggregation written in SQL is a second implementation to keep in step with
+this one, and it is not covered by the equality proof that makes
+<a class="reference internal" href="#scitex_cards.list_tasks" title="scitex_cards.list_tasks"><code class="xref py py-func docutils literal notranslate"><span class="pre">list_tasks()</span></code></a> safe to switch. One path at a time, each proven
+identical before the next.</p>
+<p>(This paragraph said “Still YAML-only, ON PURPOSE” until 2026-08-09. That
+was false and had become misleading: the counts come from <code class="docutils literal notranslate"><span class="pre">load_tasks</span></code>,
+which reads whatever the canonical resolver resolves – PostgreSQL on this
+fleet. The stale word is what made the mislabelled <code class="docutils literal notranslate"><span class="pre">store</span></code> key below look
+intentional rather than wrong.)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.update_task">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">update_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_revision</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_store_mutate.html#update_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.update_task" title="Link to this definition"></a></dt>
+<dd><p>Update fields of the task with id <code class="docutils literal notranslate"><span class="pre">task_id</span></code>; return the merged dict.</p>
+<p>Any keyword argument becomes a field on the task. Passing <code class="docutils literal notranslate"><span class="pre">None</span></code> for
+a field DELETES it (matches the operator’s mental model: “clear the
+scope” = <cite>update_task(…, scope=None)</cite>). To leave a field untouched,
+just omit it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">expected_revision</span></code> makes the write a COMPARE-AND-SET: pass the <code class="docutils literal notranslate"><span class="pre">revision</span></code>
+you read and it lands only if nobody has written since. On a mismatch NOTHING
+is written and <code class="xref py py-class docutils literal notranslate"><span class="pre">RevisionConflictError</span></code> is raised, so a caller re-reads
+and re-applies rather than clobbers.</p>
+<p>IT IS OPT-IN, and that is load-bearing. <code class="docutils literal notranslate"><span class="pre">_migrate_v6_to_v7</span></code> records that
+REJECT-by-default was RULED UNUSABLE – “an UPDATE from a writer that knows
+nothing about <code class="docutils literal notranslate"><span class="pre">revision</span></code> would ABORT, so fleet writes would fail until every
+container is current”, which this fleet cannot establish. With <code class="docutils literal notranslate"><span class="pre">None</span></code> no
+guard is emitted and the write is byte-identical to before.</p>
+<p>It RAISES here while the bulk path REPORTS, and the predicate is the opt-in
+rather than the layer: passing a revision IS an assertion, and a violated
+explicit assertion that returns quietly is an invisible lost update.</p>
+<p>The ONE exception is <code class="xref py py-data docutils literal notranslate"><span class="pre">_CONTROL_KWARGS</span></code> – names that are control
+parameters elsewhere in this stack. Those are REFUSED with a message
+naming the real path, because silently storing a requested guard as a
+data field is worse than not offering it: the caller is then wrong about
+whether they are protected.</p>
+<p>ONE clear rule, closed enums included: an empty string <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> on a
+CLOSED-ENUM field (<code class="docutils literal notranslate"><span class="pre">blocker</span></code> / <code class="docutils literal notranslate"><span class="pre">kind</span></code>) also DELETES the key — it is
+a delete instruction, consumed here, never written as a value. This is
+what the MCP/CLI surfaces have always promised (“pass ‘’ to CLEAR”);
+previously <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> was written literally and the validator rejected the
+save, so the documented way to clear a blocker was the one way that
+could not work. The validator is NOT weakened: a genuinely invalid
+value (<code class="docutils literal notranslate"><span class="pre">blocker=&quot;banana&quot;</span></code>) still raises.</p>
+<p><code class="docutils literal notranslate"><span class="pre">status</span></code> is the exception and CANNOT be cleared — every card must
+carry a decision. <code class="docutils literal notranslate"><span class="pre">status=&quot;&quot;</span></code> raises with the reason and the valid
+set rather than silently dropping the request. See <cite>_store_enums</cite>.
+An explicit <code class="docutils literal notranslate"><span class="pre">status=None</span></code> is refused the same way: <code class="docutils literal notranslate"><span class="pre">None</span></code> is the
+store’s delete signal, and a status-less card has no lane on the
+board, so it would HIDE the card rather than change it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#scitex_cards.TaskNotFoundError" title="scitex_cards.TaskNotFoundError"><strong>TaskNotFoundError</strong></a> – If no task matches <code class="docutils literal notranslate"><span class="pre">task_id</span></code>.</p></li>
+<li><p><a class="reference internal" href="#scitex_cards.TaskValidationError" title="scitex_cards.TaskValidationError"><strong>TaskValidationError</strong></a> – If the resulting mutation is structurally invalid, if <code class="docutils literal notranslate"><span class="pre">status</span></code>
+    was passed the <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> clear-sentinel, if <code class="docutils literal notranslate"><span class="pre">status</span></code> was passed
+    explicitly as <code class="docutils literal notranslate"><span class="pre">None</span></code> (status cannot be cleared), or if <code class="docutils literal notranslate"><span class="pre">status</span></code>
+    is outside <code class="docutils literal notranslate"><span class="pre">VALID_STATUSES</span></code> — including the abolished
+    <code class="docutils literal notranslate"><span class="pre">&quot;pending&quot;</span></code> (abolished 2026-07-10), which carries the abolition
+    hint naming what to pick instead.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="scitex_cards.watch_notifications">
+<span class="sig-prename descclassname"><span class="pre">scitex_cards.</span></span><span class="sig-name descname"><span class="pre">watch_notifications</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agent</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/scitex_cards/_messaging.html#watch_notifications"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scitex_cards.watch_notifications" title="Link to this definition"></a></dt>
+<dd><p>Wait for PostgreSQL doorbell hints; poll the durable inbox after each.</p>
+<p>Hints are event-driven latency improvements, not delivery. They carry no
+message data and may be lost while disconnected, so a consumer must retain
+long, jittered polling as its fallback.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../cli_reference.html" class="btn btn-neutral float-left" title="CLI Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

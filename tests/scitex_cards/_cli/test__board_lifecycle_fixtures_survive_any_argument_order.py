@@ -47,7 +47,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 #: trigger (it re-collects that directory, and with it ``_cli``'s node).
 _ARGUMENT_ORDER = (
     "tests/scitex_cards/_cli/test__board_force_takeover.py",
-    "tests/scitex_cards/test__release_workflow_uses_xdist.py",
+    "tests/scitex_cards/test__release_workflow_contract.py",
     "tests/scitex_cards/_cli/test__board_stop_process.py",
 )
 
