@@ -1,0 +1,574 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_tombstone &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_tombstone</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_tombstone</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Card TOMBSTONE verbs — delete a card, and undo that delete.</span>
+
+<span class="sd">Split out of ``_store_lifecycle`` (PURE MOVE of both verbs, plus the one</span>
+<span class="sd">behaviour fix named below), which re-exports both names so</span>
+<span class="sd">``from scitex_cards._store_lifecycle import delete_task`` and</span>
+<span class="sd">``from ._store import delete_task`` keep working:</span>
+
+<span class="sd">    delete_task    tombstone in place + scrub inbound refs (returns the Undo payload).</span>
+<span class="sd">    restore_task   the Delete→Undo partner.</span>
+
+<span class="sd">The pair lives together because each is the other's inverse: the payload</span>
+<span class="sd">``delete_task`` returns is exactly what ``restore_task`` takes.</span>
+
+<span class="sd">BEHAVIOUR FIX carried with the move (2026-11-26): tombstoning a ``done`` card</span>
+<span class="sd">now drops its ``_log_meta.completed_{at,by}``. A tombstone is ``cancelled``,</span>
+<span class="sd">which is not a completion, and the throughput surfaces aggregate on</span>
+<span class="sd">``completed_at`` alone — so every deleted ``done`` card kept counting as</span>
+<span class="sd">delivered work (the ``terminal_state_honest`` doctor check found three such</span>
+<span class="sd">tombstones on the live board). The Undo payload's ``_log_meta`` is now</span>
+<span class="sd">unshared from the live row first, so it keeps the stamp and does not pick up</span>
+<span class="sd">the tombstone's ``deleted_at``.</span>
+
+<span class="sd">Shared helpers stay where they were and are imported inside the function</span>
+<span class="sd">bodies, the same deferred-import pattern ``_store_lifecycle`` uses to avoid an</span>
+<span class="sd">import cycle with ``_store``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_task</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._comment_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">stamp_comment_id</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_card_lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">card_lock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_arg</span><span class="w"> </span><span class="kn">import</span> <span class="n">refuse_ineffective_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">_resolved_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._touch</span><span class="w"> </span><span class="kn">import</span> <span class="n">touch_last_activity</span>
+
+
+<span class="c1">#: What :func:`delete_task` writes into ``_log_meta`` of the tombstone.</span>
+<span class="c1">#: ``detached_refs`` maps the id of each card that pointed at the deleted one to</span>
+<span class="c1">#: the fields it lost, which is what :func:`restore_task` puts back.</span>
+<span class="n">_TOMBSTONE_META</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"deleted_at"</span><span class="p">,</span> <span class="s2">"deleted_by"</span><span class="p">,</span> <span class="s2">"detached_refs"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reattach_refs</span><span class="p">(</span><span class="n">tasks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">tid</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">detached</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Point the cards in ``detached`` at ``tid`` again; return the changed ids.</span>
+
+<span class="sd">    A card that was deleted meanwhile is skipped, and so is a ``parent`` that</span>
+<span class="sd">    somebody has set to another card since.</span>
+<span class="sd">    """</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">detached</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="p">():</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="n">detached</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">fields</span> <span class="ow">or</span> <span class="n">_task</span><span class="o">.</span><span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"depends_on"</span><span class="p">,</span> <span class="s2">"blocks"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span> <span class="ow">and</span> <span class="n">tid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]):</span>
+                <span class="n">t</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]),</span> <span class="n">tid</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s2">"parent"</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+            <span class="n">t</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"parent"</span><span class="p">,</span> <span class="n">tid</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">t</span> <span class="o">!=</span> <span class="n">before</span><span class="p">:</span>
+            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">changed</span>
+
+
+<div class="viewcode-block" id="delete_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.delete_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">expected_revision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""TOMBSTONE a task + scrub references to it. Returns the lossless</span>
+<span class="sd">    payload the client can pass to ``restore_task`` for Undo.</span>
+
+<span class="sd">    2026-07-21 P0 (third board wipe) — operator ruling 一度書いたものは</span>
+<span class="sd">    消えない, "a written card never disappears": this NO LONGER physically</span>
+<span class="sd">    removes the row. It marks it in place — ``status`` flips to</span>
+<span class="sd">    ``cancelled``, ``_log_meta.deleted_at`` (+ ``deleted_by``) records when</span>
+<span class="sd">    and who — and the row is retained forever (see</span>
+<span class="sd">    :func:`_task._is_tombstoned`). Physical removal is IMPOSSIBLE through</span>
+<span class="sd">    this, the normal API; a genuine purge is a deliberate admin verb, not</span>
+<span class="sd">    this one.</span>
+
+<span class="sd">    The board v3 Delete-with-Undo flow uses this via ``handlers/crud.py``;</span>
+<span class="sd">    exposing the same operation here lets MCP agents do the same delete +</span>
+<span class="sd">    later undo without round-tripping HTTP. Reads (``list_tasks`` /</span>
+<span class="sd">    ``get_task`` / ``set_edge`` / every other lookup) treat a tombstoned</span>
+<span class="sd">    row as ABSENT by default, so board behaviour is unchanged.</span>
+
+<span class="sd">    Returns ``{"removed": &lt;full pre-tombstone task dict&gt;, "refs": [&lt;refs</span>
+<span class="sd">    scrubbed&gt;]}`` where each ref is the id of another task whose</span>
+<span class="sd">    depends_on / blocks / parent pointed at the deleted task (the client</span>
+<span class="sd">    passes ``removed`` back to ``restore_task`` to lossless-revert).</span>
+
+<span class="sd">    ``expected_revision`` makes the tombstone a COMPARE-AND-SET, OPT-IN</span>
+<span class="sd">    exactly like ``update_task``'s: ``None`` (the default) is byte-identical</span>
+<span class="sd">    to before. Armed, the tombstone lands ONLY if the live row is still at</span>
+<span class="sd">    that revision — a racing update between the caller's read and this write</span>
+<span class="sd">    is refused with :class:`RevisionConflictError` instead of deleting a card</span>
+<span class="sd">    the caller never saw. The ref-scrubs travel in the same atomic batch and</span>
+<span class="sd">    a refused fence rolls the whole batch back, so a lost race leaves the</span>
+<span class="sd">    target live AND the dependents pointing at it: nothing is half-deleted.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_default_agent</span><span class="p">,</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_task_not_found</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store_lifecycle</span><span class="w"> </span><span class="kn">import</span> <span class="n">clear_completion_stamp</span>
+
+    <span class="n">refuse_ineffective_store</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="s2">"delete_task"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"delete_task: 'task_id' is required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">expected_revision</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">expected_revision</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expected_revision</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"delete_task: expected_revision must be an int (the revision the "</span>
+            <span class="sa">f</span><span class="s2">"tombstone asserts) or None (fence off); got </span><span class="si">{</span><span class="n">expected_revision</span><span class="si">!r}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_task_not_found</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
+        <span class="n">original</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>  <span class="c1"># pre-tombstone snapshot: the Undo payload</span>
+        <span class="c1"># Unshare `_log_meta`: `original` is a SHALLOW copy, so its nested meta</span>
+        <span class="c1"># dict IS the live row's, and the tombstone below pops the completion</span>
+        <span class="c1"># stamp and writes `deleted_at` into it. Without this the Undo payload</span>
+        <span class="c1"># silently lost its stamp and gained the tombstone marker — same</span>
+        <span class="c1"># aliasing restore_task already guards against on its side.</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_log_meta"</span><span class="p">),</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">target</span><span class="p">[</span><span class="s2">"_log_meta"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">[</span><span class="s2">"_log_meta"</span><span class="p">])</span>
+        <span class="n">detached</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">t</span> <span class="ow">is</span> <span class="n">target</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">lost</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"depends_on"</span><span class="p">),</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">task_id</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"depends_on"</span><span class="p">]:</span>
+                <span class="n">t</span><span class="p">[</span><span class="s2">"depends_on"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"depends_on"</span><span class="p">]</span> <span class="k">if</span> <span class="n">d</span> <span class="o">!=</span> <span class="n">task_id</span><span class="p">]</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">t</span><span class="p">[</span><span class="s2">"depends_on"</span><span class="p">]:</span>
+                    <span class="n">t</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"depends_on"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">lost</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"depends_on"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"blocks"</span><span class="p">),</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">task_id</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"blocks"</span><span class="p">]:</span>
+                <span class="n">t</span><span class="p">[</span><span class="s2">"blocks"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"blocks"</span><span class="p">]</span> <span class="k">if</span> <span class="n">b</span> <span class="o">!=</span> <span class="n">task_id</span><span class="p">]</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">t</span><span class="p">[</span><span class="s2">"blocks"</span><span class="p">]:</span>
+                    <span class="n">t</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"blocks"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">lost</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"blocks"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"parent"</span><span class="p">)</span> <span class="o">==</span> <span class="n">task_id</span><span class="p">:</span>
+                <span class="n">t</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"parent"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">lost</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"parent"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">lost</span><span class="p">:</span>
+                <span class="n">detached</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)]</span> <span class="o">=</span> <span class="n">lost</span>
+        <span class="n">refs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">detached</span><span class="p">)</span>
+        <span class="c1"># TOMBSTONE in place — never a physical removal. `tasks` still</span>
+        <span class="c1"># contains `target`, so this is an ordinary upsert-by-id write, not</span>
+        <span class="c1"># the `deleted_ids` path (that path stays reserved for a future,</span>
+        <span class="c1"># deliberate admin purge; see `_db_mirror`).</span>
+        <span class="n">actor</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cancelled"</span>
+        <span class="c1"># CLEAR THE GATE WITH THE STATUS — the same rule `complete_task` learned</span>
+        <span class="c1"># on 2026-08-01, which this verb had not. A card that is `cancelled`</span>
+        <span class="c1"># while still naming an unresolved blocker is incoherent, and</span>
+        <span class="c1"># `_validate_tasks` refuses it:</span>
+        <span class="c1">#</span>
+        <span class="c1">#   TaskValidationError: task 'a' has blocker 'dependency' but status is</span>
+        <span class="c1">#   'cancelled'; set status: blocked or remove the blocker field</span>
+        <span class="c1">#</span>
+        <span class="c1"># So DELETING ANY BLOCKED CARD THAT NAMES ITS GATE FAILED OUTRIGHT — and</span>
+        <span class="c1"># because validation covers the WHOLE document, that one card stopped</span>
+        <span class="c1"># every other write in the same save. Found by the restore/undo test</span>
+        <span class="c1"># below, which deletes a realistically-blocked card rather than a bare</span>
+        <span class="c1"># one; the previous fixtures only ever tombstoned cards with no blocker,</span>
+        <span class="c1"># so the hole sat behind a test that could not reach it.</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"blocker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="c1"># A tombstone is `cancelled`, which is NOT a completion: tombstoning a</span>
+        <span class="c1"># `done` card must drop its completion stamp, or the throughput surfaces</span>
+        <span class="c1"># keep counting deleted work as delivered. The Undo payload (`original`)</span>
+        <span class="c1"># was snapshotted above, so restore_task still receives the stamp and</span>
+        <span class="c1"># applies its own rule to it.</span>
+        <span class="n">clear_completion_stamp</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="n">log_meta</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_log_meta"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">log_meta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">log_meta</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">target</span><span class="p">[</span><span class="s2">"_log_meta"</span><span class="p">]</span> <span class="o">=</span> <span class="n">log_meta</span>
+        <span class="n">log_meta</span><span class="p">[</span><span class="s2">"deleted_at"</span><span class="p">]</span> <span class="o">=</span> <span class="n">now</span>
+        <span class="n">log_meta</span><span class="p">[</span><span class="s2">"deleted_by"</span><span class="p">]</span> <span class="o">=</span> <span class="n">actor</span>
+        <span class="k">if</span> <span class="n">detached</span><span class="p">:</span>
+            <span class="n">log_meta</span><span class="p">[</span><span class="s2">"detached_refs"</span><span class="p">]</span> <span class="o">=</span> <span class="n">detached</span>
+        <span class="n">comments</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"comments"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">comments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">stamp_comment_id</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"author"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span>
+                    <span class="s2">"ts"</span><span class="p">:</span> <span class="n">now</span><span class="p">,</span>
+                    <span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span>
+                        <span class="s2">"[TOMBSTONED via delete_task] status -&gt; cancelled, "</span>
+                        <span class="s2">"_log_meta.deleted_at stamped. Row retained (never "</span>
+                        <span class="s2">"physically removed); restore_task is the Undo."</span>
+                    <span class="p">),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"last_activity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">now</span>
+        <span class="c1"># NAMES EVERY CARD IT TOUCHED, WHICH IS MORE THAN ONE. This verb</span>
+        <span class="c1"># tombstones `task_id` AND scrubs inbound references to it from every</span>
+        <span class="c1"># card in `refs` — so its intent genuinely spans several rows, unlike</span>
+        <span class="c1"># the other lifecycle verbs.</span>
+        <span class="c1">#</span>
+        <span class="c1"># `touched_ids=[task_id]` would have been the obvious conversion and it</span>
+        <span class="c1"># would have SILENTLY DISCARDED THE REF SCRUBS, leaving dangling</span>
+        <span class="c1"># references to a tombstoned card — a new defect introduced by the fix</span>
+        <span class="c1"># for an old one. The ids are already collected because the Undo payload</span>
+        <span class="c1"># returns them; naming intent here costs nothing extra.</span>
+        <span class="c1">#</span>
+        <span class="c1"># `expected_revisions` (when the caller armed `expected_revision`)</span>
+        <span class="c1"># fences ONLY the tombstone row: the ref-scrubs travel unguarded in</span>
+        <span class="c1"># the same atomic batch, and a lost tombstone race rolls the whole</span>
+        <span class="c1"># batch back — refused siblings included — so a failed fence leaves</span>
+        <span class="c1"># the target live AND the dependents pointing at it, exactly as</span>
+        <span class="c1"># before the call. See `mirror_doc_incremental`.</span>
+        <span class="n">_armed_rev</span> <span class="o">=</span> <span class="n">expected_revision</span>
+        <span class="n">_mirror</span> <span class="o">=</span> <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span>
+            <span class="n">doc</span><span class="p">,</span>
+            <span class="n">tasks_path</span><span class="p">,</span>
+            <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span>
+            <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">task_id</span><span class="p">,</span> <span class="o">*</span><span class="n">refs</span><span class="p">],</span>
+            <span class="n">expected_revisions</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">{</span><span class="n">task_id</span><span class="p">:</span> <span class="n">_armed_rev</span><span class="p">}</span> <span class="k">if</span> <span class="n">_armed_rev</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">_armed_rev</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">_mirror</span>
+            <span class="ow">and</span> <span class="n">task_id</span> <span class="ow">in</span> <span class="p">(</span><span class="n">_mirror</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"revision_skipped"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">._store_errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevisionConflictError</span>
+
+            <span class="k">raise</span> <span class="n">RevisionConflictError</span><span class="p">(</span>
+                <span class="n">task_id</span><span class="p">,</span>
+                <span class="n">_armed_rev</span><span class="p">,</span>
+                <span class="p">(</span><span class="n">_mirror</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"revision_found"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">task_id</span><span class="p">),</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"removed"</span><span class="p">:</span> <span class="n">original</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="n">refs</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="restore_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.restore_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">restore_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">refs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Undo a ``delete_task``: UN-TOMBSTONE the row back to its pre-delete</span>
+<span class="sd">    state (or, for a row with no tombstone at all — legacy/never-deleted</span>
+<span class="sd">    — re-insert it, the original pre-tombstone-era behaviour).</span>
+
+<span class="sd">    Idempotent on a duplicate id that is NOT a tombstone — raises</span>
+<span class="sd">    ``ValueError`` (use ``update_task`` to mutate; this verb is the</span>
+<span class="sd">    Delete-Undo partner only). A tombstoned row is exactly what this verb</span>
+<span class="sd">    expects to find and reverses in place.</span>
+
+<span class="sd">    On a ``task.status`` outside ``VALID_STATUSES`` (including abolished</span>
+<span class="sd">    ``"pending"``) — before any store resolution, lock, or write, so a</span>
+<span class="sd">    rejected restore never touches the store. A mapping with NO status at</span>
+<span class="sd">    all defaults to ``"deferred"`` (the ``handle_restore`` twin default),</span>
+<span class="sd">    never a status-less row. A restored status other than ``"blocked"``</span>
+<span class="sd">    drops the ``blocker`` gate (the schema validator rejects a real blocker</span>
+<span class="sd">    on a non-``blocked`` row — without this a status-less+blocked mapping</span>
+<span class="sd">    defaulted to ``deferred`` fails on its own gate). A snapshot stamp</span>
+<span class="sd">    does not survive the restore unless the card re-enters AS ``done`` —</span>
+<span class="sd">    ``completed_at`` on a live row is the phantom-delivery row the</span>
+<span class="sd">    throughput aggregates count forever.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: ``task`` is not a dict with an ``id``.</span>
+<span class="sd">        TaskValidationError: ``task.status`` is present but outside</span>
+<span class="sd">            ``VALID_STATUSES`` (abolished values carry the abolition hint).</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store_lifecycle</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPLETED_STATUS</span><span class="p">,</span> <span class="n">clear_completion_stamp</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"restore_task: 'task' must be a dict with 'id'"</span><span class="p">)</span>
+    <span class="c1"># The store verb is a SOURCE, so it stays strict like the board restore</span>
+    <span class="c1"># handler (``undo.handle_restore``) and the sibling verbs: a restored</span>
+    <span class="c1"># status outside VALID_STATUSES (including abolished "pending") raises</span>
+    <span class="c1"># BEFORE the store is resolved or locked — the save path only warns on</span>
+    <span class="c1"># bad values per the 2026-07-10 ruling, so without this a crafted `task`</span>
+    <span class="c1"># mapping (MCP ``restore_task`` replays the ``delete_task`` payload</span>
+    <span class="c1"># verbatim) could mint a forbidden row through Delete→Undo. A mapping</span>
+    <span class="c1"># with NO status at all is defaulted to "deferred" on the COPY below</span>
+    <span class="c1"># (the handle_restore twin default) — the caller's dict is never</span>
+    <span class="c1"># mutated: the Undo payload stays replayable.</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="ow">and</span> <span class="n">status</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_task</span><span class="o">.</span><span class="n">VALID_STATUSES</span><span class="p">:</span>
+        <span class="n">hint</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">ABOLISHED_STATUSES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">hint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_task</span><span class="o">.</span><span class="n">TaskValidationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"restore_task: </span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">_task</span><span class="o">.</span><span class="n">TaskValidationError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"restore_task: invalid status </span><span class="si">{</span><span class="n">status</span><span class="si">!r}</span><span class="s2">; "</span>
+            <span class="sa">f</span><span class="s2">"must be one of </span><span class="si">{</span><span class="n">_task</span><span class="o">.</span><span class="n">VALID_STATUSES</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="n">refuse_ineffective_store</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="s2">"restore_task"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">tid</span> <span class="o">=</span> <span class="n">task</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="c1"># The row we write is a COPY, stamped as a fresh act. `delete_task`</span>
+        <span class="c1"># advances `last_activity` when it tombstones (see its body), so a</span>
+        <span class="c1"># restore that reused the caller's pre-delete snapshot verbatim would</span>
+        <span class="c1"># be strictly OLDER than the tombstone it reverses. On a second host</span>
+        <span class="c1"># the reconciler would then read the tombstone as the later act and</span>
+        <span class="c1"># re-delete the card — an Undo that undoes itself. We do not mutate</span>
+        <span class="c1"># the caller's dict: the Undo payload stays replayable.</span>
+        <span class="n">restored</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">restored</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">):</span>
+            <span class="c1"># Twin of the board default (``handle_restore``): a mapping with</span>
+            <span class="c1"># NO status lands in the backlog, never a status-less row. The</span>
+            <span class="c1"># gate above already refused every PRESENT-but-bad value, so</span>
+            <span class="c1"># only falsy (missing/None/"") reaches this line — and the</span>
+            <span class="c1"># caller's dict keeps whatever it had (replayable Undo payload).</span>
+            <span class="n">restored</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"deferred"</span>
+        <span class="k">if</span> <span class="n">restored</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"blocked"</span><span class="p">:</span>
+            <span class="c1"># Leaving `blocked` MUST clear the gate: the validator REJECTS a</span>
+            <span class="c1"># real blocker on a non-`blocked` row (`_validate.py` rule (b)),</span>
+            <span class="c1"># so without this a status-less+gated mapping defaulted to</span>
+            <span class="c1"># `deferred` above fails on its own gate — the same 400-on-own-</span>
+            <span class="c1"># gate `handle_archive` + `close --reason` were fixed for, and</span>
+            <span class="c1"># the same pop `handle_reopen` keeps on non-`blocked` restores.</span>
+            <span class="c1"># A verbatim blocked snapshot (status `blocked`) keeps its gate.</span>
+            <span class="n">restored</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"blocker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">restored</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">COMPLETED_STATUS</span><span class="p">:</span>
+            <span class="c1"># The restored card re-enters as LIVE work: a done+stamped</span>
+            <span class="c1"># snapshot restored to a live status would keep `completed_at`</span>
+            <span class="c1"># on a non-`done` row — the phantom-delivery row throughput</span>
+            <span class="c1"># (fleet/timing.py + timeline.py) counts forever, because those</span>
+            <span class="c1"># aggregates never consult `status`. Restored AS `done` keeps</span>
+            <span class="c1"># its genuine stamp (it really was completed). Twin of the</span>
+            <span class="c1"># `handle_restore` board clear; same honesty class as the</span>
+            <span class="c1"># `reopen_task` + `update_task` + upsert clears.</span>
+            <span class="c1">#</span>
+            <span class="c1"># The clear replaces the metadata, so the caller's Undo payload</span>
+            <span class="c1"># keeps its stamp (the contract above promises that).</span>
+            <span class="n">clear_completion_stamp</span><span class="p">(</span><span class="n">restored</span><span class="p">)</span>
+        <span class="c1"># A payload from 0.56.26 or older carries the tombstone marker itself:</span>
+        <span class="c1"># its metadata was shared with the row that was being deleted. Written</span>
+        <span class="c1"># back as it is, the restored card would stay hidden.</span>
+        <span class="n">_meta</span> <span class="o">=</span> <span class="n">restored</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_log_meta"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">_meta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">restored</span><span class="p">[</span><span class="s2">"_log_meta"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_meta</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_TOMBSTONE_META</span>
+            <span class="p">}</span>
+        <span class="n">touch_last_activity</span><span class="p">(</span><span class="n">restored</span><span class="p">,</span> <span class="n">_utc_now_iso</span><span class="p">())</span>
+        <span class="n">existing</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span> <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">tid</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">reattached</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">existing</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_task</span><span class="o">.</span><span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">existing</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"restore_task: id </span><span class="si">{</span><span class="n">tid</span><span class="si">!r}</span><span class="s2"> already present"</span><span class="p">)</span>
+            <span class="c1"># UN-TOMBSTONE in place: replace with the caller's pre-delete</span>
+            <span class="c1"># snapshot, at the SAME list position (an ordinary upsert).</span>
+            <span class="n">tasks</span><span class="p">[</span><span class="n">tasks</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">existing</span><span class="p">)]</span> <span class="o">=</span> <span class="n">restored</span>
+            <span class="n">reattached</span> <span class="o">=</span> <span class="n">_reattach_refs</span><span class="p">(</span>
+                <span class="n">tasks</span><span class="p">,</span> <span class="n">tid</span><span class="p">,</span> <span class="n">existing</span><span class="p">[</span><span class="s2">"_log_meta"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"detached_refs"</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># No row at all — a legacy pre-tombstone-era delete, or an</span>
+            <span class="c1"># admin purge. Fall back to the original append behaviour.</span>
+            <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">restored</span><span class="p">)</span>
+        <span class="c1"># NAMES EVERY CARD IT TOUCHED: `tid` and the cards that point at it again.</span>
+        <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span>
+            <span class="n">doc</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">tid</span><span class="p">,</span> <span class="o">*</span><span class="n">reattached</span><span class="p">]</span>
+        <span class="p">)</span>
+    <span class="c1"># `refs` is descriptive: it is passed through so callers can see which cards</span>
+    <span class="c1"># the delete changed. What to put back is read from the tombstone, which says</span>
+    <span class="c1"># in which field each card pointed here. A tombstone from before 0.56.28 does</span>
+    <span class="c1"># not say it, so those references stay removed.</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"task"</span><span class="p">:</span> <span class="n">task</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">refs</span> <span class="ow">or</span> <span class="p">[])}</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"delete_task"</span><span class="p">,</span> <span class="s2">"restore_task"</span><span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

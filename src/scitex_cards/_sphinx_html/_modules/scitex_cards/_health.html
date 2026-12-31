@@ -1,0 +1,659 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._health &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._health</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._health</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Package-level HEALTH check for scitex-cards (the ``health`` doctor).</span>
+
+<span class="sd">One PURE function, :func:`health`, aggregates a fixed set of store / identity /</span>
+<span class="sd">delivery checks and returns a machine-readable report in the cross-package</span>
+<span class="sd">standard shape shared with sac/cct::</span>
+
+<span class="sd">    {</span>
+<span class="sd">      "package": "scitex-cards",</span>
+<span class="sd">      "ok": &lt;bool: true iff NO check FAILED&gt;,</span>
+<span class="sd">      "checks": [ {"name", "ok", "detail", "hint"}, ... ],</span>
+<span class="sd">      "summary": &lt;str&gt;,</span>
+<span class="sd">    }</span>
+
+<span class="sd">Contract</span>
+<span class="sd">--------</span>
+<span class="sd">* A check's ``ok`` is THREE-VALUED: ``True`` (pass), ``False`` (fail) or</span>
+<span class="sd">  ``None`` (UNKNOWN — the check could not measure). "nothing is wrong" and "I</span>
+<span class="sd">  cannot tell" are different answers and must not collapse into ``ok=true``;</span>
+<span class="sd">  ``None`` is the only honest report for a check whose evidence is missing.</span>
+<span class="sd">  The record keeps exactly the four standard fields — the third value rides in</span>
+<span class="sd">  ``ok`` as JSON ``null`` rather than in a fifth key sac/cct would not read.</span>
+<span class="sd">* An UNKNOWN does not fail the run (``report["ok"]`` counts only ``False``) but</span>
+<span class="sd">  it is NAMED in ``summary``, so it can never read as a silent pass.</span>
+<span class="sd">* Every FAILING **and** every UNKNOWN check carries an ACTIONABLE ``hint`` (the</span>
+<span class="sd">  exact next step — for an unknown, how to make it measurable). A passing check</span>
+<span class="sd">  may leave ``hint`` ``None``.</span>
+<span class="sd">* :func:`health` NEVER raises: a check that errors internally is reported as</span>
+<span class="sd">  ``ok=false`` with the error captured in its ``hint`` — no silent pass, no</span>
+<span class="sd">  vague error, no exception out of the function.</span>
+
+<span class="sd">Why this exists (0.7.32 incident)</span>
+<span class="sd">---------------------------------</span>
+<span class="sd">The unified ``mcp start`` server once starved its own ``initialize`` handshake</span>
+<span class="sd">when the inbox poll loop ran blocking store IO inline on the event loop — every</span>
+<span class="sd">fleet agent showed the ``scitex-cards`` server "not connected". The</span>
+<span class="sd">``channel_drain`` check below (large unseen backlog with ``seen==0``) turns that</span>
+<span class="sd">class of failure into a one-command diagnosis.</span>
+
+<span class="sd">Testability</span>
+<span class="sd">-----------</span>
+<span class="sd">:func:`health` accepts explicit ``store`` and ``agent_id`` params so tests are</span>
+<span class="sd">HERMETIC — a real ``tmp_path`` YAML store and a literal agent id, no dependence</span>
+<span class="sd">on the process environment. The thin MCP / CLI wrappers pass ``None`` (resolve</span>
+<span class="sd">from env).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_inbox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_backend_mode</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_backend_mode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_channel_reach</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_channel_reaches_session</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_delivery</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_delivery_confirmed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_gui</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_gui_resident</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_store_identity</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: F401  (re-export: import surface)</span>
+    <span class="n">_check_store_identity_agrees</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_write_target</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_single_write_target</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._install_probe</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_install_honest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._mcp_channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">recipient_keys</span><span class="p">,</span> <span class="n">resolve_agent_id</span>
+
+<span class="c1">#: Unseen-notification backlog above which — combined with ``seen == 0`` (the</span>
+<span class="c1">#: agent has NEVER drained) — the channel is judged stuck. A high unseen count</span>
+<span class="c1">#: with any ``seen &gt; 0`` is a working, merely-busy inbox, so it stays ``ok``.</span>
+<span class="n">UNSEEN_BACKLOG_THRESHOLD</span> <span class="o">=</span> <span class="mi">50</span>
+
+<span class="c1">#: The exact drain-stuck remediation (kept verbatim per the cross-package spec).</span>
+<span class="n">_DRAIN_HINT</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"channel not draining — ensure `scitex-cards mcp start` is running for this "</span>
+    <span class="s2">"agent with SCITEX_CARDS_AGENT_ID set (needs &gt;=0.7.32 where the poll loop no "</span>
+    <span class="s2">"longer starves the handshake)"</span>
+<span class="p">)</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Individual checks — each returns {ok, detail, hint}; may raise (wrapped).    #</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># The STORE checks — "is this the right store, and can we use it?" — moved to</span>
+<span class="c1"># `_health_store` (this file reached the 512-line cap). THE IMPORT SURFACE DOES</span>
+<span class="c1"># NOT MOVE: every name is re-exported here, so</span>
+<span class="c1"># `from scitex_cards._health import _verify_postgres_store` is the SAME object it</span>
+<span class="c1"># always was, defined next door. Same rule as the `_health_cards` split below.</span>
+<span class="c1">#</span>
+<span class="c1"># `_check_store_identity_agrees` is NOT in this list. It is imported at the</span>
+<span class="c1"># top of the file from `_health_store_identity`, which is where the</span>
+<span class="c1"># UUID-AWARE version lives -- the one that asks the identity first and only</span>
+<span class="c1"># falls back to the path on ADOPT, mirroring the guard's own order. Taking</span>
+<span class="c1"># it from `_health_store` instead binds `health()` to the stale path-only</span>
+<span class="c1"># copy and leaves `_health_store_identity` imported by nothing, so the</span>
+<span class="c1"># doctor reports a verdict the guard does not share: it either names a</span>
+<span class="c1"># mismatch that is causing no refusals, or stays green through one that is.</span>
+<span class="c1"># Exactly ONE definition of the name exists in the package; see below.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_store</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: E402  (re-export)</span>
+    <span class="n">_check_store_canonical</span><span class="p">,</span>
+    <span class="n">_verify_postgres_store</span><span class="p">,</span>  <span class="c1"># noqa: F401</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_agent_id</span><span class="p">(</span><span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Resolve the agent identity; fail on unset / 'unknown' / bare ``$VAR``."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">resolved</span> <span class="o">=</span> <span class="n">resolve_agent_id</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — unresolved id is a reportable state</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"ok"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">"detail"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"agent id unresolved (</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+            <span class="s2">"hint"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"set SCITEX_CARDS_AGENT_ID=&lt;your-agent-id&gt; (not blank / 'unknown'); "</span>
+                <span class="s1">'in .mcp.json use the brace form "$</span><span class="si">{SCITEX_CARDS_AGENT_ID}</span><span class="s1">" — '</span>
+                <span class="s2">"Claude Code does not expand bare $VAR"</span>
+            <span class="p">),</span>
+        <span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"detail"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"agent id resolved: </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"hint"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_notifyd_alive</span><span class="p">(</span><span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Check the notifyd delivery daemon via its pidfile — NAMESPACE-AGNOSTIC.</span>
+
+<span class="sd">    The daemon stamps ``&lt;store_dir&gt;/runtime/notifyd.pid``, holds an flock for</span>
+<span class="sd">    its lifetime, and REWRITES the file every tick (a heartbeat).</span>
+
+<span class="sd">    The pid alone is not a portable liveness signal: notifyd runs on the bare</span>
+<span class="sd">    host while fleet agents run in CONTAINERS that share the store by</span>
+<span class="sd">    bind-mount, and **a pid is only meaningful inside the PID namespace that</span>
+<span class="sd">    issued it**. Probing a foreign pid with ``os.kill`` raises</span>
+<span class="sd">    ``ProcessLookupError`` and used to be reported as a stale pidfile — a</span>
+<span class="sd">    permanent FALSE failure on a perfectly healthy daemon, which is worse than</span>
+<span class="sd">    no check at all (it teaches the reader to ignore the channel).</span>
+
+<span class="sd">    So: same namespace ⇒ probe the pid (sharpest signal, still fail-loud).</span>
+<span class="sd">    Different namespace ⇒ judge by HEARTBEAT FRESHNESS and never by the pid.</span>
+<span class="sd">    See :mod:`scitex_cards._delivery._pidfile` for the verdict logic.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._delivery._daemon</span><span class="w"> </span><span class="kn">import</span> <span class="n">pidfile_path</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._delivery._pidfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">assess_liveness</span>
+
+    <span class="k">return</span> <span class="n">assess_liveness</span><span class="p">(</span><span class="n">pidfile_path</span><span class="p">(</span><span class="n">store</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_delivery_liveness</span><span class="p">(</span><span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Is anything actually being DELIVERED? (``notifyd_alive`` is not enough.)</span>
+
+<span class="sd">    ``notifyd_alive`` above answers "is the process ticking" — and on</span>
+<span class="sd">    2026-07-28/29 it was GREEN for a full day while every one of 1196</span>
+<span class="sd">    consecutive ticks failed to read the store and delivered nothing. A</span>
+<span class="sd">    heartbeat only proves the loop spins, not that the loop's work happens.</span>
+
+<span class="sd">    This reads the daemon's persisted delivery record (last successful</span>
+<span class="sd">    delivery, consecutive failing ticks, the underlying reason) and is</span>
+<span class="sd">    THREE-VALUED: ``delivering`` / ``failing`` / ``unknown``. No record is</span>
+<span class="sd">    ``unknown`` and stays ``ok`` — ``notifyd_alive`` already owns "not running</span>
+<span class="sd">    at all", and manufacturing a second alarm from a measurement nobody took</span>
+<span class="sd">    is the same lie as reporting zero pending when the store would not open.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._delivery._liveness</span><span class="w"> </span><span class="kn">import</span> <span class="n">assess_delivery</span>
+
+    <span class="k">return</span> <span class="n">assess_delivery</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_channel_drain</span><span class="p">(</span>
+    <span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Report unseen vs seen inbox counts for THIS agent; flag a stuck drain."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">agent_id</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"detail"</span><span class="p">:</span> <span class="s2">"agent id unresolved — channel-drain check skipped"</span><span class="p">,</span>
+            <span class="s2">"hint"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="n">recipient_keys</span><span class="p">(</span><span class="n">agent_id</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">unseen</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+        <span class="n">unseen</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span>
+            <span class="n">_inbox</span><span class="o">.</span><span class="n">poll_inbox</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">unseen_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mark_seen</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span>
+            <span class="n">_inbox</span><span class="o">.</span><span class="n">poll_inbox</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">unseen_only</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">mark_seen</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="n">total</span> <span class="o">-</span> <span class="n">unseen</span>
+    <span class="n">detail</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"unseen=</span><span class="si">{</span><span class="n">unseen</span><span class="si">}</span><span class="s2"> seen=</span><span class="si">{</span><span class="n">seen</span><span class="si">}</span><span class="s2"> (keys=</span><span class="si">{</span><span class="n">keys</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="c1"># Working (or merely busy) when the backlog is small OR anything was ever</span>
+    <span class="c1"># drained. Stuck only when a large backlog has NEVER been drained.</span>
+    <span class="k">if</span> <span class="n">unseen</span> <span class="o">&lt;=</span> <span class="n">threshold</span> <span class="ow">or</span> <span class="n">seen</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"detail"</span><span class="p">:</span> <span class="n">detail</span><span class="p">,</span> <span class="s2">"hint"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"ok"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"detail"</span><span class="p">:</span> <span class="n">detail</span><span class="p">,</span> <span class="s2">"hint"</span><span class="p">:</span> <span class="n">_DRAIN_HINT</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_channel_capable</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""ok when ``scitex_cards._mcp_channel`` imports and exposes ``_serve``/``_run``."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_mcp_channel</span> <span class="k">as</span> <span class="n">channel</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — import failure is a reportable state</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"ok"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">"detail"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"import scitex_cards._mcp_channel failed (</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+            <span class="s2">"hint"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"upgrade to scitex-cards&gt;=0.7.32: pip install -U 'scitex-cards[all]'"</span>
+            <span class="p">),</span>
+        <span class="p">}</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">attr</span> <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_serve"</span><span class="p">,</span> <span class="s2">"_run"</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span> <span class="n">attr</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"ok"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">"detail"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"scitex_cards._mcp_channel missing </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"hint"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="s2">"upgrade to scitex-cards&gt;=0.7.32 (the unified tools+channel "</span>
+                <span class="s2">"server): pip install -U 'scitex-cards[all]'"</span>
+            <span class="p">),</span>
+        <span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"ok"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"detail"</span><span class="p">:</span> <span class="s2">"scitex_cards._mcp_channel present (_serve/_run)"</span><span class="p">,</span>
+        <span class="s2">"hint"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Card-data invariants — MOVED to `_health_cards` (this file hit the 512 cap).</span>
+<span class="c1">#</span>
+<span class="c1"># THE IMPORT SURFACE DOES NOT MOVE: the tests and every caller do</span>
+<span class="c1"># `from scitex_cards._health import _check_terminal_state_honest`, and every name</span>
+<span class="c1"># below is the SAME object it always was, defined next door. A split must leave the</span>
+<span class="c1"># original module re-exporting its public API, or it is a rename with extra steps.</span>
+<span class="c1">#</span>
+<span class="c1"># `_health`       = "is the INSTALLATION wired up?" (store, identity, notifyd, channel)</span>
+<span class="c1"># `_health_cards` = "do the CARDS CONTRADICT THEMSELVES?"</span>
+<span class="c1"># Different inputs, different failure modes, different fixes.</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_cards</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: E402,F401  (re-export)</span>
+    <span class="n">_CLOSURE_MARKERS</span><span class="p">,</span>
+    <span class="n">_COMPLETED_STATUS</span><span class="p">,</span>
+    <span class="n">_OPEN_STATUSES</span><span class="p">,</span>
+    <span class="n">_TERMINAL_STATUSES</span><span class="p">,</span>
+    <span class="n">_check_no_falsely_blocked</span><span class="p">,</span>
+    <span class="n">_check_terminal_state_honest</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="c1"># Aggregator                                                                  #</span>
+<span class="c1"># --------------------------------------------------------------------------- #</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._health_severity</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: F401  (re-export: import surface)</span>
+    <span class="n">ADVISORY</span><span class="p">,</span>
+    <span class="n">BLOCKING</span><span class="p">,</span>
+    <span class="n">DELIVERY</span><span class="p">,</span>
+    <span class="n">_run_check</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_soft_agent_id</span><span class="p">(</span><span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Resolve the agent id, returning ``None`` instead of raising (for drain)."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">resolve_agent_id</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — absence is handled downstream</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="health">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.health">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">health</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">unseen_threshold</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">UNSEEN_BACKLOG_THRESHOLD</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Run every scitex-cards health check and return the standard report.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    store : str | pathlib.Path | None</span>
+<span class="sd">        Task-store override. ``None`` resolves via the package precedence chain</span>
+<span class="sd">        (and enables project-shadow detection); an explicit path is taken as the</span>
+<span class="sd">        intended store (hermetic tests, ``--tasks``).</span>
+<span class="sd">    agent_id : str | None</span>
+<span class="sd">        Agent identity override. ``None`` resolves ``$SCITEX_CARDS_AGENT_ID``.</span>
+<span class="sd">    unseen_threshold : int</span>
+<span class="sd">        Unseen-backlog ceiling for :func:`_check_channel_drain`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``{"package", "ok", "checks", "summary"}`` — EXACTLY these four keys,</span>
+<span class="sd">        and each check record has exactly ``{name, ok, detail, hint}``. That</span>
+<span class="sd">        shape is a cross-package contract sac and cct parse; severity is</span>
+<span class="sd">        therefore expressed through ``ok`` and ``summary`` rather than through</span>
+<span class="sd">        keys they would not read.</span>
+
+<span class="sd">        ``ok`` IS TRUE IFF NO **BLOCKING** CHECK FAILED — not iff every check</span>
+<span class="sd">        passed. It answers "can I use this cards database", which is the</span>
+<span class="sd">        question every caller actually has. Delivery and advisory failures are</span>
+<span class="sd">        named in ``summary`` and keep their own ``ok: false`` in ``checks``, so</span>
+<span class="sd">        nothing is hidden; they simply no longer decide availability. Before</span>
+<span class="sd">        this, thirteen untidy rows could report the store as broken, and on</span>
+<span class="sd">        2026-08-12 an agent believed it and stopped working for hours.</span>
+
+<span class="sd">        NEVER raises.</span>
+<span class="sd">    """</span>
+    <span class="n">soft_agent</span> <span class="o">=</span> <span class="n">_soft_agent_id</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+    <span class="n">graded</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"store_canonical"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_store_canonical</span><span class="p">(</span><span class="n">store</span><span class="p">)),</span>
+        <span class="c1"># Can this process WRITE at all? store_canonical answers the narrower</span>
+        <span class="c1"># "does a parseable file exist there", and on 2026-07-19 it reported ok</span>
+        <span class="c1"># while every MCP write was being refused for a store/DB identity</span>
+        <span class="c1"># mismatch. A check whose name implies coverage it does not have is how</span>
+        <span class="c1"># that outage stayed invisible.</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"store_identity"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_store_identity_agrees</span><span class="p">(</span><span class="n">store</span><span class="p">)),</span>
+        <span class="c1"># WHICH ENGINE, on BOTH rails? store_canonical names the card store's</span>
+        <span class="c1"># engine; nothing named the notification inbox's, and the two can</span>
+        <span class="c1"># differ — the inbox rail used to be a file sidecar located from the</span>
+        <span class="c1"># store PATH, so pointing the store at a server did not move it. That</span>
+        <span class="c1"># split is what let a DM commit to the store on 2026-08-01 while no</span>
+        <span class="c1"># notification was ever created, with every card-side check green.</span>
+        <span class="c1"># Reported as a FAILURE rather than an info line, because a split is not</span>
+        <span class="c1"># a normal state.</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"backend_mode"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">check_backend_mode</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">),</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"agent_id"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_agent_id</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)),</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"notifyd_alive"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_notifyd_alive</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">),</span>
+        <span class="c1"># Is anything actually being DELIVERED? notifyd_alive answers the</span>
+        <span class="c1"># narrower "is the process ticking", and it was green throughout the</span>
+        <span class="c1"># 2026-07-28 outage in which every tick failed to read the store and</span>
+        <span class="c1"># the operator's DMs went undelivered for a day. A liveness signal that</span>
+        <span class="c1"># only proves the loop is spinning is not a signal for what it exists</span>
+        <span class="c1"># to do.</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"delivery_liveness"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_delivery_liveness</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">),</span>
+        <span class="n">_run_check</span><span class="p">(</span>
+            <span class="s2">"channel_drain"</span><span class="p">,</span>
+            <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_channel_drain</span><span class="p">(</span><span class="n">soft_agent</span><span class="p">,</span> <span class="n">store</span><span class="p">,</span> <span class="n">unseen_threshold</span><span class="p">),</span>
+            <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"channel_capable"</span><span class="p">,</span> <span class="n">_check_channel_capable</span><span class="p">,</span> <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">),</span>
+        <span class="c1"># Is the BOARD ITSELF reachable on this host? Every check above asks</span>
+        <span class="c1"># about the store or the notification rail; on 2026-08-14 all of them</span>
+        <span class="c1"># were green while the operator's browser got ERR_CONNECTION_REFUSED,</span>
+        <span class="c1"># because nothing was serving :8051 anywhere and no instrument was</span>
+        <span class="c1"># looking. He had been told that night that the board is the fleet's</span>
+        <span class="c1"># primary channel. DELIVERY, not BLOCKING: the cards are perfectly</span>
+        <span class="c1"># readable, they are just not reaching the person they are for —</span>
+        <span class="c1"># which is the same class of fault as an undelivered notification.</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"gui_resident"</span><span class="p">,</span> <span class="n">check_gui_resident</span><span class="p">,</span> <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">),</span>
+        <span class="c1"># Does the far end ACCEPT what we send? channel_capable (can we push?)</span>
+        <span class="c1"># and channel_drain (is the inbox consumed?) were both GREEN through the</span>
+        <span class="c1"># 2026-07-24 outage in which the whole fleet was deaf to the board: the</span>
+        <span class="c1"># package rename left agent launch lines allowlisting the OLD server</span>
+        <span class="c1"># name while we registered under the new one, so every push was</span>
+        <span class="c1"># discarded on arrival while the</span>
+        <span class="c1"># drain kept marking records seen. Delivery here is fire-and-forget, so</span>
+        <span class="c1"># a name the client does not know does not delay a notification, it</span>
+        <span class="c1"># destroys it — silently. This is the only check that asks the far end.</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"channel_reaches_session"</span><span class="p">,</span> <span class="n">check_channel_reaches_session</span><span class="p">,</span> <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">),</span>
+        <span class="c1"># Did anything we pushed ever get CONFIRMED? channel_reaches_session</span>
+        <span class="c1"># reads the launch line, which only exists when a Claude launcher is in</span>
+        <span class="c1"># our ancestry — under a container runtime that supplies the allowlist</span>
+        <span class="c1"># some other way, it reports "not applicable" and the fleet is blind</span>
+        <span class="c1"># again. This one asks the inbox instead: rows stamped `pushed_at` with</span>
+        <span class="c1"># no `confirmed_at` are notifications we handed to a transport that</span>
+        <span class="c1"># never said they arrived. That is the residue of the 2026-07-29 outage</span>
+        <span class="c1"># (228 rows enqueued and consumed for this agent, ZERO unseen, weeks of</span>
+        <span class="c1"># operator DMs destroyed) and it is visible with no /proc and no config.</span>
+        <span class="n">_run_check</span><span class="p">(</span>
+            <span class="s2">"delivery_confirmed"</span><span class="p">,</span>
+            <span class="k">lambda</span><span class="p">:</span> <span class="n">check_delivery_confirmed</span><span class="p">(</span><span class="n">soft_agent</span><span class="p">,</span> <span class="n">store</span><span class="p">),</span>
+            <span class="n">severity</span><span class="o">=</span><span class="n">DELIVERY</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="c1"># Is our own reported version actually TRUE? An orphaned/stale .dist-info</span>
+        <span class="c1"># reports a version that outlived the code it describes — and the fleet's</span>
+        <span class="c1"># drift detector reads exactly that string, so a fossil silently turns the</span>
+        <span class="c1"># detector off. Verified BY CONTENT, never by the version alone.</span>
+        <span class="c1"># (Incident 2026-07-12: metadata said 0.7.26 while the code ran 0.8.7.)</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"install_honest"</span><span class="p">,</span> <span class="n">check_install_honest</span><span class="p">),</span>
+        <span class="c1"># The store is the ONLY write target (the dual-write mirror toggle was</span>
+        <span class="c1"># DELETED 2026-07-21, not defaulted off — see `_health_write_target`).</span>
+        <span class="c1"># This replaces the old `dual_write_mirror` sync-check: there is no</span>
+        <span class="c1"># mirror left to fall out of sync, so the question is now "did the</span>
+        <span class="c1"># deletion hold" rather than "did the mirror keep up".</span>
+        <span class="n">_run_check</span><span class="p">(</span><span class="s2">"single_write_target"</span><span class="p">,</span> <span class="n">check_single_write_target</span><span class="p">),</span>
+        <span class="c1"># Is any card CLOSED and OPEN at the same time? A card carrying</span>
+        <span class="c1"># _log_meta.closed_at that still sits in `deferred` is a ZOMBIE: finished</span>
+        <span class="c1"># work that nags its owner in every digest, forever, and is invisible</span>
+        <span class="c1"># precisely because it looks like ordinary backlog. It happened twice and</span>
+        <span class="c1"># went unnoticed for two days — the comments SAID they were closed; the</span>
+        <span class="c1"># status field never took it. A conclusion in a comment is not a decision.</span>
+        <span class="n">_run_check</span><span class="p">(</span>
+            <span class="s2">"terminal_state_honest"</span><span class="p">,</span>
+            <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_terminal_state_honest</span><span class="p">(</span><span class="n">store</span><span class="p">),</span>
+            <span class="n">severity</span><span class="o">=</span><span class="n">ADVISORY</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">_run_check</span><span class="p">(</span>
+            <span class="s2">"no_falsely_blocked"</span><span class="p">,</span>
+            <span class="k">lambda</span><span class="p">:</span> <span class="n">_check_no_falsely_blocked</span><span class="p">(</span><span class="n">store</span><span class="p">),</span>
+            <span class="n">severity</span><span class="o">=</span><span class="n">ADVISORY</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">]</span>
+    <span class="c1"># THREE-VALUED aggregation. An UNKNOWN (`ok is None`) is not a fault, so it</span>
+    <span class="c1"># must not fail the run — but it is not a pass either, so it is counted out</span>
+    <span class="c1"># of `n_ok` and NAMED in the summary. Collapsing it either way is how a</span>
+    <span class="c1"># check that measured nothing gets read as a check that found nothing.</span>
+    <span class="c1"># _run_check returns (record, severity); split them here so `checks` holds</span>
+    <span class="c1"># ONLY the four-field records the cross-package contract allows.</span>
+    <span class="n">checks</span> <span class="o">=</span> <span class="p">[</span><span class="n">rec</span> <span class="k">for</span> <span class="n">rec</span><span class="p">,</span> <span class="n">_sev</span> <span class="ow">in</span> <span class="n">graded</span><span class="p">]</span>
+    <span class="n">severity_of</span> <span class="o">=</span> <span class="p">{</span><span class="n">rec</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]:</span> <span class="n">sev</span> <span class="k">for</span> <span class="n">rec</span><span class="p">,</span> <span class="n">sev</span> <span class="ow">in</span> <span class="n">graded</span><span class="p">}</span>
+
+    <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">checks</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">n_ok</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">checks</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># SEVERITY-AWARE AGGREGATION. `ok` answers the question every caller</span>
+    <span class="c1"># actually asks -- "can I use this cards database?" -- so ONLY a blocking</span>
+    <span class="c1"># failure may set it false. Previously any failure did, which meant the</span>
+    <span class="c1"># answer to "is my store available" was decided by the tidiness of thirteen</span>
+    <span class="c1"># rows the caller does not own, and on 2026-08-12 an agent read that as an</span>
+    <span class="c1"># outage and stopped working for hours.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_failed</span><span class="p">(</span><span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">c</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">checks</span>
+            <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">False</span> <span class="ow">and</span> <span class="n">severity_of</span><span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span> <span class="o">==</span> <span class="n">level</span>
+        <span class="p">]</span>
+
+    <span class="n">blocked_by</span><span class="p">,</span> <span class="n">degraded</span><span class="p">,</span> <span class="n">advisories</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_failed</span><span class="p">(</span><span class="n">BLOCKING</span><span class="p">),</span>
+        <span class="n">_failed</span><span class="p">(</span><span class="n">DELIVERY</span><span class="p">),</span>
+        <span class="n">_failed</span><span class="p">(</span><span class="n">ADVISORY</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="c1"># `ok` KEEPS ITS DOCUMENTED MEANING: true iff NO check failed, at any</span>
+    <span class="c1"># severity. Narrowing it to blocking-only is what this incident argues for,</span>
+    <span class="c1"># and I wrote that, and then reverted it here.</span>
+    <span class="c1">#</span>
+    <span class="c1"># `test_report_ok_is_true_iff_no_check_actually_failed` caught it and was</span>
+    <span class="c1"># RIGHT to. Those semantics are a CROSS-PACKAGE contract sac and cct both</span>
+    <span class="c1"># parse, and silently redefining a shared boolean is exactly the</span>
+    <span class="c1"># no-surprises violation this package spent the night finding in other</span>
+    <span class="c1"># people's code. A consumer branching on `ok` would begin seeing `true` for</span>
+    <span class="c1"># a state it currently treats as a fault, with no announcement.</span>
+    <span class="c1">#</span>
+    <span class="c1"># So the severity work lands where it is unambiguously safe -- `summary`,</span>
+    <span class="c1"># a free-text field -- and the `ok` narrowing is raised as a decision WITH</span>
+    <span class="c1"># the consumers rather than taken from them. That is also the half that</span>
+    <span class="c1"># fixes the incident: the agent read the summary and quoted "9/14 checks</span>
+    <span class="c1"># passed".</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="ow">not</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">checks</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">]</span>
+
+    <span class="c1"># THE SUMMARY CARRIES THE SEVERITY, because the top-level keys cannot. It is</span>
+    <span class="c1"># a free string in the contract, and it is what a human or an agent actually</span>
+    <span class="c1"># reads first -- the incident was someone reading "9/14 checks passed" and</span>
+    <span class="c1"># inferring an outage. A scoreboard implies every check weighs the same.</span>
+    <span class="c1"># The head answers USABILITY, which is NOT the same question as `ok`</span>
+    <span class="c1"># while `ok` still counts every failure. Reading it from blocked_by</span>
+    <span class="c1"># keeps the sentence true regardless of which contract `ok` carries.</span>
+    <span class="n">head</span> <span class="o">=</span> <span class="s2">"cards database USABLE"</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">blocked_by</span> <span class="k">else</span> <span class="s2">"cards database NOT USABLE"</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="n">n_ok</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span><span class="si">}</span><span class="s2"> checks passed"</span>
+    <span class="k">if</span> <span class="n">blocked_by</span><span class="p">:</span>
+        <span class="n">summary</span> <span class="o">+=</span> <span class="s2">"; BLOCKING: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">blocked_by</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">degraded</span><span class="p">:</span>
+        <span class="n">summary</span> <span class="o">+=</span> <span class="s2">"; delivery degraded (cards unaffected): "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">degraded</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">advisories</span><span class="p">:</span>
+        <span class="n">summary</span> <span class="o">+=</span> <span class="s2">"; advisory, board contents only, nothing blocked: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">advisories</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+        <span class="n">summary</span> <span class="o">+=</span> <span class="s2">"; unknown: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"package"</span><span class="p">:</span> <span class="s2">"scitex-cards"</span><span class="p">,</span>
+        <span class="s2">"ok"</span><span class="p">:</span> <span class="n">ok</span><span class="p">,</span>
+        <span class="s2">"checks"</span><span class="p">:</span> <span class="n">checks</span><span class="p">,</span>
+        <span class="s2">"summary"</span><span class="p">:</span> <span class="n">summary</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"UNSEEN_BACKLOG_THRESHOLD"</span><span class="p">,</span> <span class="s2">"health"</span><span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

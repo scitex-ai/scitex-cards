@@ -82,9 +82,13 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+from typing import TYPE_CHECKING
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from ._store_errors import StoreNotProvisionedError, StoreUnavailableError
+
+if TYPE_CHECKING:  # annotations only -- no driver is imported at runtime
+    from ._backend_connect import StoreConnection
 
 __all__ = [
     "ENV_WORKSPACE_DB",
@@ -257,6 +261,8 @@ def _workspace_dsn(cluster: str, schema: str) -> str:
 #: lock -- whatever integers those choose. That is why the two-argument form is
 #: used here rather than a third bigint nobody can prove is unused.
 _PROVISION_LOCK_CLASS = 0x5C1D0001
+#: For creating the registry table. 0x5C1D0002 is the sweep claim's.
+_REGISTRY_LOCK_CLASS = 0x5C1D0003
 
 
 def _provision_lock_key(schema: str) -> int:
@@ -265,11 +271,32 @@ def _provision_lock_key(schema: str) -> int:
     Derived from the digest the schema name already is, so the lock is keyed on
     the TENANT: two provisions of one identity serialise, two provisions of
     different identities do not touch each other. Shifted into signed range
-    because ``pg_advisory_lock(int, int)`` takes int4, and a bare
+    because ``pg_advisory_xact_lock(int, int)`` takes int4, and a bare
     ``int(..., 16)`` overflows it for any digest starting above 0x7F.
     """
     digest = schema.removeprefix("ws_")
     return int(digest[:8], 16) - 0x80000000
+
+
+def _ensure_registry(conn: "StoreConnection") -> None:
+    """Create the registry table if the cluster has none, in its OWN transaction.
+
+    Every tenant shares this table, so it must not be created inside a tenant's
+    provision: that stays open until the card tables exist, and another tenant's
+    first provision would meanwhile fail on the uncommitted table. The lock is
+    a class of its own and is held for this one statement.
+    """
+    known = conn.fetchone("SELECT to_regclass(?) AS found", [_REGISTRY_TABLE])
+    if known["found"] is None:
+        conn.execute("SELECT pg_advisory_xact_lock(?, 0)", [_REGISTRY_LOCK_CLASS])
+        conn.execute(
+            f"CREATE TABLE IF NOT EXISTS {_REGISTRY_TABLE} ("
+            f"  segments    text[]      PRIMARY KEY,"
+            f"  schema_name text        NOT NULL UNIQUE,"
+            f"  created_at  timestamptz NOT NULL DEFAULT now()"
+            f")"
+        )
+    conn.commit()
 
 
 def provision_workspace_store(*segments: object) -> str:
@@ -303,6 +330,13 @@ def provision_workspace_store(*segments: object) -> str:
     two provisions of DIFFERENT tenants never contend -- this serialises one
     tenant's creation, not the cluster's.
 
+    ONE CONNECTION AND ONE TRANSACTION hold the lock and do all the work: the
+    schema, the registry row and the card tables. The lock is released by the
+    same commit that makes the finished tenant visible, or by the rollback that
+    leaves nothing behind. A session-level lock cannot do this: behind a pooler
+    in transaction mode it stays on a server connection that already serves
+    somebody else, or is reset away after the first commit.
+
     IT REGISTERS THE TENANT AND BUILDS THE SCHEMA, not one or the other, and that
     is a contract rather than a convenience: :func:`resolve_workspace_store` reads
     the REGISTRY, so a draft that created only the schema would return success and
@@ -310,10 +344,9 @@ def provision_workspace_store(*segments: object) -> str:
     does not satisfy the resolver is not a provision - it is a rename of the
     problem.
 
-    The card tables are built by :func:`scitex_cards._db.open_db`, which creates
-    them on first open and no-ops on an existing store. This verb decides WHICH
-    SCHEMA and delegates HOW, so the one place that knows how to build a schema
-    stays the one place that builds it.
+    The card tables are built by :func:`scitex_cards._db.init_schema`, which
+    creates them on an empty schema and no-ops on a current one. This verb
+    decides WHICH SCHEMA and delegates HOW.
     """
     # VALIDATE BEFORE READING CONFIGURATION, and the order is load-bearing: a
     # malformed identity is the CALLER's fault whatever our deployment looks
@@ -323,27 +356,30 @@ def provision_workspace_store(*segments: object) -> str:
     cluster = _cluster_dsn()
     dsn = _workspace_dsn(cluster, schema)
 
+    from . import _db  # noqa: PLC0415 -- import cycle
     from ._backend_connect import connect  # noqa: PLC0415 -- import cycle
+
+    # THE HANDLE FIRST. The work below scopes itself with SET LOCAL, which every
+    # pooler honours, so it would succeed even where the DSN we return does not
+    # (a pooler that drops `options`). Opening it once refuses that deployment
+    # before anything is created. A schema that does not exist yet may be on a
+    # search_path. Closed again at once: one connection at a time.
+    _db.connect(dsn).close()
 
     conn = connect(cluster, read_only=False, rows_by_name=True)
     try:
-        # SESSION-LEVEL, NOT TRANSACTION-LEVEL, and that is the whole point.
-        # This function provisions across TWO connections -- the cluster one
-        # below, then `open_db(dsn)` -- and the table-creation race CI actually
-        # hit lives in the SECOND. A `pg_advisory_xact_lock` would release at
-        # the `conn.commit()` a few lines down, i.e. before the vulnerable half
-        # ever runs, and would have looked like a fix while changing nothing.
-        # The session lock is released when this connection closes, including
-        # on an exception or a crashed process, so `finally: conn.close()` is
-        # the whole cleanup story.
-        #
-        # LOCK ORDER, stated because a second lock is where deadlocks come
-        # from: `open_db` -> `init_schema` may take the migration lock
-        # (`_db_foreign_keys._ADVISORY_LOCK_KEY`). This path therefore always
-        # takes provision-then-migration and never the reverse, and no other
-        # caller takes the provision lock at all, so no cycle exists.
+        _ensure_registry(conn)
+        # READ COMMITTED, whatever the server's default is. A stricter level
+        # fixes the snapshot BEFORE the wait for the lock, and the waiter would
+        # then not see what the previous holder committed.
+        conn.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+        # TRANSACTION-LEVEL, and no commit until `init_schema` makes the last
+        # one. LOCK ORDER: `init_schema` may take the migration lock
+        # (`_db_foreign_keys._ADVISORY_LOCK_KEY`), so this path always takes
+        # provision-then-migration; nobody else takes the provision lock, so no
+        # cycle exists.
         conn.execute(
-            "SELECT pg_advisory_lock(?, ?)",
+            "SELECT pg_advisory_xact_lock(?, ?)",
             [_PROVISION_LOCK_CLASS, _provision_lock_key(schema)],
         )
         # `schema` is a digest -- 32 hex characters produced above, never the
@@ -377,13 +413,6 @@ def provision_workspace_store(*segments: object) -> str:
                 "grants USAGE and CREATE, or the owner drops the schema "
                 "(a leftover from an interrupted run is the usual cause)."
             )
-        conn.execute(
-            f"CREATE TABLE IF NOT EXISTS {_REGISTRY_TABLE} ("
-            f"  segments    text[]      PRIMARY KEY,"
-            f"  schema_name text        NOT NULL UNIQUE,"
-            f"  created_at  timestamptz NOT NULL DEFAULT now()"
-            f")"
-        )
         # segments is text[], so the ELEMENT BOUNDARIES are stored rather than a
         # joined string: ('alice-my','project') and ('alice','my-project') are
         # different keys to the PRIMARY KEY itself, not merely different digests.
@@ -403,15 +432,12 @@ def provision_workspace_store(*segments: object) -> str:
             f"VALUES (?, ?) ON CONFLICT (segments) DO NOTHING",
             [list(str(segment) for segment in segments), schema],
         )
-        conn.commit()
-
-        # INSIDE THE LOCK, DELIBERATELY. This is the statement that failed on
-        # CI -- `open_db` builds the card tables, and two workers reaching it
-        # together is exactly the pg_type collision. Moving it out of the
-        # `try` to keep the connection short-lived would restore the bug.
-        from ._db import open_db  # noqa: PLC0415 -- import cycle
-
-        open_db(dsn).close()
+        # From here to the end of the transaction this connection is the
+        # tenant's, exactly as the DSN would scope it. AFTER the registry insert,
+        # which belongs to the cluster's own search_path.
+        conn.execute("SELECT set_config('search_path', ?, true)", [schema])
+        # COMMITS, as its last statement, and only that releases the lock.
+        _db.init_schema(conn, allow_migration=False)
     finally:
         conn.close()
     return dsn

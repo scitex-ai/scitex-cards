@@ -9,6 +9,11 @@ A limit that the address itself names (``?connect_timeout=...``) wins.
 No statement limit is set here: a pooler in transaction mode refuses or drops
 the ``options`` parameter that would carry it, and an extra ``SET`` would cost
 every short connection one round trip.
+
+No statement is prepared on the server either. The driver does that by itself
+after a few repeats, and a prepared statement belongs to the server connection:
+through a transaction pooler the next client finds it there and fails with
+``DuplicatePreparedStatement``.
 """
 
 from __future__ import annotations
@@ -85,7 +90,7 @@ def open_postgres(dsn: str, **kwargs: Any):
         limits = {k: v for k, v in TIME_LIMITS.items() if k not in named}
         if os.environ.get(_PGCONNECT_TIMEOUT_ENV):
             limits.pop("connect_timeout", None)
-        return psycopg.connect(dsn, **limits, **kwargs)
+        return psycopg.connect(dsn, **{"prepare_threshold": None, **limits, **kwargs})
     except psycopg.Error as exc:
         clean = scrub(str(exc), dsn)
         if clean == str(exc):

@@ -1,0 +1,555 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_lifecycle &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_lifecycle</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_lifecycle</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Card LIFECYCLE verbs — the state transitions of an existing card.</span>
+
+<span class="sd">Split out of ``_store`` (PURE MOVE — no behaviour change), which re-exports</span>
+<span class="sd">every name below so ``from ._store import complete_task`` keeps working:</span>
+
+<span class="sd">    complete_task   done + ``_log_meta.completed_{at,by}`` (idempotent).</span>
+<span class="sd">    resolve_task    blocked → done, blocker cleared, audit comment.</span>
+<span class="sd">    reopen_task     done → blocked/``operator-decision`` (the Resolve→Undo).</span>
+<span class="sd">    reassign_task   atomic owner change (agent+assignee+scope in lock-step).</span>
+<span class="sd">    delete_task     tombstone + scrub inbound refs (lives in ``_store_tombstone``,</span>
+<span class="sd">                    re-exported here).</span>
+<span class="sd">    restore_task    the Delete→Undo partner (same).</span>
+
+<span class="sd">The shared helpers (``_read_write_doc`` / ``_utc_now_iso`` / ``_default_agent``</span>
+<span class="sd">/ ``TaskNotFoundError``) stay in ``_store`` and are imported HERE inside the</span>
+<span class="sd">function bodies — a deferred import, because ``_store`` imports this module at</span>
+<span class="sd">module level to re-export its verbs and a top-level import back would cycle.</span>
+<span class="sd">Same pattern the code already used for ``from . import _model``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._comment_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">stamp_comment_id</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._model</span><span class="w"> </span><span class="kn">import</span> <span class="n">_save_doc_unlocked</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_card_lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">card_lock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_arg</span><span class="w"> </span><span class="kn">import</span> <span class="n">refuse_ineffective_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">_emit_card_event</span><span class="p">,</span> <span class="n">_emit_unblock_for_dependents</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">_resolved_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._touch</span><span class="w"> </span><span class="kn">import</span> <span class="n">touch_last_activity</span>
+
+<span class="c1">#: The ONLY status that means "this work was delivered". ``failed`` and</span>
+<span class="c1">#: ``cancelled`` are terminal too, but they are NOT completions — a card can</span>
+<span class="c1">#: stop without having shipped, and the throughput surfaces must not conflate</span>
+<span class="c1">#: the two.</span>
+<span class="n">COMPLETED_STATUS</span> <span class="o">=</span> <span class="s2">"done"</span>
+
+<span class="c1">#: The ``_log_meta`` keys :func:`complete_task` stamps. They are the SOLE</span>
+<span class="c1">#: input to the throughput/timeline aggregates (``_django/handlers/fleet/</span>
+<span class="c1">#: timing.py``, ``_django/handlers/timeline.py``), which never consult</span>
+<span class="c1">#: ``status`` — so leaving them on a non-``done`` card reports work that was</span>
+<span class="c1">#: not delivered.</span>
+<span class="n">COMPLETION_STAMP_KEYS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"completed_at"</span><span class="p">,</span> <span class="s2">"completed_by"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">clear_completion_stamp</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Drop ``_log_meta.completed_{at,by}`` from ``task``. True if anything went.</span>
+
+<span class="sd">    Call this from ANY transition that takes a card OUT of ``done``. The stamp</span>
+<span class="sd">    is what the throughput surfaces believe; the status is what the sweeps</span>
+<span class="sd">    believe. Move one without the other and the card becomes two different</span>
+<span class="sd">    facts to two different readers — completed to the timeline, open to the</span>
+<span class="sd">    digest — which is how 5 cards on the live board came to be counted as</span>
+<span class="sd">    delivered work while still nagging their owners (2026-07-14).</span>
+
+<span class="sd">    Keeping this as a named helper rather than two inline ``pop`` calls is the</span>
+<span class="sd">    point: the next person to add an un-complete transition should find an</span>
+<span class="sd">    obvious thing to call, not have to REMEMBER an invariant.</span>
+
+<span class="sd">    The metadata is REPLACED, never edited: ``update_task(_log_meta=meta)`` puts</span>
+<span class="sd">    the caller's own dict on the card, and that one is not ours to change.</span>
+<span class="sd">    """</span>
+    <span class="n">meta</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_log_meta"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">meta</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">COMPLETION_STAMP_KEYS</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">kept</span><span class="p">:</span>
+        <span class="n">task</span><span class="p">[</span><span class="s2">"_log_meta"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kept</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"_log_meta"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">COMPLETION_STAMP_KEYS</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_link_pr_to_done_card</span><span class="p">(</span><span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">pr_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Put ``pr_url`` on a card that is already ``done``; return the card.</span>
+
+<span class="sd">    Called inside the ``card_lock`` block of ``complete_task``, so the card is</span>
+<span class="sd">    read again and written on the transaction that holds it. A card that is no</span>
+<span class="sd">    longer ``done`` is refused instead of being changed, because the caller</span>
+<span class="sd">    asked about a completed card.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_task</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_task_not_found</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store_errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevisionConflictError</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store_single_card</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_card_or_raise</span><span class="p">,</span> <span class="n">write_card_or_raise</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store_target</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_store_target</span>
+
+    <span class="n">target</span> <span class="o">=</span> <span class="n">resolve_store_target</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">card</span><span class="p">,</span> <span class="n">revision</span> <span class="o">=</span> <span class="n">read_card_or_raise</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">card</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">_task</span><span class="o">.</span><span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">card</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">_task_not_found</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">card</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">COMPLETED_STATUS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">RevisionConflictError</span><span class="p">(</span><span class="n">task_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">revision</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">card</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pr_url"</span><span class="p">)</span> <span class="o">==</span> <span class="n">pr_url</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">card</span>
+    <span class="n">card</span><span class="p">[</span><span class="s2">"pr_url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pr_url</span>
+    <span class="n">touch_last_activity</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">_utc_now_iso</span><span class="p">())</span>
+    <span class="n">write_card_or_raise</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">card</span><span class="p">,</span> <span class="n">expected_revision</span><span class="o">=</span><span class="n">revision</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">card</span>
+
+
+<div class="viewcode-block" id="complete_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.complete_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">complete_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">pr_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">entry_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mark ``task_id`` as ``done`` and stamp ``_log_meta.completed_{at,by}``.</span>
+
+<span class="sd">    Idempotent per ``GITIGNORED/QUESTIONS.md`` #3: re-completing a</span>
+<span class="sd">    ``done`` task is a no-op (timestamps stay frozen from the first</span>
+<span class="sd">    completion). Pass ``by=`` to override the</span>
+<span class="sd">    ``$SCITEX_CARDS_AGENT_ID`` → ``$USER`` → ``"unknown"`` precedence chain.</span>
+
+<span class="sd">    ``pr_url`` is stored on the card in the SAME write as the completion, so</span>
+<span class="sd">    a failure never leaves a done card without its link. On a card that is</span>
+<span class="sd">    already ``done`` only the link is written; the stamp stays frozen.</span>
+
+<span class="sd">    Returns the (post-mutation) task mapping.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TaskNotFoundError</span>
+<span class="sd">        If no task matches ``task_id``.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_task</span>  <span class="c1"># hook-bypass: line-limit — verb-module split still queued</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_default_agent</span><span class="p">,</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_task_not_found</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"complete_task() requires a non-empty task_id"</span><span class="p">)</span>
+    <span class="n">refuse_ineffective_store</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="s2">"complete_task"</span><span class="p">)</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">transitioned</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="n">task_id</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
+        <span class="c1"># `not _task._is_tombstoned(task)`: a tombstoned row is retained on</span>
+        <span class="c1"># disk forever but must behave as ABSENT — completing a deleted</span>
+        <span class="c1"># card would silently resurrect it.</span>
+        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">task_id</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_task</span><span class="o">.</span><span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">task</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"done"</span><span class="p">:</span>
+                    <span class="c1"># Idempotent: don't refresh the stamp, just return.</span>
+                    <span class="c1"># No unblock emit — re-completing changed nothing.</span>
+                    <span class="k">if</span> <span class="n">pr_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pr_url"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">pr_url</span><span class="p">:</span>
+                        <span class="k">return</span> <span class="n">_link_pr_to_done_card</span><span class="p">(</span><span class="n">task_id</span><span class="p">,</span> <span class="n">pr_url</span><span class="p">)</span>
+                    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+                <span class="n">task</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"done"</span>
+                <span class="k">if</span> <span class="n">pr_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">task</span><span class="p">[</span><span class="s2">"pr_url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pr_url</span>
+                <span class="c1"># CLEAR THE GATE WITH THE STATUS, or the document we are about</span>
+                <span class="c1"># to save is INVALID and _validate_tasks refuses the whole save.</span>
+                <span class="c1">#</span>
+                <span class="c1"># A done card still naming an unresolved blocker is incoherent:</span>
+                <span class="c1"># either the gate was cleared, or the card is not done. The</span>
+                <span class="c1"># validator says exactly that, and `resolve_task` has always</span>
+                <span class="c1"># cleared the blocker for this reason. `complete_task` never</span>
+                <span class="c1"># learned it, so the two closing verbs disagreed and this one</span>
+                <span class="c1"># produced a document that could not be written back.</span>
+                <span class="c1">#</span>
+                <span class="c1"># Measured on the live */15 reconcile cron, 2026-08-01:</span>
+                <span class="c1">#   TaskValidationError: task 'ci-runner-gitconfig-lock-collision'</span>
+                <span class="c1">#   has blocker 'operator-decision' but status is 'done'</span>
+                <span class="c1"># That card was legitimately blocked on an operator decision and</span>
+                <span class="c1"># its pull request merged anyway — real data, not corruption.</span>
+                <span class="c1"># Because validation covers the WHOLE document, that one card</span>
+                <span class="c1"># stopped the sweep from closing ANY card.</span>
+                <span class="n">task</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"blocker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">log_meta</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_log_meta"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">log_meta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                    <span class="n">log_meta</span> <span class="o">=</span> <span class="p">{}</span>
+                    <span class="n">task</span><span class="p">[</span><span class="s2">"_log_meta"</span><span class="p">]</span> <span class="o">=</span> <span class="n">log_meta</span>
+                <span class="n">now</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+                <span class="n">log_meta</span><span class="p">[</span><span class="s2">"completed_at"</span><span class="p">]</span> <span class="o">=</span> <span class="n">now</span>
+                <span class="n">log_meta</span><span class="p">[</span><span class="s2">"completed_by"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
+                <span class="c1"># A COMPLETION IS AN ACT, and every reconciler orders acts by</span>
+                <span class="c1"># `last_activity`. Stamping only `completed_at` made the newest</span>
+                <span class="c1"># possible change to a card invisible to the field that decides</span>
+                <span class="c1"># which copy wins — see `_touch` for the 3-host measurement.</span>
+                <span class="c1"># Same `now`, so the completion stamp and the activity stamp</span>
+                <span class="c1"># cannot straddle a tick and disagree about when this happened.</span>
+                <span class="n">touch_last_activity</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+                <span class="n">_save_doc_unlocked</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">resolved</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">task_id</span><span class="p">])</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+                <span class="n">transitioned</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">break</span>
+    <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_task_not_found</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
+    <span class="c1"># Active-unblock DRIVE (ADR-0009) — OUTSIDE the file lock (the emit</span>
+    <span class="c1"># re-loads the store + may comment on dependents, which take the</span>
+    <span class="c1"># same lock). Only on a real non-done→done transition</span>
+    <span class="c1"># (``pending`` was abolished 2026-07-10).</span>
+    <span class="k">if</span> <span class="n">transitioned</span><span class="p">:</span>
+        <span class="n">_emit_unblock_for_dependents</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="n">task_id</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="n">by</span><span class="p">)</span>
+        <span class="c1"># C5: a completion emits a canonical `completed` card-event (the</span>
+        <span class="c1"># chosen mapping — complete_task → `completed`, NOT also a</span>
+        <span class="c1"># `status_changed`, to avoid double-firing). Fail-soft, post-</span>
+        <span class="c1"># persist, only on a real transition (idempotent re-complete</span>
+        <span class="c1"># returned early above and emits nothing). Actor = resolved</span>
+        <span class="c1"># completer. (hook-bypass: line-limit)</span>
+        <span class="n">_emit_card_event</span><span class="p">(</span>
+            <span class="s2">"completed"</span><span class="p">,</span>
+            <span class="n">task_id</span><span class="p">,</span>
+            <span class="n">actor</span><span class="o">=</span><span class="n">_default_agent</span><span class="p">(</span><span class="n">by</span><span class="p">),</span>
+            <span class="n">store</span><span class="o">=</span><span class="n">resolved</span><span class="p">,</span>
+            <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.resolve_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">entry_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Flip a task from ``status=blocked`` (typically ``blocker=operator-</span>
+<span class="sd">    decision``) to ``done`` and clear the blocker. Appends an audit</span>
+<span class="sd">    comment naming the actor.</span>
+
+<span class="sd">    Idempotent on already-resolved tasks (re-resolves are no-ops, just</span>
+<span class="sd">    log a "noop" comment).</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span><span class="p">,</span> <span class="n">_task</span>  <span class="c1"># hook-bypass: line-limit</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">TaskNotFoundError</span><span class="p">,</span> <span class="n">_default_agent</span><span class="p">,</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"resolve_task: 'task_id' is required"</span><span class="p">)</span>
+    <span class="n">who</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="n">actor</span><span class="p">)</span>
+    <span class="n">refuse_ineffective_store</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="s2">"resolve_task"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TaskNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"resolve_task: unknown id </span><span class="si">{</span><span class="n">task_id</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">was_done</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"done"</span>
+        <span class="n">prior_status</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span>  <span class="c1"># C5: capture for the event</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"done"</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"blocker"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+        <span class="c1"># Stamp even on the already-done noop path: this verb ALWAYS appends a</span>
+        <span class="c1"># comment, so it always changes the card, and a change that skips the</span>
+        <span class="c1"># activity stamp is exactly the lie this invariant exists to prevent.</span>
+        <span class="n">touch_last_activity</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+        <span class="n">comments</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"comments"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">comments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">stamp_comment_id</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"author"</span><span class="p">:</span> <span class="n">who</span><span class="p">,</span>
+                    <span class="s2">"ts"</span><span class="p">:</span> <span class="n">now</span><span class="p">,</span>
+                    <span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span>
+                        <span class="s2">"[resolve (noop — already done)]"</span>
+                        <span class="k">if</span> <span class="n">was_done</span>
+                        <span class="k">else</span> <span class="s2">"[RESOLVED via mcp.resolve_task] flipped status='blocked'-&gt;done, blocker cleared."</span>  <span class="c1"># noqa: E501  # hook-bypass: line-limit</span>
+                    <span class="p">),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">task_id</span><span class="p">])</span>
+    <span class="c1"># Active-unblock DRIVE (ADR-0009) — resolving a blocker card to done</span>
+    <span class="c1"># can free its dependents too. Outside the lock; skip the noop</span>
+    <span class="c1"># (already-done) path. Handler token-dedupe keeps it idempotent.</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">was_done</span><span class="p">:</span>
+        <span class="n">_emit_unblock_for_dependents</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">,</span> <span class="n">by</span><span class="o">=</span><span class="n">who</span><span class="p">)</span>
+        <span class="c1"># C5: a resolve is a status flip TO done. Per the project mapping</span>
+        <span class="c1"># the resolve path emits `status_changed` {from,to:done} (the</span>
+        <span class="c1"># `completed` event is reserved for complete_task / a done flip via</span>
+        <span class="c1"># update_task). Fail-soft, post-persist, skip the noop path.</span>
+        <span class="c1"># (hook-bypass: line-limit)</span>
+        <span class="n">_emit_card_event</span><span class="p">(</span>
+            <span class="s2">"status_changed"</span><span class="p">,</span>
+            <span class="n">task_id</span><span class="p">,</span>
+            <span class="n">actor</span><span class="o">=</span><span class="n">who</span><span class="p">,</span>
+            <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">"from"</span><span class="p">:</span> <span class="n">prior_status</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">:</span> <span class="s2">"done"</span><span class="p">},</span>
+            <span class="n">store</span><span class="o">=</span><span class="n">tasks_path</span><span class="p">,</span>
+            <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"task_id"</span><span class="p">:</span> <span class="n">task_id</span><span class="p">,</span> <span class="s2">"actor"</span><span class="p">:</span> <span class="n">who</span><span class="p">,</span> <span class="s2">"task"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">)}</span></div>
+
+
+
+<div class="viewcode-block" id="reopen_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.reopen_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reopen_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Un-resolve a task — flip ``status=done`` back to ``blocked`` with</span>
+<span class="sd">    ``blocker=operator-decision`` (the original LOUD halo state). Used</span>
+<span class="sd">    by the board v3 Resolve→Undo loop.</span>
+
+<span class="sd">    ALSO CLEARS ``_log_meta.completed_{at,by}``. Un-completing a card that</span>
+<span class="sd">    keeps its completion stamp is not a reopen — it is a card that is open</span>
+<span class="sd">    and completed at the same time, and the stamp is the half that gets</span>
+<span class="sd">    believed: ``_django/handlers/fleet/timing.py`` and ``timeline.py``</span>
+<span class="sd">    aggregate throughput *solely* on ``completed_at``, never on ``status``.</span>
+<span class="sd">    So a stamped-but-open card is counted as delivered work forever, while</span>
+<span class="sd">    simultaneously nagging its owner as backlog.</span>
+
+<span class="sd">    (2026-07-14: found 5 such cards on the live board — one of them</span>
+<span class="sd">    ``sac-keystone``, whose status had just been corrected from a mistaken</span>
+<span class="sd">    ``done`` to ``cancelled``. The STATUS was fixed; the STAMP was not, so</span>
+<span class="sd">    the false completion survived the correction. A lie outlives its</span>
+<span class="sd">    retraction if it is written in two places and you only fix one.)</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span><span class="p">,</span> <span class="n">_task</span>  <span class="c1"># hook-bypass: line-limit</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">TaskNotFoundError</span><span class="p">,</span> <span class="n">_default_agent</span><span class="p">,</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"reopen_task: 'task_id' is required"</span><span class="p">)</span>
+    <span class="n">who</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
+    <span class="n">refuse_ineffective_store</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="s2">"reopen_task"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TaskNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"reopen_task: unknown id </span><span class="si">{</span><span class="n">task_id</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"blocked"</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"blocker"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"operator-decision"</span>
+        <span class="n">cleared</span> <span class="o">=</span> <span class="n">clear_completion_stamp</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+        <span class="c1"># An UN-completion is as much an act as a completion. Without this the</span>
+        <span class="c1"># reopen is invisible to timestamp comparison and a reconciler happily</span>
+        <span class="c1"># re-applies the done copy from the other host, undoing the reopen.</span>
+        <span class="n">touch_last_activity</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+        <span class="n">comments</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"comments"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"[REOPENED via mcp.reopen_task] flipped status='done'-&gt;blocked, "</span>
+            <span class="s2">"blocker=operator-decision restored."</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">cleared</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">+=</span> <span class="s2">" Cleared _log_meta.completed_{at,by} — the card is no longer completed."</span>  <span class="c1"># noqa: E501  # hook-bypass: line-limit</span>
+        <span class="n">comments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stamp_comment_id</span><span class="p">({</span><span class="s2">"author"</span><span class="p">:</span> <span class="n">who</span><span class="p">,</span> <span class="s2">"ts"</span><span class="p">:</span> <span class="n">now</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">}))</span>
+        <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">task_id</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"task_id"</span><span class="p">:</span> <span class="n">task_id</span><span class="p">,</span> <span class="s2">"by"</span><span class="p">:</span> <span class="n">who</span><span class="p">,</span> <span class="s2">"task"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">)}</span></div>
+
+
+
+<span class="c1"># reassign_task now lives in _store_reassign, beside the bulk reassign_all:</span>
+<span class="c1"># ownership is one responsibility and was split across two modules, with the</span>
+<span class="c1"># module named for it holding only half. Re-exported here so every existing</span>
+<span class="c1"># import path (notably _store) keeps resolving unchanged.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_reassign</span><span class="w"> </span><span class="kn">import</span> <span class="n">reassign_task</span>  <span class="c1"># noqa: E402,F401</span>
+
+<span class="c1"># delete_task / restore_task live in _store_tombstone (the Delete→Undo pair);</span>
+<span class="c1"># re-exported so every existing import path keeps resolving unchanged.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_tombstone</span><span class="w"> </span><span class="kn">import</span> <span class="n">delete_task</span><span class="p">,</span> <span class="n">restore_task</span>  <span class="c1"># noqa: E402,F401</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"complete_task"</span><span class="p">,</span>
+    <span class="s2">"delete_task"</span><span class="p">,</span>
+    <span class="s2">"reassign_task"</span><span class="p">,</span>
+    <span class="s2">"reopen_task"</span><span class="p">,</span>
+    <span class="s2">"resolve_task"</span><span class="p">,</span>
+    <span class="s2">"restore_task"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

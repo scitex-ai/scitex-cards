@@ -1,0 +1,686 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._task &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._task</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._task</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Store constants, error types, and the ``Task`` model.</span>
+
+<span class="sd">The BASE module of the ``_model`` split (see GITIGNORED/REFACTORING.md):</span>
+<span class="sd">it imports nothing else from this package, so ``_deadlines`` / ``_validate``</span>
+<span class="sd">/ ``_model`` can all import from it without a cycle. Pure move.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="c1"># Valid task statuses. ``goal`` marks a north-star objective (rendered gold);</span>
+<span class="c1"># the rest are ordinary execution states.</span>
+<span class="c1"># ``pending`` was ABOLISHED 2026-07-10 by operator directive: "pending という</span>
+<span class="c1"># タスクがある。存在してはならない状態である。" A card in ``pending`` carried NO</span>
+<span class="c1"># decision — it was the dataclass default, so 406 of 1100 cards (37%) had silently</span>
+<span class="c1"># accumulated there and rotted. Every open card must now state its disposition:</span>
+<span class="c1"># ``in_progress`` (being worked), ``blocked`` (+ a blocker naming the gate),</span>
+<span class="c1"># or ``deferred`` (can be worked, consciously not now).</span>
+<span class="n">ABOLISHED_STATUSES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"pending"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"status 'pending' was abolished 2026-07-10 — a card must carry a "</span>
+        <span class="s2">"decision. Choose: 'in_progress' if you are working it, 'blocked' "</span>
+        <span class="s2">"with a blocker naming the gate, or 'deferred' if it can wait."</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">VALID_STATUSES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>  <span class="c1"># hook-bypass: line-limit</span>
+    <span class="s2">"goal"</span><span class="p">,</span>
+    <span class="s2">"in_progress"</span><span class="p">,</span>
+    <span class="s2">"blocked"</span><span class="p">,</span>
+    <span class="s2">"done"</span><span class="p">,</span>
+    <span class="s2">"deferred"</span><span class="p">,</span>
+    <span class="s2">"failed"</span><span class="p">,</span>
+    <span class="c1"># ``cancelled`` = GitHub "closed as not planned": a TERMINAL/closed</span>
+    <span class="c1"># state distinct from ``done`` (completed successfully) and ``failed``</span>
+    <span class="c1"># (attempted, did not succeed). A cancelled card is CLOSED — it drops</span>
+    <span class="c1"># out of every open/actionable/stale/backlog view exactly like ``done``</span>
+    <span class="c1"># (see TERMINAL_STATUSES in _throughput.py, the is_overdue closed-set</span>
+    <span class="c1"># below, and _LIVENESS_NONRUNNABLE in handlers/graph.py). It does NOT</span>
+    <span class="c1"># satisfy a dependency: a cancelled upstream leaves dependents blocked,</span>
+    <span class="c1"># so RESOLVED_STATUSES in _runnable.py stays {"done", "goal"}.</span>
+    <span class="s2">"cancelled"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Valid task kinds — north-star pillars #1 (compute state) + #4 (operator</span>
+<span class="c1"># pain "where am I the blocker"). A row with ``kind: compute`` represents</span>
+<span class="c1"># an external compute job whose status is updated by an automated writer</span>
+<span class="c1"># (see tasks/proj-scitex-cards-compute-state-deps/README.md). A row with</span>
+<span class="c1"># ``kind: decision`` represents an operator/agent decision that other tasks</span>
+<span class="c1"># can ``depends_on`` — when the decision-node's status flips to ``done``</span>
+<span class="c1"># (the decision is made) the dependents auto-unblock via the existing dep-</span>
+<span class="c1"># graph wire (no new machinery; the per-task adr.md is its body, 1:1).</span>
+<span class="c1"># Other tasks use ``kind: task`` (the default, can be omitted). Extensible</span>
+<span class="c1"># to ``"ci"`` etc. when task #15 wires GH-Actions rows.</span>
+<span class="c1">#</span>
+<span class="c1"># Closed validated set — fail-loud on unknown values per ADR-0002</span>
+<span class="c1"># (a2a `2c7a431d`) and ADR-0003 (this PR; extending to "decision").</span>
+<span class="n">VALID_KINDS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"task"</span><span class="p">,</span>
+    <span class="s2">"compute"</span><span class="p">,</span>
+    <span class="s2">"decision"</span><span class="p">,</span>
+    <span class="c1"># ``status`` — a non-actionable status-tracking card (e.g. the q-*</span>
+    <span class="c1"># quality-CI status rows, one per fleet package). Carries one-liner</span>
+    <span class="c1"># status notes (audit-debt counts, green flags) rather than a real</span>
+    <span class="c1"># Card body. Per board card ``scitex-cards-relocate-q-status-tracking``</span>
+    <span class="c1"># + lead a2a ``60a1a93d`` (operator direction): proceeding with</span>
+    <span class="c1"># option (b) — keep the rows on the board but mark them with this</span>
+    <span class="c1"># axis so the board's filter UI (separate frontend PR) can hide them</span>
+    <span class="c1"># from the actionable default lens. ORTHOGONAL to ``blocker`` /</span>
+    <span class="c1"># ``status`` (the row-status enum); the validator does NOT cross-imply</span>
+    <span class="c1"># any compute-field constraints — ``kind: status`` is just a flag.</span>
+    <span class="s2">"status"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="c1"># Valid `blocker` values — operator TG 9522 + 9524, lead a2a</span>
+<span class="c1"># `4691b114` / `c839c59b` / `2bd37bd2` / `554435df`. The operator's exact</span>
+<span class="c1"># pain: "I cannot tell what is waiting on ME." A blocked task can be stuck</span>
+<span class="c1"># on different things; each gets a different signal on the board.</span>
+<span class="c1">#</span>
+<span class="c1"># Operator's enumeration (verbatim, TG 9524):</span>
+<span class="c1">#   compute            (計算リソース)      — waiting on a kind=compute row to finish</span>
+<span class="c1">#   dep                (依存)              — waiting on another task (explicit form of the implicit  # noqa: E501</span>
+<span class="c1">#                                            dep-edge case; useful when the dep is the *concept*  # noqa: E501</span>
+<span class="c1">#                                            even if no edge id is known yet)</span>
+<span class="c1">#   operator-decision  (ユーザー判断)      — waiting on the operator to decide; this is the LOUD  # noqa: E501</span>
+<span class="c1">#                                            variant the operator opens the UI to find. Usually  # noqa: E501</span>
+<span class="c1">#                                            paired with kind=decision rows but the enums are  # noqa: E501</span>
+<span class="c1">#                                            ORTHOGONAL (a kind=task can also be blocker=  # noqa: E501</span>
+<span class="c1">#                                            operator-decision if it's waiting on a decision that  # noqa: E501</span>
+<span class="c1">#                                            hasn't been promoted to its own kind=decision node  # noqa: E501</span>
+<span class="c1">#                                            yet).</span>
+<span class="c1">#   agent-wait         (他エージェント待ち) — waiting on a specific agent action (e.g. "lead to  # noqa: E501</span>
+<span class="c1">#                                            write the ADR-0007 entry"). Distinct from `dep`  # noqa: E501</span>
+<span class="c1">#                                            because the blocker is a *human/agent action*, not  # noqa: E501</span>
+<span class="c1">#                                            a graph-edge dep.</span>
+<span class="c1">#</span>
+<span class="c1"># Closed validated set per ADR-0004 (this PR) — same fail-loud pattern as</span>
+<span class="c1"># VALID_KINDS / VALID_STATUSES: an unknown value raises with the bad value</span>
+<span class="c1"># and the valid set in the error message. Extensible by editing this tuple</span>
+<span class="c1"># — closed-in-the-typo sense, open-in-the-variant sense.</span>
+<span class="c1">#</span>
+<span class="c1"># Allowed ONLY when `status == "blocked"`: setting a `blocker` on a non-</span>
+<span class="c1"># blocked row is a config error (the row isn't blocked, so naming a blocker</span>
+<span class="c1"># is meaningless). Validator raises with "set status: blocked or remove the</span>
+<span class="c1"># blocker field" — same shape as the compute-fields-only-on-kind=compute</span>
+<span class="c1"># rule from ADR-0002.</span>
+<span class="n">VALID_BLOCKERS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"compute"</span><span class="p">,</span>
+    <span class="c1"># ``"dependency"`` is the canonical spelling per operator co-design</span>
+    <span class="c1"># (TG 9667, lead a2a `6d9b6073`). ``"dep"`` is the legacy alias from</span>
+    <span class="c1"># ADR-0004's first cut; the validator accepts BOTH during a</span>
+    <span class="c1"># deprecation window and normalizes on write (`_normalize_blocker`).</span>
+    <span class="c1"># Once existing stores are swept, ``"dep"`` drops out.</span>
+    <span class="s2">"dependency"</span><span class="p">,</span>
+    <span class="s2">"dep"</span><span class="p">,</span>
+    <span class="s2">"operator-decision"</span><span class="p">,</span>
+    <span class="s2">"agent-wait"</span><span class="p">,</span>
+    <span class="c1"># ``"none"`` is the explicit "no specific blocker named" value</span>
+    <span class="c1"># (vs the soft-degrade case where the field is absent on a blocked</span>
+    <span class="c1"># row). Lets the operator set blocker:none in a Resolve flow to</span>
+    <span class="c1"># mean "I looked, no blocker" — distinct from "we haven't named</span>
+    <span class="c1"># one yet." Operator co-design TG 9667.</span>
+    <span class="s2">"none"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="c1"># Canonical → legacy alias normalization for the blocker enum.</span>
+<span class="c1"># Used by Task.from_dict to flip incoming ``"dep"`` → ``"dependency"``</span>
+<span class="c1"># on read, so the in-memory dataclass always carries the canonical</span>
+<span class="c1"># spelling. The validator still accepts both spellings (deprecation</span>
+<span class="c1"># window); only the dataclass normalizes.</span>
+<span class="n">_BLOCKER_ALIASES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"dep"</span><span class="p">:</span> <span class="s2">"dependency"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="TaskValidationError">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TaskValidationError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raised when a task store fails structural validation."""</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StaleStoreError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The store changed between your read and your write — reload and retry.</span>
+
+<span class="sd">    Raised by :func:`save_tasks` when the caller passed</span>
+<span class="sd">    ``expected_generation`` and the on-disk store no longer matches it.</span>
+<span class="sd">    Writing anyway would silently discard every mutation the other writer</span>
+<span class="sd">    made since your read (the 2026-07-10 bulk-migration incident: raw</span>
+<span class="sd">    ``load_tasks → mutate → save_tasks`` scripts ate two concurrent sac</span>
+<span class="sd">    writes because nothing tied the write to the read it was based on).</span>
+<span class="sd">    """</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StoreShrinkRefusedError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A doc-level write would remove rows the store already has. Refused.</span>
+
+<span class="sd">    THE THIRD BOARD WIPE (P0, 2026-07-21): the ``tasks`` table went</span>
+<span class="sd">    2170 -&gt; 18 because a full-suite pytest run's ambient environment</span>
+<span class="sd">    happened to name the LIVE store, and a stale/replacement document</span>
+<span class="sd">    missing almost every row was persisted straight over it. The</span>
+<span class="sd">    snapshot rail already refused to SNAPSHOT a collapsed count</span>
+<span class="sd">    (2026-07-19, ``_cli/_db.py``'s ``_SHRINK_REFUSAL_RATIO`` guard) —</span>
+<span class="sd">    this is that guard's sibling on the LIVE WRITE path, which no</span>
+<span class="sd">    earlier incident had covered.</span>
+
+<span class="sd">    Operator ruling — 一度書いたものは消えない, "a written card never</span>
+<span class="sd">    disappears" — sets the bar at ANY row disappearing, not a ratio: a</span>
+<span class="sd">    doc-level write is refused the moment it is missing even ONE id the</span>
+<span class="sd">    store currently has (and that id is not named in the write's</span>
+<span class="sd">    ``deleted_ids``, the one legitimate single-card removal path — see</span>
+<span class="sd">    :func:`_is_tombstoned` for why a normal ``delete_task`` no longer</span>
+<span class="sd">    even uses that path). There is no small-store exemption, because</span>
+<span class="sd">    there is nothing to be generous about: growing a store from zero</span>
+<span class="sd">    never removes anything, so the check never fires on it.</span>
+
+<span class="sd">    Remedy: if the shrink is genuinely intentional (a deliberate bulk</span>
+<span class="sd">    archive or migration, never an ordinary card write), re-run the</span>
+<span class="sd">    call with ``allow_shrink=True``.</span>
+<span class="sd">    """</span>
+
+
+<span class="c1">#: ``_log_meta`` key marking a row as TOMBSTONED — removed via</span>
+<span class="c1">#: :func:`scitex_cards._store_lifecycle.delete_task`, never a physical</span>
+<span class="c1">#: SQL ``DELETE``. See :func:`_is_tombstoned`.</span>
+<span class="n">TOMBSTONE_KEY</span> <span class="o">=</span> <span class="s2">"deleted_at"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_tombstoned</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""True if ``task`` was removed via :func:`delete_task`'s tombstone.</span>
+
+<span class="sd">    2026-07-21 P0 (third board wipe) replaced physical delete with an</span>
+<span class="sd">    in-place mark, per operator ruling 一度書いたものは消えない ("a</span>
+<span class="sd">    written card never disappears"): the row survives forever, its</span>
+<span class="sd">    ``status`` flips to ``cancelled``, and ``_log_meta.deleted_at``</span>
+<span class="sd">    records when. Presence of ``deleted_at`` — not merely</span>
+<span class="sd">    ``status == "cancelled"`` — is the marker: a card can be</span>
+<span class="sd">    legitimately cancelled by a human/agent without ever being deleted,</span>
+<span class="sd">    and conflating the two would hide real cancelled work from the</span>
+<span class="sd">    board.</span>
+<span class="sd">    """</span>
+    <span class="n">log_meta</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_log_meta"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">log_meta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="n">log_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">TOMBSTONE_KEY</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""First NON-tombstoned task with id == ``task_id``, else ``None``.</span>
+
+<span class="sd">    THE shared "does this id exist" lookup for every ordinary write verb</span>
+<span class="sd">    (complete / resolve / reopen / reassign / rescore / comment / update</span>
+<span class="sd">    / delete / set_edge / set_collaborator / set_subscriber) operating</span>
+<span class="sd">    on the raw read-modify-write ``tasks`` list. A tombstoned row is</span>
+<span class="sd">    retained on disk forever (see :func:`_is_tombstoned`) but must</span>
+<span class="sd">    behave as ABSENT to all of them — mutating a deleted card would</span>
+<span class="sd">    silently resurrect it. ``restore_task`` is the ONE verb whose job is</span>
+<span class="sd">    exactly that resurrection, so it does its own raw (tombstone-</span>
+<span class="sd">    INCLUSIVE) scan instead of calling this helper.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">task_id</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">t</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Task dataclass — SINGLE schema source (ADR-0007, quality-hygiene PR)</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1">#</span>
+<span class="c1"># The dataclass IS the canonical schema. It feeds:</span>
+<span class="c1">#   - the validator (`_validate_tasks`)</span>
+<span class="c1">#   - the board UI render contract (ADR-0006 — every card field maps to one</span>
+<span class="c1">#     dataclass attribute)</span>
+<span class="c1">#   - the Gitea field-map (HANDOFF.md — every dataclass field maps to a</span>
+<span class="c1">#     Gitea-issue field via label / milestone / assignee / body)</span>
+<span class="c1">#   - the future README-frontmatter pivot (HANDOFF.md SSoT-layout)</span>
+<span class="c1">#</span>
+<span class="c1"># Heuristic pinned in HANDOFF.md: ANY schema evolution touches the dataclass</span>
+<span class="c1"># FIRST; validator + adapters follow mechanically. Two-sources-of-truth is</span>
+<span class="c1"># what this dataclass is collapsing.</span>
+<span class="c1">#</span>
+<span class="c1"># Back-compat: existing dict-style consumers (handlers/graph.py, _store.py,</span>
+<span class="c1"># the MCP layer) keep working — `Task.from_dict()` reads any historical</span>
+<span class="c1"># task shape, `Task.to_dict()` round-trips to a dict the existing writers</span>
+<span class="c1"># can consume. The migration to attribute-style access is incremental per</span>
+<span class="c1"># the operator's "no big-bang" rule.</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>  <span class="c1"># noqa: E402</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">fields</span> <span class="k">as</span> <span class="n">_dc_fields</span>  <span class="c1"># noqa: E402</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Task</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Canonical task shape — the single schema source for scitex-cards.</span>
+
+<span class="sd">    Field layout follows the operator's co-design (TG 9667, lead a2a</span>
+<span class="sd">    `6d9b6073`): the operator's named fields come first</span>
+<span class="sd">    (`id` / `title` / `task` / `project` / `host` / `created_at` /</span>
+<span class="sd">    `goal`), then the UI-driving + workflow fields (`status` / `agent` /</span>
+<span class="sd">    `last_activity` / `blocker` / `pr_url` / `issue_url`), then the</span>
+<span class="sd">    graph-wiring fields preserved from pre-PR-#52 (`depends_on` / `blocks`</span>
+<span class="sd">    / `parent` / `priority` / `note` / `comments`), then the kind</span>
+<span class="sd">    discriminator + compute metadata (ADR-0002 / 0003), then the legacy</span>
+<span class="sd">    shared-fleet additive fields (`scope` / `assignee` / `_log_meta`).</span>
+
+<span class="sd">    Construction: prefer :meth:`Task.from_dict` for loading from a YAML</span>
+<span class="sd">    row — it handles legacy spellings (e.g. `blocker: "dep"` → canonical</span>
+<span class="sd">    `"dependency"`), missing fields (filled with the dataclass default),</span>
+<span class="sd">    and ignores unknown keys defensively (so a forward-compat YAML with</span>
+<span class="sd">    a future field doesn't crash an older loader).</span>
+
+<span class="sd">    Persistence: :meth:`to_dict` round-trips to the dict shape the</span>
+<span class="sd">    ruamel writer in :func:`save_tasks` expects. Fields with default</span>
+<span class="sd">    values (None / empty list / empty dict) are OMITTED from the dict</span>
+<span class="sd">    so the YAML stays compact. Required fields (id, title) are always</span>
+<span class="sd">    emitted.</span>
+
+<span class="sd">    See ADR-0007 in ``docs/adr/`` for the rationale + the migration</span>
+<span class="sd">    plan from the legacy dict-style API.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># --- operator's core fields (TG 9667) ----------------------------------</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># `task` is the operator's "1-line current task" — the BIG text on the</span>
+    <span class="c1"># board card. Distinct from `title` (which is the short scannable label)</span>
+    <span class="c1"># and from `note` (which is free-form markdown detail). Optional during</span>
+    <span class="c1"># the deprecation window so legacy rows that only carry `title` keep</span>
+    <span class="c1"># loading; the FE falls back `task or title` when rendering the BIG</span>
+    <span class="c1"># text. Once dogfooded, agents start populating `task` and the FE prefers</span>
+    <span class="c1"># it.</span>
+    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># directory / repo basename</span>
+    <span class="c1"># `repo` = the git repository slug the card's work lands in (e.g.</span>
+    <span class="c1"># ``scitex-cards``). Used by add_task / list_tasks and historically rode</span>
+    <span class="c1"># ``**extras`` without a dataclass field — a confirmed latent bug: a row</span>
+    <span class="c1"># carrying ``repo`` survived on disk but never round-tripped through the</span>
+    <span class="c1"># Task dataclass (from_dict dropped it as an unknown key). Promoted to a</span>
+    <span class="c1"># first-class OPTIONAL field in the store migration S0 (RFC #348 Q4);</span>
+    <span class="c1"># pure-additive, defaults None so to_dict omits it when unset.</span>
+    <span class="n">repo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># where the work happens (operator co-design TG 9667)</span>
+    <span class="n">created_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># ISO-8601 UTC; emit at insert</span>
+    <span class="n">goal</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># WHY (parent-goal text); rendered as 🎯 line on card</span>
+
+    <span class="c1"># --- deadline / scheduled (P4, lead approved 2026-06-12) --------------</span>
+    <span class="c1"># Both ISO-8601 (date "2026-06-15" or datetime "2026-06-15T18:00+09:00").</span>
+    <span class="c1"># `deadline` = when the task MUST be done; `scheduled` = when work</span>
+    <span class="c1"># should START. Mirrors org-mode DEADLINE: / SCHEDULED: lines and</span>
+    <span class="c1"># Gitea's `due_date`. Validator rejects empty strings and rejects</span>
+    <span class="c1"># `deadline &lt; scheduled` (deadline cannot precede start). FE prefers</span>
+    <span class="c1"># the field over the existing title-parsed date when both are</span>
+    <span class="c1"># present; absent field → fall back to title parse (back-compat).</span>
+    <span class="c1"># See ADR-0007 follow-up + the P4 design a2a.</span>
+    <span class="c1">#</span>
+    <span class="c1"># A DEADLINE IS A VIEW, NEVER A NOTIFIER. It drives the `overdue`</span>
+    <span class="c1"># filter (:func:`is_overdue`), the board date-pill / sort, and the</span>
+    <span class="c1"># org export — and NOTHING else. No sweep, digest or nudge reads</span>
+    <span class="c1"># `deadline` / `deadlines`: the delivery surface (`_reminders`,</span>
+    <span class="c1"># `_stale_active`, `_backlog_triage`, `_delivery/*`) keys ONLY on</span>
+    <span class="c1"># `last_activity` (falling back to `created_at`). A deadline</span>
+    <span class="c1"># arriving — recurring or not — fires nothing. And a RECURRING</span>
+    <span class="c1"># deadline never even goes overdue (the repeater rolls the next</span>
+    <span class="c1"># occurrence into the future), so it reaches NEITHER rail. To BE</span>
+    <span class="c1"># nudged, keep the card open and owned: the stale-active sweep</span>
+    <span class="c1"># nudges the owner of any in_progress/blocked card untouched past</span>
+    <span class="c1"># its threshold, and the backlog sweep does the same for untouched</span>
+    <span class="c1"># `deferred` cards.</span>
+    <span class="c1"># (hook-bypass: line-limit — board_v3.html refactor still queued.)</span>
+    <span class="n">deadline</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">scheduled</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># P4 PR3 (lead-approved 2026-06-12) — multiple deadlines. When set,</span>
+    <span class="c1"># `deadline` must be UNSET (mutual exclusion); the loader computes a</span>
+    <span class="c1"># synthetic `deadline = &lt;min next-occurrence&gt;` so the existing FE</span>
+    <span class="c1"># date-pill / sort / overdue paths keep working canonically. Each</span>
+    <span class="c1"># entry follows the same wire shape as `deadline`: ISO-8601 with an</span>
+    <span class="c1"># optional " +Nu" / " ++Nu" org repeater suffix. Empty list rejected</span>
+    <span class="c1"># (use the absent form). See `_parse_deadline_or_raise` for the</span>
+    <span class="c1"># accepted forms.</span>
+    <span class="n">deadlines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1"># --- lead-added: drives UI color + blocker views (TG 9667) -------------</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"deferred"</span>  <span class="c1"># current canonical = VALID_STATUSES (7-value);</span>
+    <span class="c1"># the operator's 4-value enum (working/waiting/done/blocked)</span>
+    <span class="c1"># is mapped IN THE FE renderer for now, not in the</span>
+    <span class="c1"># schema. See ADR-0007 Consequences for the</span>
+    <span class="c1"># deferred 7→4 schema migration.</span>
+    <span class="n">agent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># owning agent (distinct from `assignee` legacy field)</span>
+    <span class="c1"># `group` is the logical CLUSTER OF AGENTS this task belongs to —</span>
+    <span class="c1"># the parallelism-engine dispatcher (TRACK 1, lead a2a `74db4f2d`,</span>
+    <span class="c1"># 2026-06-14) uses it to ask "what's runnable now in group &lt;G&gt;"</span>
+    <span class="c1"># so the operator's "independent (dep-free) tasks run concurrently</span>
+    <span class="c1"># across groups" model works. Free-form non-empty string when</span>
+    <span class="c1"># present; absent = ungrouped. Distinct concept from `_groups.py`'s</span>
+    <span class="c1"># project-cluster `Group` dataclass (that's a VIEWER aggregation</span>
+    <span class="c1"># for the board's column collapser; this is a DISPATCH concept on</span>
+    <span class="c1"># the task itself).</span>
+    <span class="n">group</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">last_activity</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="kc">None</span>  <span class="c1"># ISO-8601 UTC; recency drives green/amber/red coloring</span>
+    <span class="p">)</span>
+    <span class="n">blocker</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="kc">None</span>  <span class="c1"># one of VALID_BLOCKERS or absent; only on status=blocked</span>
+    <span class="p">)</span>
+    <span class="n">pr_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># optional GH/Gitea PR link</span>
+    <span class="n">issue_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># optional GH/Gitea issue link</span>
+
+    <span class="c1"># --- graph wiring (preserved from pre-#52) -----------------------------</span>
+    <span class="n">depends_on</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">parent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">comments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+
+    <span class="c1"># --- roles &amp; notification (P1, ADR-0009) -------------------------------</span>
+    <span class="c1"># `collaborators` = agents/humans involved beyond the single `agent`</span>
+    <span class="c1"># (assignee); `subscribers` = the notify list (default = creator +</span>
+    <span class="c1"># collaborators, always unsubscribable). PERSISTENT fields: previously</span>
+    <span class="c1"># collaborators were recomputed from comment authors at event-time and</span>
+    <span class="c1"># subscribers did not exist. Absent / None → empty list (back-compat).</span>
+    <span class="n">collaborators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">subscribers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="c1"># `created_by` = the USER (agent or human; user.kind=agent) who created</span>
+    <span class="c1"># the card, captured at insert by add_task from the same author chain</span>
+    <span class="c1"># comment authorship resolves ($SCITEX_CARDS_AGENT_ID → $USER → "unknown").</span>
+    <span class="c1"># Back-compat: ABSENT on legacy rows — readers fall back to the earliest</span>
+    <span class="c1"># comment author, else "—". Optional non-empty string when present.</span>
+    <span class="c1"># (hook-bypass: line-limit — _model.py split still queued.)</span>
+    <span class="n">created_by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1"># --- kind discriminator + compute metadata (ADR-0002 / 0003) -----------</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># one of VALID_KINDS or absent (defaults to "task")</span>
+    <span class="n">job_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">command</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">started_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">finished_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1"># --- standing / parked cards (raised by scitex-writer 2026-07-13) ------</span>
+    <span class="c1"># `parked` = WHY this card is deliberately standing, in free text. Its</span>
+    <span class="c1"># PRESENCE (non-empty) exempts the card from the backlog nudge and from</span>
+    <span class="c1"># auto-expiry. Its ABSENCE means an untouched deferred card is exactly what</span>
+    <span class="c1"># the sweep takes it for: abandoned.</span>
+    <span class="c1">#</span>
+    <span class="c1"># It is a REASON, never a boolean, and that IS the design. The backlog sweep</span>
+    <span class="c1"># fires on `deferred` + untouched, a predicate that cannot separate a card</span>
+    <span class="c1"># nobody got to from a north-star umbrella whose real work lives in its</span>
+    <span class="c1"># children. For the umbrella the nudge is unanswerable BY CONSTRUCTION —</span>
+    <span class="c1"># there is nothing to start and no gate to clear, so "untouched" is its</span>
+    <span class="c1"># steady state. Both escapes available before this field were lies: flip it</span>
+    <span class="c1"># to `in_progress` (an umbrella is not work in flight), or leave periodic</span>
+    <span class="c1"># no-op comments purely to bump `last_activity` (gaming the sweep, and it</span>
+    <span class="c1"># buries the real history under noise).</span>
+    <span class="c1">#</span>
+    <span class="c1"># A bare boolean would have been a MUTE BUTTON, and a mute button is how an</span>
+    <span class="c1"># alarm dies: everything gets muted, and then the sweep stops catching the</span>
+    <span class="c1"># abandoned cards it exists for. Requiring the reason makes a card PAY for</span>
+    <span class="c1"># its exemption by saying why, in writing, where the next reader sees it.</span>
+    <span class="c1"># Whitespace-only is NOT a park (see :func:`_backlog_triage.park_reason`):</span>
+    <span class="c1"># a park with no stated reason is precisely the abandonment the sweep should</span>
+    <span class="c1"># still catch.</span>
+    <span class="c1">#</span>
+    <span class="c1"># Parking hides a card from the NUDGE, never from the BOARD. `list_tasks`</span>
+    <span class="c1"># and every view are untouched, so this cannot silently remove work from the</span>
+    <span class="c1"># view someone relies on.</span>
+    <span class="n">parked</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1"># --- legacy shared-fleet additive fields (Phase-1 SSoT) ---------------</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">assignee</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="kc">None</span>  <span class="c1"># legacy; `agent` is the operator-co-designed replacement</span>
+    <span class="p">)</span>
+    <span class="n">_log_meta</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># opaque writer-side event stamps</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Task"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Construct from a stored task dict.</span>
+
+<span class="sd">        - Unknown keys are silently dropped (forward-compat).</span>
+<span class="sd">        - Missing keys fill with the dataclass default.</span>
+<span class="sd">        - Legacy blocker spellings (e.g. ``"dep"``) normalize to canonical</span>
+<span class="sd">          (``"dependency"``) — see ``_BLOCKER_ALIASES``.</span>
+
+<span class="sd">        Does NOT raise on schema violations — that's :func:`_validate_tasks`'s</span>
+<span class="sd">        job. Defensive construction so legacy / forward / partial rows can</span>
+<span class="sd">        always be read; validation is a separate check.</span>
+<span class="sd">        """</span>
+        <span class="n">valid_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">_dc_fields</span><span class="p">(</span><span class="bp">cls</span><span class="p">)}</span>
+        <span class="c1"># `comments` default needs the list factory so legacy missing-comments</span>
+        <span class="c1"># rows construct cleanly (None would break list-of-mapping invariants</span>
+        <span class="c1"># downstream).</span>
+        <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_names</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s2">"blocker"</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="n">_BLOCKER_ALIASES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+        <span class="c1"># comments / depends_on / blocks / collaborators / subscribers:</span>
+        <span class="c1"># replace None with the empty default so downstream code can iterate</span>
+        <span class="c1"># without isinstance(.., None) checks.</span>
+        <span class="k">for</span> <span class="n">list_field</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">"comments"</span><span class="p">,</span>
+            <span class="s2">"depends_on"</span><span class="p">,</span>
+            <span class="s2">"blocks"</span><span class="p">,</span>
+            <span class="s2">"collaborators"</span><span class="p">,</span>
+            <span class="s2">"subscribers"</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">list_field</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">list_field</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Round-trip to a plain dict suitable for the ruamel writer.</span>
+
+<span class="sd">        Fields with default values (None / empty list / empty dict) are</span>
+<span class="sd">        OMITTED so the YAML stays compact. The validator-REQUIRED fields</span>
+<span class="sd">        (`id`, `title`, `status`) always emit — including when `status`</span>
+<span class="sd">        equals the `"deferred"` default — because a row missing `status`</span>
+<span class="sd">        would fail `_validate_tasks` on the next load. Required fields</span>
+<span class="sd">        survive the to_dict-then-from_dict round-trip even at defaults.</span>
+<span class="sd">        """</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">_dc_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="c1"># Always-emit: validator-required fields.</span>
+            <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">):</span>
+                <span class="n">result</span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+                <span class="k">continue</span>
+            <span class="c1"># Default-equal values are omitted (keeps YAML compact).</span>
+            <span class="n">default</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">default</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">f</span><span class="o">.</span><span class="n">default_factory</span> <span class="k">else</span> <span class="n">f</span><span class="o">.</span><span class="n">default_factory</span><span class="p">()</span>
+            <span class="p">)</span>  <span class="c1"># type: ignore[misc]</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">==</span> <span class="n">default</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="c1"># Empty containers: omit so the YAML stays compact.</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">dict</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">value</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
