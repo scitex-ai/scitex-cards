@@ -2,8 +2,11 @@
 
 ## [Unreleased]
 
+## [0.57.1] - 2026-12-31
+
 ### Fixed
 
+- Python 3.10 can read the package version when running from a source checkout.
 - Creating a workspace works through a connection pooler in transaction mode
   (PgBouncer). The lock that lets one program at a time create a workspace could
   stay behind in the pool, so that the next one waited for ever, or it was lost
