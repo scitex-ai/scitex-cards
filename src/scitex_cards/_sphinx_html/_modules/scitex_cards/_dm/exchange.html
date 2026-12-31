@@ -1,0 +1,616 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._dm.exchange &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._dm.exchange</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._dm.exchange</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""DM exchange status through the canonical ``scitex_dev.status`` primitive.</span>
+
+<span class="sd">The DM row and the exchange row answer different questions. ``dm_messages``</span>
+<span class="sd">proves that the content is durable; ``status_exchanges`` says whether the</span>
+<span class="sd">accepted delivery exchange ever reached a later, final observation. The</span>
+<span class="sd">immediate status is HTTP 202: accepted and persisted, not displayed or</span>
+<span class="sd">acknowledged.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_dev.status</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">LEDGER_TABLE</span><span class="p">,</span>
+    <span class="n">StatusCode</span><span class="p">,</span>
+    <span class="n">ledger_record</span><span class="p">,</span>
+    <span class="n">new_exchange_id</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scitex_dev.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">NEW_RECORD</span><span class="p">,</span> <span class="n">Store</span><span class="p">,</span> <span class="n">plugin_for</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._exchange_status</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">accepted_status</span><span class="p">,</span>
+    <span class="n">failure_status</span><span class="p">,</span>
+    <span class="n">persisted_without_exchange_status</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"DmExchangeError"</span><span class="p">,</span>
+    <span class="s2">"accepted_status"</span><span class="p">,</span>
+    <span class="s2">"failure_status"</span><span class="p">,</span>
+    <span class="s2">"get_exchange"</span><span class="p">,</span>
+    <span class="s2">"new_exchange"</span><span class="p">,</span>
+    <span class="s2">"new_client_request_id"</span><span class="p">,</span>
+    <span class="s2">"open_exchange_store"</span><span class="p">,</span>
+    <span class="s2">"persist_dm"</span><span class="p">,</span>
+    <span class="s2">"persisted_without_exchange_status"</span><span class="p">,</span>
+    <span class="s2">"record_exchange"</span><span class="p">,</span>
+    <span class="s2">"rotate_failed_notification_exchange"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="DmExchangeError">
+<a class="viewcode-back" href="../../../api/scitex_cards.html#scitex_cards.DmExchangeError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DmExchangeError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A DM exchange failed, retaining its safe canonical wire facts."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exchange_id</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">message_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exchange_id</span> <span class="o">=</span> <span class="n">exchange_id</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">status</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">message_id</span> <span class="o">=</span> <span class="n">message_id</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">new_client_request_id</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mint the caller-owned retry identity, distinct from responder xch_."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"req_</span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">new_exchange</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Mint the exchange id and its immutable opening timestamp."""</span>
+    <span class="k">return</span> <span class="n">new_exchange_id</span><span class="p">(),</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">open_exchange_store</span><span class="p">(</span><span class="n">sender</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ledger_store</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Store</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Open the canonical ledger; only explicit trusted credentials may overlay it.</span>
+
+<span class="sd">    ``ledger_store`` is independent from a DM/notification data ``store``.</span>
+<span class="sd">    Ordinary library/CLI callers keep canonical resolution unchanged.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._store_target</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_plugin_target</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._exchange_target</span><span class="w"> </span><span class="kn">import</span> <span class="n">credential_target</span>
+
+    <span class="n">plugin</span> <span class="o">=</span> <span class="n">plugin_for</span><span class="p">(</span><span class="n">LEDGER_TABLE</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Store</span><span class="p">(</span>
+        <span class="n">credential_target</span><span class="p">(</span><span class="n">resolve_plugin_target</span><span class="p">(</span><span class="n">plugin</span><span class="p">),</span> <span class="n">ledger_store</span><span class="p">),</span>
+        <span class="n">plugin</span><span class="o">.</span><span class="n">schema</span><span class="p">,</span>
+        <span class="n">node</span><span class="o">=</span><span class="n">socket</span><span class="o">.</span><span class="n">gethostname</span><span class="p">(),</span>
+        <span class="n">writer_policy</span><span class="o">=</span><span class="n">plugin</span><span class="o">.</span><span class="n">writer_policy</span><span class="p">,</span>
+        <span class="n">actor</span><span class="o">=</span><span class="n">sender</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">record_exchange</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">Store</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">exchange_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">opened_at</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">recipient</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">status</span><span class="p">:</span> <span class="n">StatusCode</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Append the exchange's first status to scitex-dev's shared ledger."""</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">ledger_record</span><span class="p">(</span>
+        <span class="n">exchange_id</span><span class="o">=</span><span class="n">exchange_id</span><span class="p">,</span>
+        <span class="n">initiator</span><span class="o">=</span><span class="n">sender</span><span class="p">,</span>
+        <span class="n">responder</span><span class="o">=</span><span class="n">recipient</span><span class="p">,</span>
+        <span class="n">operation</span><span class="o">=</span><span class="s2">"cards.dm.delivery"</span><span class="p">,</span>
+        <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+        <span class="n">opened_at</span><span class="o">=</span><span class="n">opened_at</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">expected_revision</span><span class="o">=</span><span class="n">NEW_RECORD</span><span class="p">,</span> <span class="n">owner</span><span class="o">=</span><span class="n">recipient</span><span class="p">,</span> <span class="n">actor</span><span class="o">=</span><span class="n">sender</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rotate_failed_notification_exchange</span><span class="p">(</span>
+    <span class="n">notification</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">recipient</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">store</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">ledger_store</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Atomically replace one terminal-failed notification exchange.</span>
+
+<span class="sd">    The notification row and the status ledger deliberately live in the same</span>
+<span class="sd">    canonical PostgreSQL database.  Locking the notification and appending the</span>
+<span class="sd">    successor exchange through ``Store`` in one transaction makes concurrent</span>
+<span class="sd">    pollers converge on one new id.  The failed predecessor remains immutable</span>
+<span class="sd">    in the ledger as audit evidence.  Non-final (including HTTP 102) and final</span>
+<span class="sd">    successful exchanges are returned unchanged.</span>
+<span class="sd">    """</span>
+    <span class="n">exchange_id</span> <span class="o">=</span> <span class="n">notification</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"exchange_id"</span><span class="p">)</span>
+    <span class="n">notification_id</span> <span class="o">=</span> <span class="n">notification</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+    <span class="n">sender</span> <span class="o">=</span> <span class="n">notification</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"actor"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">notification_id</span><span class="p">,</span> <span class="n">sender</span><span class="p">,</span> <span class="n">recipient</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">notification</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">psycopg</span><span class="w"> </span><span class="kn">import</span> <span class="n">sql</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._inbox_confirm</span><span class="w"> </span><span class="kn">import</span> <span class="n">recipient_keys</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._inbox_postgres</span><span class="w"> </span><span class="kn">import</span> <span class="n">_connect</span> <span class="k">as</span> <span class="n">connect_inbox</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._inbox_postgres</span><span class="w"> </span><span class="kn">import</span> <span class="n">_row_by_name</span>
+
+    <span class="k">with</span> <span class="n">connect_inbox</span><span class="p">(</span><span class="n">store</span><span class="p">)</span> <span class="k">as</span> <span class="n">inbox_connection</span><span class="p">:</span>
+        <span class="n">inbox_location_row</span> <span class="o">=</span> <span class="n">inbox_connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+            <span class="s2">"SELECT current_database() AS database, current_schema() AS schema"</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+        <span class="n">inbox_location</span> <span class="o">=</span> <span class="n">_row_by_name</span><span class="p">(</span>
+            <span class="n">inbox_location_row</span><span class="p">,</span>
+            <span class="p">(</span><span class="s2">"database"</span><span class="p">,</span> <span class="s2">"schema"</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">inbox_database</span> <span class="o">=</span> <span class="n">inbox_location</span><span class="p">[</span><span class="s2">"database"</span><span class="p">]</span>
+        <span class="n">inbox_schema</span> <span class="o">=</span> <span class="n">inbox_location</span><span class="p">[</span><span class="s2">"schema"</span><span class="p">]</span>
+    <span class="k">with</span> <span class="n">open_exchange_store</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">ledger_store</span><span class="o">=</span><span class="n">ledger_store</span><span class="p">)</span> <span class="k">as</span> <span class="n">ledger</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">ledger</span><span class="o">.</span><span class="n">batch</span><span class="p">():</span>
+            <span class="c1"># Cross-record atomicity is intentional here: Store owns the</span>
+            <span class="c1"># canonical transaction, while Cards owns the notification row.</span>
+            <span class="c1"># There is no second connection and therefore no crash window</span>
+            <span class="c1"># between publishing the successor and pointing delivery at it.</span>
+            <span class="n">connection</span> <span class="o">=</span> <span class="n">ledger</span><span class="o">.</span><span class="n">_connection</span>
+            <span class="n">ledger_database</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+                <span class="s2">"SELECT current_database() AS database"</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="s2">"database"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">ledger_database</span> <span class="o">!=</span> <span class="n">inbox_database</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">"Cards notifications and the canonical status ledger are in "</span>
+                    <span class="s2">"different PostgreSQL databases; refusing a non-atomic exchange "</span>
+                    <span class="s2">"rotation. Point SCITEX_STORE_DSN at the "</span>
+                    <span class="s2">"same database, then retry the unconfirmed notification."</span>
+                <span class="p">)</span>
+            <span class="n">notification_table</span> <span class="o">=</span> <span class="n">sql</span><span class="o">.</span><span class="n">Identifier</span><span class="p">(</span><span class="n">inbox_schema</span><span class="p">,</span> <span class="s2">"notifications"</span><span class="p">)</span>
+            <span class="n">locked</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+                <span class="n">sql</span><span class="o">.</span><span class="n">SQL</span><span class="p">(</span>
+                    <span class="s2">"SELECT exchange_id, record_json, recipient_id, actor "</span>
+                    <span class="s2">"FROM </span><span class="si">{}</span><span class="s2"> WHERE id = </span><span class="si">%s</span><span class="s2"> FOR UPDATE"</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">notification_table</span><span class="p">),</span>
+                <span class="p">(</span><span class="n">notification_id</span><span class="p">,),</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">locked</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">exchange_id</span><span class="p">,</span>
+                    <span class="n">failure_status</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"notification absent"</span><span class="p">),</span> <span class="n">exchange_id</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">locked</span><span class="p">[</span><span class="s2">"recipient_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">recipient</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">exchange_id</span><span class="p">,</span>
+                    <span class="n">failure_status</span><span class="p">(</span>
+                        <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"notification recipient mismatch"</span><span class="p">),</span> <span class="n">exchange_id</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">locked</span><span class="p">[</span><span class="s2">"actor"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sender</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">exchange_id</span><span class="p">,</span>
+                    <span class="n">failure_status</span><span class="p">(</span>
+                        <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"notification sender mismatch"</span><span class="p">),</span> <span class="n">exchange_id</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="n">current_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">locked</span><span class="p">[</span><span class="s2">"exchange_id"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">ledger</span><span class="o">.</span><span class="n">get</span><span class="p">({</span><span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">current_id</span><span class="p">})</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">current_id</span> <span class="ow">or</span> <span class="n">exchange_id</span><span class="p">,</span>
+                    <span class="n">persisted_without_exchange_status</span><span class="p">(</span>
+                        <span class="n">current_id</span> <span class="ow">or</span> <span class="n">exchange_id</span><span class="p">,</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">notification</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"msg_id"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"?"</span><span class="p">),</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"operation"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"cards.dm.delivery"</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">current_id</span><span class="p">,</span>
+                    <span class="n">failure_status</span><span class="p">(</span>
+                        <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"exchange operation mismatch"</span><span class="p">),</span> <span class="n">current_id</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"initiator"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">sender</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">current_id</span><span class="p">,</span>
+                    <span class="n">failure_status</span><span class="p">(</span>
+                        <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"exchange initiator mismatch"</span><span class="p">),</span> <span class="n">current_id</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="c1"># The ledger holds the recipient NAME, the inbox row its KEY (the</span>
+            <span class="c1"># u_* id once registered). Both name the same agent.</span>
+            <span class="n">responder</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"responder"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">recipient</span> <span class="o">!=</span> <span class="n">responder</span> <span class="ow">and</span> <span class="n">recipient</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">recipient_keys</span><span class="p">(</span>
+                <span class="n">responder</span><span class="p">,</span> <span class="n">store</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">current_id</span><span class="p">,</span>
+                    <span class="n">failure_status</span><span class="p">(</span>
+                        <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"exchange responder mismatch"</span><span class="p">),</span> <span class="n">current_id</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="n">current_status</span> <span class="o">=</span> <span class="n">StatusCode</span><span class="p">(</span>
+                <span class="n">kind</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">],</span>
+                <span class="n">code</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span>
+                <span class="n">message</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="s2">"message"</span><span class="p">],</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">current_status</span><span class="o">.</span><span class="n">final</span> <span class="ow">or</span> <span class="n">current_status</span><span class="o">.</span><span class="n">ok</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">notification</span><span class="p">,</span> <span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">current_id</span><span class="p">}</span>
+
+            <span class="n">successor_id</span><span class="p">,</span> <span class="n">opened_at</span> <span class="o">=</span> <span class="n">new_exchange</span><span class="p">()</span>
+            <span class="n">successor_status</span> <span class="o">=</span> <span class="n">StatusCode</span><span class="p">(</span>
+                <span class="n">kind</span><span class="o">=</span><span class="s2">"http"</span><span class="p">,</span>
+                <span class="n">code</span><span class="o">=</span><span class="mi">202</span><span class="p">,</span>
+                <span class="n">message</span><span class="o">=</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"OBSERVED: retry delivery </span><span class="si">{</span><span class="n">notification_id</span><span class="si">}</span><span class="s2"> replaced final-failed "</span>
+                    <span class="sa">f</span><span class="s2">"exchange </span><span class="si">{</span><span class="n">current_id</span><span class="si">}</span><span class="s2"> with </span><span class="si">{</span><span class="n">successor_id</span><span class="si">}</span><span class="s2">. NOT ESTABLISHED: "</span>
+                    <span class="s2">"live visibility or recipient acknowledgement. NEXT: poll "</span>
+                    <span class="sa">f</span><span class="s2">"`scitex-cards dm get-status </span><span class="si">{</span><span class="n">successor_id</span><span class="si">}</span><span class="s2"> --json`."</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">record_exchange</span><span class="p">(</span>
+                <span class="n">ledger</span><span class="p">,</span>
+                <span class="n">exchange_id</span><span class="o">=</span><span class="n">successor_id</span><span class="p">,</span>
+                <span class="n">opened_at</span><span class="o">=</span><span class="n">opened_at</span><span class="p">,</span>
+                <span class="n">sender</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="s2">"initiator"</span><span class="p">],</span>
+                <span class="n">recipient</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="s2">"responder"</span><span class="p">],</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">successor_status</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">stored</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">locked</span><span class="p">[</span><span class="s2">"record_json"</span><span class="p">])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"notification record_json is not an object"</span><span class="p">)</span>
+            <span class="n">stored</span><span class="p">[</span><span class="s2">"exchange_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">successor_id</span>
+            <span class="n">changed</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+                <span class="n">sql</span><span class="o">.</span><span class="n">SQL</span><span class="p">(</span>
+                    <span class="s2">"UPDATE </span><span class="si">{}</span><span class="s2"> SET exchange_id = </span><span class="si">%s</span><span class="s2">, record_json = </span><span class="si">%s</span><span class="s2"> "</span>
+                    <span class="s2">"WHERE id = </span><span class="si">%s</span><span class="s2"> AND exchange_id = </span><span class="si">%s</span><span class="s2">"</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">notification_table</span><span class="p">),</span>
+                <span class="p">(</span><span class="n">successor_id</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">stored</span><span class="p">),</span> <span class="n">notification_id</span><span class="p">,</span> <span class="n">current_id</span><span class="p">),</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">rowcount</span>
+            <span class="k">if</span> <span class="n">changed</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                    <span class="s2">"notification exchange changed despite its FOR UPDATE lock"</span>
+                <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">notification</span><span class="p">,</span> <span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">successor_id</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">persist_dm</span><span class="p">(</span>
+    <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">recipient</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">store</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">ledger_store</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">client_request_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Persist one DM, its notification exchange, and the canonical HTTP 202."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">threads</span> <span class="k">as</span> <span class="n">_threads</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">client_request_id</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">client_request_id</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"dm_send requires a non-empty client_request_id"</span><span class="p">)</span>
+    <span class="n">exchange_id</span><span class="p">,</span> <span class="n">opened_at</span> <span class="o">=</span> <span class="n">new_exchange</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">ledger</span> <span class="o">=</span> <span class="n">open_exchange_store</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">ledger_store</span><span class="o">=</span><span class="n">ledger_store</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">failure_status</span><span class="p">(</span>
+            <span class="n">exc</span><span class="p">,</span>
+            <span class="n">exchange_id</span><span class="p">,</span>
+            <span class="n">persistence_known_absent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">stage</span><span class="o">=</span><span class="s2">"config"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+
+    <span class="n">record</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">ledger</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">record</span> <span class="o">=</span> <span class="n">_threads</span><span class="o">.</span><span class="n">append_message</span><span class="p">(</span>
+                    <span class="n">sender</span><span class="p">,</span>
+                    <span class="n">recipient</span><span class="p">,</span>
+                    <span class="n">body</span><span class="p">,</span>
+                    <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span>
+                    <span class="n">exchange_id</span><span class="o">=</span><span class="n">exchange_id</span><span class="p">,</span>
+                    <span class="n">client_request_id</span><span class="o">=</span><span class="n">client_request_id</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="n">status</span> <span class="o">=</span> <span class="n">failure_status</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">exchange_id</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">"persist"</span><span class="p">)</span>
+                <span class="n">_record_failure</span><span class="p">(</span>
+                    <span class="n">ledger</span><span class="p">,</span>
+                    <span class="n">exchange_id</span><span class="p">,</span>
+                    <span class="n">opened_at</span><span class="p">,</span>
+                    <span class="n">sender</span><span class="p">,</span>
+                    <span class="n">recipient</span><span class="p">,</span>
+                    <span class="n">status</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+            <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"idempotent_replay"</span><span class="p">):</span>
+                <span class="n">original_exchange</span> <span class="o">=</span> <span class="n">record</span><span class="p">[</span><span class="s2">"exchange_id"</span><span class="p">]</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">ledger</span><span class="o">.</span><span class="n">get</span><span class="p">({</span><span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">original_exchange</span><span class="p">})</span>
+                <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">status</span> <span class="o">=</span> <span class="n">persisted_without_exchange_status</span><span class="p">(</span>
+                        <span class="n">original_exchange</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+                    <span class="p">)</span>
+                    <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                        <span class="n">original_exchange</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">message_id</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+                    <span class="p">)</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">.._inbox_postgres</span><span class="w"> </span><span class="kn">import</span> <span class="n">notification_for_exchange</span>
+
+                <span class="n">notification</span> <span class="o">=</span> <span class="n">notification_for_exchange</span><span class="p">(</span><span class="n">original_exchange</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">notification</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">status</span> <span class="o">=</span> <span class="n">failure_status</span><span class="p">(</span>
+                        <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"notification absent"</span><span class="p">),</span> <span class="n">original_exchange</span>
+                    <span class="p">)</span>
+                    <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                        <span class="n">original_exchange</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">message_id</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+                    <span class="p">)</span>
+                <span class="n">payload</span> <span class="o">=</span> <span class="n">_exchange_payload</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+                <span class="k">return</span> <span class="p">{</span>
+                    <span class="o">**</span><span class="n">record</span><span class="p">,</span>
+                    <span class="s2">"notification_id"</span><span class="p">:</span> <span class="n">notification</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+                    <span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">original_exchange</span><span class="p">,</span>
+                    <span class="s2">"client_request_id"</span><span class="p">:</span> <span class="n">client_request_id</span><span class="p">,</span>
+                    <span class="s2">"status"</span><span class="p">:</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span>
+                <span class="p">}</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="n">accepted_status</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">record_exchange</span><span class="p">(</span>
+                    <span class="n">ledger</span><span class="p">,</span>
+                    <span class="n">exchange_id</span><span class="o">=</span><span class="n">exchange_id</span><span class="p">,</span>
+                    <span class="n">opened_at</span><span class="o">=</span><span class="n">opened_at</span><span class="p">,</span>
+                    <span class="n">sender</span><span class="o">=</span><span class="n">sender</span><span class="p">,</span>
+                    <span class="n">recipient</span><span class="o">=</span><span class="n">recipient</span><span class="p">,</span>
+                    <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="n">status</span> <span class="o">=</span> <span class="n">persisted_without_exchange_status</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+                <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span>
+                    <span class="n">exchange_id</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">message_id</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">except</span> <span class="n">DmExchangeError</span><span class="p">:</span>
+        <span class="k">raise</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="n">failure_status</span><span class="p">(</span>
+                <span class="n">exc</span><span class="p">,</span>
+                <span class="n">exchange_id</span><span class="p">,</span>
+                <span class="n">persistence_known_absent</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">stage</span><span class="o">=</span><span class="s2">"config"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">persisted_without_exchange_status</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+        <span class="k">raise</span> <span class="n">DmExchangeError</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">message_id</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="o">**</span><span class="n">record</span><span class="p">,</span>
+        <span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">exchange_id</span><span class="p">,</span>
+        <span class="s2">"client_request_id"</span><span class="p">:</span> <span class="n">client_request_id</span><span class="p">,</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="n">status</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_record_failure</span><span class="p">(</span><span class="n">ledger</span><span class="p">,</span> <span class="n">exchange_id</span><span class="p">,</span> <span class="n">opened_at</span><span class="p">,</span> <span class="n">sender</span><span class="p">,</span> <span class="n">recipient</span><span class="p">,</span> <span class="n">status</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Preserve the primary failure even if its ledger append also fails."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">record_exchange</span><span class="p">(</span>
+            <span class="n">ledger</span><span class="p">,</span>
+            <span class="n">exchange_id</span><span class="o">=</span><span class="n">exchange_id</span><span class="p">,</span>
+            <span class="n">opened_at</span><span class="o">=</span><span class="n">opened_at</span><span class="p">,</span>
+            <span class="n">sender</span><span class="o">=</span><span class="n">sender</span><span class="p">,</span>
+            <span class="n">recipient</span><span class="o">=</span><span class="n">recipient</span><span class="p">,</span>
+            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">return</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_exchange</span><span class="p">(</span><span class="n">exchange_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sender</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ledger_store</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read one exchange as a plain protocol payload."""</span>
+    <span class="k">with</span> <span class="n">open_exchange_store</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">ledger_store</span><span class="o">=</span><span class="n">ledger_store</span><span class="p">)</span> <span class="k">as</span> <span class="n">ledger</span><span class="p">:</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">ledger</span><span class="o">.</span><span class="n">get</span><span class="p">({</span><span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">exchange_id</span><span class="p">})</span>
+    <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">_exchange_payload</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_exchange_payload</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"exchange_id"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"exchange_id"</span><span class="p">],</span>
+        <span class="s2">"initiator"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"initiator"</span><span class="p">],</span>
+        <span class="s2">"responder"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"responder"</span><span class="p">],</span>
+        <span class="s2">"operation"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"operation"</span><span class="p">],</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"kind"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">],</span>
+            <span class="s2">"code"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span>
+            <span class="s2">"message"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"message"</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="s2">"final"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"final"</span><span class="p">],</span>
+        <span class="s2">"opened_at"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"opened_at"</span><span class="p">],</span>
+        <span class="s2">"updated_at"</span><span class="p">:</span> <span class="n">values</span><span class="p">[</span><span class="s2">"updated_at"</span><span class="p">],</span>
+    <span class="p">}</span>
+
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
