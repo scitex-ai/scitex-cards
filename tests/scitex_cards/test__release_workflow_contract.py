@@ -5,7 +5,19 @@ from pathlib import Path
 import pytest
 import yaml
 
-_WORKFLOWS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+from scitex_cards import __version__
+
+_ROOT = Path(__file__).resolve().parents[2]
+_WORKFLOWS = _ROOT / ".github" / "workflows"
+
+
+def test_bundled_sphinx_docs_match_package_version():
+    # Arrange
+    index = _ROOT / "src" / "scitex_cards" / "_sphinx_html" / "index.html"
+    # Act
+    html = index.read_text(encoding="utf-8")
+    # Assert
+    assert f"&mdash; scitex-cards v{__version__}</title>" in html
 
 
 @pytest.fixture

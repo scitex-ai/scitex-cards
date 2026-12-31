@@ -1,0 +1,395 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_comment &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_comment</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_comment</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""``comment_task`` — the card's Issue-activity log (append-only).</span>
+
+<span class="sd">Split out of ``_store`` (PURE MOVE — no behaviour change), which re-exports</span>
+<span class="sd">``comment_task`` so ``from ._store import comment_task`` keeps working. It sits</span>
+<span class="sd">in its OWN module rather than with the lifecycle verbs because the two together</span>
+<span class="sd">exceed the 512-line cap: a comment is not a state transition — it is the card's</span>
+<span class="sd">conversation, and it carries its own fan-out (the ``card-message`` bus dispatch</span>
+<span class="sd">with the owner / collaborators / subscribers snapshot, PLUS the canonical</span>
+<span class="sd">``commented`` card-event).</span>
+
+<span class="sd">The shared helpers (``_utc_now_iso`` / ``_default_agent`` /</span>
+<span class="sd">``TaskNotFoundError``) stay in ``_store`` and are imported inside the function</span>
+<span class="sd">body — deferred, because ``_store`` imports this module at module level to</span>
+<span class="sd">re-export the verb and a top-level import back would cycle.</span>
+
+<span class="sd">THE READ AND THE WRITE ARE ONE CARD EACH (``_store_single_card``), not the</span>
+<span class="sd">whole-document read-modify-write the other verbs still run. See that module</span>
+<span class="sd">for the measurement; the cycle here is read one row -&gt; append -&gt; write one</span>
+<span class="sd">row, on the transaction that holds the card (``_store_card_lock``).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._comment_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">stamp_comment_id</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_card_lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">card_lock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_arg</span><span class="w"> </span><span class="kn">import</span> <span class="n">refuse_ineffective_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">_emit_card_event</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">_resolved_store</span>
+
+
+<div class="viewcode-block" id="comment_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.comment_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">comment_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">entry_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Append an entry to ``task.comments[]`` (the established Issue-</span>
+<span class="sd">    activity-log shape from skill 30, Gitea-compatible field).</span>
+
+<span class="sd">    `by` overrides the $SCITEX_CARDS_AGENT_ID → $USER precedence used by</span>
+<span class="sd">    add_task / complete_task.</span>
+
+<span class="sd">    `kind` is an optional feedback-ring / event tag (e.g. ``push`` /</span>
+<span class="sd">    ``done`` / ``card-message``) stamped onto the entry so the board can</span>
+<span class="sd">    render "how the card was routed" (operator 2026-06-17). Lenient: the</span>
+<span class="sd">    model only requires ``text``, so the extra key round-trips cleanly.</span>
+
+<span class="sd">    `entry_points` is forwarded to :func:`scitex_cards._hooks.dispatch_event`</span>
+<span class="sd">    for the ``card-message`` bus emit below: an explicit iterable of</span>
+<span class="sd">    entry-point-shaped objects to receive the event instead of the ones</span>
+<span class="sd">    discovered from packaging metadata. ``None`` (the default) uses the</span>
+<span class="sd">    real installed plugins. This is the in-process injection seam used by</span>
+<span class="sd">    in-process consumers and by no-mock tests (PA-306-compliant) that</span>
+<span class="sd">    observe the emitted event via a real fake handler.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_task</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_default_agent</span><span class="p">,</span> <span class="n">_task_not_found</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store_single_card</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_card_or_raise</span><span class="p">,</span> <span class="n">write_card_or_raise</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store_target</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_store_target</span>
+
+    <span class="n">refuse_ineffective_store</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="s2">"comment_task"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="c1"># THE STORE THE ROW LIVES IN, not the local sidecar path above. This is the</span>
+    <span class="c1"># identity the whole-document read and write both keyed on (both resolved</span>
+    <span class="c1"># it themselves and ignored ``store``); the one-card path names it once.</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">resolve_store_target</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"comment_task: 'task_id' is required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"comment_task: 'text' is required"</span><span class="p">)</span>
+    <span class="n">author</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="n">stamp_comment_id</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"author"</span><span class="p">:</span> <span class="n">author</span><span class="p">,</span>
+            <span class="s2">"ts"</span><span class="p">:</span> <span class="n">_utc_now_iso</span><span class="p">(),</span>
+            <span class="s2">"text"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span><span class="p">:</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">,</span> <span class="n">one_card</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="c1"># ONE CARD IN, ONE CARD OUT. This verb used to run the whole-document</span>
+        <span class="c1"># read-modify-write cycle: export every card (plus a COUNT(*)</span>
+        <span class="c1"># cross-check), append to one, write the document back naming the one</span>
+        <span class="c1"># it touched. Measured 2026-09-02 on the live primary (6,542 cards):</span>
+        <span class="c1"># 2.7 s per comment, of which the one-row work was 3 ms. The export is</span>
+        <span class="c1"># the right guard for a caller that PRODUCES a whole document; this</span>
+        <span class="c1"># verb never does, so it now reads one row and writes one row through</span>
+        <span class="c1"># the same guards (see _store_single_card).</span>
+        <span class="c1">#</span>
+        <span class="c1"># COMPARE-AND-SET on the revision that was read. It cannot lose a race</span>
+        <span class="c1"># here, because `card_lock` holds the row from the read to the write.</span>
+        <span class="n">card</span><span class="p">,</span> <span class="n">revision</span> <span class="o">=</span> <span class="n">read_card_or_raise</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>
+        <span class="c1"># See `_task._is_tombstoned`: a deleted card's row is retained</span>
+        <span class="c1"># forever but must behave as ABSENT here.</span>
+        <span class="k">if</span> <span class="n">card</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">_task</span><span class="o">.</span><span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">card</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_task_not_found</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
+        <span class="n">comments</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"comments"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="c1"># Pre-append snapshot of comment authors — forms the</span>
+        <span class="c1"># `collaborators` list of the card-message event below.</span>
+        <span class="n">prior_authors</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"author"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">comments</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"author"</span><span class="p">),</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="p">]</span>
+        <span class="n">comments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+        <span class="c1"># A comment IS activity. Without this stamp, an actively-discussed</span>
+        <span class="c1"># card reads as "untouched" to every staleness signal (idle_guard,</span>
+        <span class="c1"># list-stale, digests) — found 2026-07-10 when the idle guard kept</span>
+        <span class="c1"># flagging a card that had received progress comments minutes earlier.</span>
+        <span class="n">card</span><span class="p">[</span><span class="s2">"last_activity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"ts"</span><span class="p">]</span>
+        <span class="n">write_card_or_raise</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">card</span><span class="p">,</span> <span class="n">expected_revision</span><span class="o">=</span><span class="n">revision</span><span class="p">)</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agent"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">card</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">)</span>
+        <span class="c1"># Persistent role lists (ADR-0009) — captured under the lock so</span>
+        <span class="c1"># the bus emit below works off a consistent snapshot.</span>
+        <span class="n">persistent_collaborators</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"collaborators"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">c</span>
+        <span class="p">]</span>
+        <span class="n">persistent_subscribers</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subscribers"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">s</span>
+        <span class="p">]</span>
+
+    <span class="c1"># card-message bus emit (lead a2a `1e8e33d0`, 2026-06-14) — done</span>
+    <span class="c1"># OUTSIDE the file lock so a slow bus handler can't extend the</span>
+    <span class="c1"># lock-hold and starve other writers. Comment is already on disk;</span>
+    <span class="c1"># bus errors are caught + logged so an external handler failure</span>
+    <span class="c1"># (e.g. SAC unreachable) never bubbles up to the producer.</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_hooks</span>
+
+        <span class="n">collaborators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">owner</span><span class="p">:</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+        <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">author</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">prior_authors</span><span class="p">)</span> <span class="o">+</span> <span class="n">persistent_collaborators</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">a</span> <span class="ow">and</span> <span class="n">a</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="n">collaborators</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+
+        <span class="c1"># Effective notify list (ADR-0009): the card's explicit</span>
+        <span class="c1"># subscribers if any, else default to owner + collaborators.</span>
+        <span class="c1"># P2's consumer fans the card-message to these. (Creator-auto-</span>
+        <span class="c1"># subscribe is a later phase — needs an author param on add_task.)</span>
+        <span class="n">subscribers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">sub_seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">candidate_subs</span> <span class="o">=</span> <span class="n">persistent_subscribers</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="p">([</span><span class="n">owner</span><span class="p">]</span> <span class="k">if</span> <span class="n">owner</span> <span class="k">else</span> <span class="p">[])</span> <span class="o">+</span> <span class="n">collaborators</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">candidate_subs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">s</span> <span class="ow">and</span> <span class="n">s</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sub_seen</span><span class="p">:</span>
+                <span class="n">subscribers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+                <span class="n">sub_seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+
+        <span class="n">_hooks</span><span class="o">.</span><span class="n">dispatch_event</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"card-message"</span><span class="p">,</span>
+                <span class="s2">"card_id"</span><span class="p">:</span> <span class="n">task_id</span><span class="p">,</span>
+                <span class="s2">"author"</span><span class="p">:</span> <span class="n">author</span><span class="p">,</span>
+                <span class="s2">"body"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">),</span>
+                <span class="s2">"owner"</span><span class="p">:</span> <span class="n">owner</span><span class="p">,</span>
+                <span class="s2">"collaborators"</span><span class="p">:</span> <span class="n">collaborators</span><span class="p">,</span>
+                <span class="s2">"subscribers"</span><span class="p">:</span> <span class="n">subscribers</span><span class="p">,</span>
+                <span class="s2">"created_at"</span><span class="p">:</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"ts"</span><span class="p">],</span>
+            <span class="p">},</span>
+            <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — bus must not break comment_task</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">scitex_logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">slogging</span>
+
+        <span class="n">slogging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s2">"comment_task: card-message bus dispatch failed for </span><span class="si">%r</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">task_id</span><span class="p">,</span>
+            <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="c1"># C5: ALSO emit the canonical `commented` card-event — the foundation</span>
+    <span class="c1"># path, IN ADDITION to the legacy `card-message` dispatch above (NOT a</span>
+    <span class="c1"># replacement; any double-notify is C4's dedup concern). Fail-soft,</span>
+    <span class="c1"># post-persist; reuses the comment's own ts so a downstream timeline</span>
+    <span class="c1"># can correlate. `extra` carries the comment body and its id.</span>
+    <span class="c1"># (hook-bypass: line-limit)</span>
+    <span class="n">_emit_card_event</span><span class="p">(</span>
+        <span class="s2">"commented"</span><span class="p">,</span>
+        <span class="n">task_id</span><span class="p">,</span>
+        <span class="n">actor</span><span class="o">=</span><span class="n">author</span><span class="p">,</span>
+        <span class="n">ts</span><span class="o">=</span><span class="n">entry</span><span class="p">[</span><span class="s2">"ts"</span><span class="p">],</span>
+        <span class="c1"># The comment id tells two comments in one second apart: the inbox</span>
+        <span class="c1"># otherwise takes (type, card, second, actor) for the same event.</span>
+        <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">"body"</span><span class="p">:</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="s2">"comment_id"</span><span class="p">:</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]},</span>
+        <span class="n">store</span><span class="o">=</span><span class="n">tasks_path</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+        <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="c1"># Liveness heartbeat: the comment author just touched the store.</span>
+    <span class="c1"># Fail-soft; reuses the already-resolved actor (no second identity path).</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._liveness</span><span class="w"> </span><span class="kn">import</span> <span class="n">_heartbeat</span>
+
+    <span class="n">_heartbeat</span><span class="p">(</span><span class="n">author</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"task_id"</span><span class="p">:</span> <span class="n">task_id</span><span class="p">,</span> <span class="s2">"comment"</span><span class="p">:</span> <span class="n">entry</span><span class="p">}</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"comment_task"</span><span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

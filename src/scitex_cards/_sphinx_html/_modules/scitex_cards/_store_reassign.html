@@ -1,0 +1,525 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_reassign &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_reassign</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_reassign</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Bulk reassignment — move every card owned by one agent to another.</span>
+
+<span class="sd">Split out of ``_store_lifecycle`` when adding :func:`reassign_all` pushed that</span>
+<span class="sd">module past its line budget. ``_store`` re-exports the name below so</span>
+<span class="sd">``from ._store import reassign_all`` keeps working. The single-card</span>
+<span class="sd">:func:`reassign_task` stays in ``_store_lifecycle``; this module is the BULK</span>
+<span class="sd">verb ``sac agents rename`` needs (card ``cards-reassign-all-bulk-primitive``).</span>
+
+<span class="sd">The shared helpers (``_read_write_doc`` / ``_utc_now_iso`` / ``_default_agent``)</span>
+<span class="sd">stay in ``_store`` and are imported inside the function body — a deferred</span>
+<span class="sd">import, because ``_store`` imports this module at module level to re-export the</span>
+<span class="sd">verb and a top-level import back would cycle. Same pattern the sibling modules</span>
+<span class="sd">use for ``from . import _model``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._comment_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">stamp_comment_id</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_card_lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">card_lock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">_emit_card_event</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">_resolved_store</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reassign_all</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">old_owner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">new_owner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">entry_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bulk owner change — move EVERY card owned by ``old_owner`` to</span>
+<span class="sd">    ``new_owner`` in ONE atomic locked write, then emit ONE batch event.</span>
+
+<span class="sd">    The primitive ``sac agents rename`` needs (``cards-reassign-all-bulk-</span>
+<span class="sd">    primitive``). Mirrors :func:`reassign_task`'s per-card semantics</span>
+<span class="sd">    EXACTLY — for every matched card it sets ``agent = assignee =</span>
+<span class="sd">    new_owner``, ``scope = "agent:&lt;new_owner&gt;"``, appends the identical</span>
+<span class="sd">    audit comment ``"reassigned &lt;old&gt; -&gt; &lt;new&gt; by &lt;actor&gt;"``, and stamps</span>
+<span class="sd">    ``last_activity`` — but does it for the whole cohort under a SINGLE</span>
+<span class="sd">    ``_store_lock`` + ``_read_write_doc`` + ``_save_doc_unlocked``.</span>
+
+<span class="sd">    Design (why writes and event are decoupled)</span>
+<span class="sd">    --------------------------------------------</span>
+<span class="sd">    The WRITES are ATOMIC: one locked read-modify-write moves every card or</span>
+<span class="sd">    none. The EVENT is emitted AFTER the lock is released, FAIL-SOFT,</span>
+<span class="sd">    because the emit path enqueues into the recipient inbox and CANNOT run</span>
+<span class="sd">    under the store lock (it re-loads / re-locks the store and would</span>
+<span class="sd">    deadlock). Do NOT try to emit inside the lock.</span>
+
+<span class="sd">    Recoverability of a lost event does NOT depend on the bus: the durable</span>
+<span class="sd">    per-card audit comment is written IN the atomic section, so a sweep can</span>
+<span class="sd">    always find cards now owned by ``new_owner`` whose batch notification</span>
+<span class="sd">    was never delivered and re-drive it. The event is an accelerator, the</span>
+<span class="sd">    comments are the record.</span>
+
+<span class="sd">    ONE ``reassigned_batch`` event models the ACT (``{from_owner, to_owner,</span>
+<span class="sd">    count, card_ids}``), NOT the rows — emitting one ``reassigned`` per card</span>
+<span class="sd">    would be a 158-notification flood, which is the whole reason this verb</span>
+<span class="sd">    exists.</span>
+
+<span class="sd">    Idempotent: a card already owned by ``new_owner`` does not match</span>
+<span class="sd">    ``old_owner`` and is skipped. Zero matches =&gt; ``count == 0``,</span>
+<span class="sd">    ``changed == False``, NO write, NO event.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    old_owner, new_owner : str</span>
+<span class="sd">        Both required, non-empty. ``old_owner == new_owner`` raises</span>
+<span class="sd">        ``ValueError`` — a self-rename is meaningless for a bulk verb.</span>
+<span class="sd">    by : str, optional</span>
+<span class="sd">        The actor; resolved via ``$SCITEX_CARDS_AGENT_ID`` -&gt; ``$USER`` -&gt;</span>
+<span class="sd">        ``"unknown"``.</span>
+<span class="sd">    entry_points : iterable, optional</span>
+<span class="sd">        In-process injection seam forwarded to the event emit (real fake</span>
+<span class="sd">        handler in tests); ``None`` uses real plugin discovery.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``{"from_owner", "to_owner", "count", "card_ids", "actor",</span>
+<span class="sd">        "changed"}`` where ``changed = (count &gt; 0)``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``old_owner`` / ``new_owner`` is missing/empty, or equal.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_default_agent</span><span class="p">,</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">old_owner</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">old_owner</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"reassign_all: 'old_owner' is required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">new_owner</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">new_owner</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"reassign_all: 'new_owner' is required"</span><span class="p">)</span>
+    <span class="n">old_owner</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">old_owner</span><span class="p">)</span>
+    <span class="n">new_owner</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">new_owner</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">old_owner</span> <span class="o">==</span> <span class="n">new_owner</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"reassign_all: 'old_owner' and 'new_owner' are identical "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">new_owner</span><span class="si">!r}</span><span class="s2">) — a self-rename moves nothing"</span>
+        <span class="p">)</span>
+    <span class="n">actor</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">moved</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+            <span class="c1"># Current owner = `agent`, falling back to legacy `assignee`.</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agent"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="o">!=</span> <span class="n">old_owner</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">task</span><span class="p">[</span><span class="s2">"agent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_owner</span>
+            <span class="n">task</span><span class="p">[</span><span class="s2">"assignee"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_owner</span>
+            <span class="n">task</span><span class="p">[</span><span class="s2">"scope"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"agent:</span><span class="si">{</span><span class="n">new_owner</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">comments</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"comments"</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="n">comments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">stamp_comment_id</span><span class="p">(</span>
+                    <span class="p">{</span>
+                        <span class="s2">"author"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span>
+                        <span class="s2">"ts"</span><span class="p">:</span> <span class="n">_utc_now_iso</span><span class="p">(),</span>
+                        <span class="s2">"text"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"reassigned </span><span class="si">{</span><span class="n">old_owner</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">new_owner</span><span class="si">}</span><span class="s2"> by </span><span class="si">{</span><span class="n">actor</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="p">}</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="c1"># Delegation keeps responsibility — mirrors reassign_task</span>
+            <span class="c1"># EXACTLY: the previous owner + creator stay subscribed through</span>
+            <span class="c1"># the handoff (operator 2026-07-18; constitution §2).</span>
+            <span class="n">subs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subscribers"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+            <span class="k">for</span> <span class="n">keeper</span> <span class="ow">in</span> <span class="p">(</span><span class="n">old_owner</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"created_by"</span><span class="p">)):</span>
+                <span class="k">if</span> <span class="n">keeper</span> <span class="ow">and</span> <span class="n">keeper</span> <span class="o">!=</span> <span class="n">new_owner</span> <span class="ow">and</span> <span class="n">keeper</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">subs</span><span class="p">:</span>
+                    <span class="n">subs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">keeper</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">subs</span><span class="p">:</span>
+                <span class="n">task</span><span class="p">[</span><span class="s2">"subscribers"</span><span class="p">]</span> <span class="o">=</span> <span class="n">subs</span>
+            <span class="n">task</span><span class="p">[</span><span class="s2">"last_activity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+            <span class="n">tid</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tid</span><span class="p">:</span>
+                <span class="n">moved</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">tid</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">moved</span><span class="p">:</span>
+            <span class="c1"># NARROWED TO WHAT THIS CALL ACTUALLY MOVED. Without `touched_ids`</span>
+            <span class="c1"># the write re-asserts this caller's whole in-memory copy, so a card</span>
+            <span class="c1"># another agent changed between our read and our write is silently</span>
+            <span class="c1"># reverted — "and both are told they succeeded" (`_db_mirror`).</span>
+            <span class="c1"># Measured on the live board 2026-08-10: a `complete_task` that</span>
+            <span class="c1"># RETURNED status=done was later found back at blocked, reverted by</span>
+            <span class="c1"># writes to UNRELATED cards.</span>
+            <span class="c1">#</span>
+            <span class="c1"># `moved`, NOT `[task_id]`: this verb is BULK and has no single</span>
+            <span class="c1"># task_id. Narrowing to one id here would persist one ownership</span>
+            <span class="c1"># change and drop the other N-1 — a worse defect than the broad</span>
+            <span class="c1"># write, which at least keeps everything it touched.</span>
+            <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span>
+                <span class="n">doc</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">touched_ids</span><span class="o">=</span><span class="n">moved</span>
+            <span class="p">)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">moved</span><span class="p">)</span>
+    <span class="c1"># ONE batch event, AFTER the write is durable + the lock released</span>
+    <span class="c1"># (fail-soft). The event models the ACT — one emit for the whole cohort,</span>
+    <span class="c1"># NOT one per card. Recoverability lives in the per-card audit comments</span>
+    <span class="c1"># written inside the atomic section above. (hook-bypass: line-limit)</span>
+    <span class="k">if</span> <span class="n">count</span><span class="p">:</span>
+        <span class="n">_emit_card_event</span><span class="p">(</span>
+            <span class="s2">"reassigned_batch"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"batch:</span><span class="si">{</span><span class="n">old_owner</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">new_owner</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">actor</span><span class="o">=</span><span class="n">actor</span><span class="p">,</span>
+            <span class="n">extra</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"from_owner"</span><span class="p">:</span> <span class="n">old_owner</span><span class="p">,</span>
+                <span class="s2">"to_owner"</span><span class="p">:</span> <span class="n">new_owner</span><span class="p">,</span>
+                <span class="s2">"count"</span><span class="p">:</span> <span class="n">count</span><span class="p">,</span>
+                <span class="s2">"card_ids"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">moved</span><span class="p">),</span>
+            <span class="p">},</span>
+            <span class="n">store</span><span class="o">=</span><span class="n">tasks_path</span><span class="p">,</span>
+            <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"from_owner"</span><span class="p">:</span> <span class="n">old_owner</span><span class="p">,</span>
+        <span class="s2">"to_owner"</span><span class="p">:</span> <span class="n">new_owner</span><span class="p">,</span>
+        <span class="s2">"count"</span><span class="p">:</span> <span class="n">count</span><span class="p">,</span>
+        <span class="s2">"card_ids"</span><span class="p">:</span> <span class="n">moved</span><span class="p">,</span>
+        <span class="s2">"actor"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span>
+        <span class="s2">"changed"</span><span class="p">:</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<div class="viewcode-block" id="reassign_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.reassign_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reassign_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">new_owner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">entry_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Atomically change a card's owner — the primitive the board lacked.</span>
+
+<span class="sd">    C5 (``cards-reassign-verb-with-owner-notify``). In ONE locked write:</span>
+
+<span class="sd">      * set ``agent = assignee = new_owner`` (keep the legacy ``assignee``</span>
+<span class="sd">        in lock-step with the operator-co-designed ``agent`` so every</span>
+<span class="sd">        reader — old dict-style and new — agrees on the owner), AND</span>
+<span class="sd">      * set ``scope = "agent:&lt;new_owner&gt;"`` (the convention the fleet</span>
+<span class="sd">        slices on), AND</span>
+<span class="sd">      * append an audit comment ``"reassigned &lt;old&gt; -&gt; &lt;new&gt; by &lt;actor&gt;"``.</span>
+
+<span class="sd">    THEN (post-persist, outside the lock, fail-soft) emit a canonical</span>
+<span class="sd">    ``reassigned`` card-event with ``extra={"from_owner", "to_owner"}``.</span>
+<span class="sd">    The EVENT is the notification path — there is intentionally NO bespoke</span>
+<span class="sd">    notify/delivery here (delivery is C4, a separate card; this primitive</span>
+<span class="sd">    EMITS, it does not deliver).</span>
+
+<span class="sd">    Idempotent: reassigning to the SAME current owner is a no-op — no</span>
+<span class="sd">    write, no audit comment, no spurious event — so a replayed/duplicate</span>
+<span class="sd">    reassign is harmless.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    task_id : str</span>
+<span class="sd">        The card to reassign (required).</span>
+<span class="sd">    new_owner : str</span>
+<span class="sd">        The new owning agent (required, non-empty).</span>
+<span class="sd">    by : str, optional</span>
+<span class="sd">        The actor performing the reassignment; resolved through the usual</span>
+<span class="sd">        ``$SCITEX_CARDS_AGENT_ID`` → ``$USER`` → ``"unknown"`` chain.</span>
+<span class="sd">    entry_points : iterable, optional</span>
+<span class="sd">        In-process injection seam forwarded to the event emit (real fake</span>
+<span class="sd">        handler in tests); ``None`` uses real plugin discovery.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``{"task_id", "from_owner", "to_owner", "actor", "changed", "task"}``</span>
+<span class="sd">        where ``changed`` is ``False`` on the same-owner no-op path.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``task_id`` or ``new_owner`` is missing/empty.</span>
+<span class="sd">    TaskNotFoundError</span>
+<span class="sd">        If no task matches ``task_id``.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span><span class="p">,</span> <span class="n">_task</span>  <span class="c1"># hook-bypass: line-limit</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">TaskNotFoundError</span><span class="p">,</span> <span class="n">_default_agent</span><span class="p">,</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"reassign_task: 'task_id' is required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">new_owner</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">new_owner</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"reassign_task: 'new_owner' is required"</span><span class="p">)</span>
+    <span class="n">new_owner</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">new_owner</span><span class="p">)</span>
+    <span class="n">actor</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">old_owner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">result_task</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TaskNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"reassign_task: unknown id </span><span class="si">{</span><span class="n">task_id</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># Current owner = `agent`, falling back to legacy `assignee`.</span>
+        <span class="n">old_owner</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agent"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">old_owner</span> <span class="o">==</span> <span class="n">new_owner</span><span class="p">:</span>
+            <span class="c1"># Idempotent no-op: same owner → no write, no event. Return the</span>
+            <span class="c1"># current state with changed=False.</span>
+            <span class="n">result_task</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">target</span><span class="p">[</span><span class="s2">"agent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_owner</span>
+            <span class="n">target</span><span class="p">[</span><span class="s2">"assignee"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_owner</span>
+            <span class="n">target</span><span class="p">[</span><span class="s2">"scope"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"agent:</span><span class="si">{</span><span class="n">new_owner</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">comments</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"comments"</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="n">comments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">stamp_comment_id</span><span class="p">(</span>
+                    <span class="p">{</span>
+                        <span class="s2">"author"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span>
+                        <span class="s2">"ts"</span><span class="p">:</span> <span class="n">_utc_now_iso</span><span class="p">(),</span>
+                        <span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">"reassigned </span><span class="si">{</span><span class="n">old_owner</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'(unassigned)'</span><span class="si">}</span><span class="s2"> -&gt; "</span>
+                            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">new_owner</span><span class="si">}</span><span class="s2"> by </span><span class="si">{</span><span class="n">actor</span><span class="si">}</span><span class="s2">"</span>
+                        <span class="p">),</span>
+                    <span class="p">}</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="c1"># Delegation keeps responsibility (operator 2026-07-18,</span>
+            <span class="c1"># 「渡しました、で終わられると困る」/ constitution §2 "ownership</span>
+            <span class="c1"># never dangles"): the PREVIOUS owner and the card's creator stay</span>
+            <span class="c1"># subscribed through the handoff, so lateness on the delegate</span>
+            <span class="c1"># reaches the delegator. Dropping out is an explicit</span>
+            <span class="c1"># set_subscriber remove, never a side effect of handing off.</span>
+            <span class="n">subs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subscribers"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+            <span class="k">for</span> <span class="n">keeper</span> <span class="ow">in</span> <span class="p">(</span><span class="n">old_owner</span><span class="p">,</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"created_by"</span><span class="p">)):</span>
+                <span class="k">if</span> <span class="n">keeper</span> <span class="ow">and</span> <span class="n">keeper</span> <span class="o">!=</span> <span class="n">new_owner</span> <span class="ow">and</span> <span class="n">keeper</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">subs</span><span class="p">:</span>
+                    <span class="n">subs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">keeper</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">subs</span><span class="p">:</span>
+                <span class="n">target</span><span class="p">[</span><span class="s2">"subscribers"</span><span class="p">]</span> <span class="o">=</span> <span class="n">subs</span>
+            <span class="n">target</span><span class="p">[</span><span class="s2">"last_activity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+            <span class="c1"># Genuinely single-card: every field written above belongs to</span>
+            <span class="c1"># `target`, and no peer card is touched. Same guard as every other</span>
+            <span class="c1"># card verb — reassign was the only one missing it, and it is the</span>
+            <span class="c1"># worst one to miss, because a stale-copy overwrite here reverts</span>
+            <span class="c1"># another agent's OWNERSHIP change while both callers see success.</span>
+            <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span>
+                <span class="n">doc</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">task_id</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">result_task</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="c1"># C5: emit `reassigned` ONLY on a real owner change, AFTER the write is</span>
+    <span class="c1"># durable + the lock released (fail-soft). The event is the</span>
+    <span class="c1"># notification path; delivery is C4. (hook-bypass: line-limit)</span>
+    <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
+        <span class="n">_emit_card_event</span><span class="p">(</span>
+            <span class="s2">"reassigned"</span><span class="p">,</span>
+            <span class="n">task_id</span><span class="p">,</span>
+            <span class="n">actor</span><span class="o">=</span><span class="n">actor</span><span class="p">,</span>
+            <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">"from_owner"</span><span class="p">:</span> <span class="n">old_owner</span><span class="p">,</span> <span class="s2">"to_owner"</span><span class="p">:</span> <span class="n">new_owner</span><span class="p">},</span>
+            <span class="n">store</span><span class="o">=</span><span class="n">tasks_path</span><span class="p">,</span>
+            <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="c1"># Liveness (assignee-liveness feature): heartbeat the reassigning actor,</span>
+    <span class="c1"># and surface the NEW owner's liveness so the caller learns immediately</span>
+    <span class="c1"># if it just reassigned the card to a non-running agent. Both fail-soft.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._liveness</span><span class="w"> </span><span class="kn">import</span> <span class="n">_assignee_liveness</span><span class="p">,</span> <span class="n">_heartbeat</span>
+
+    <span class="n">_heartbeat</span><span class="p">(</span><span class="n">actor</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"task_id"</span><span class="p">:</span> <span class="n">task_id</span><span class="p">,</span>
+        <span class="s2">"from_owner"</span><span class="p">:</span> <span class="n">old_owner</span><span class="p">,</span>
+        <span class="s2">"to_owner"</span><span class="p">:</span> <span class="n">new_owner</span><span class="p">,</span>
+        <span class="s2">"actor"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span>
+        <span class="s2">"changed"</span><span class="p">:</span> <span class="n">changed</span><span class="p">,</span>
+        <span class="s2">"task"</span><span class="p">:</span> <span class="n">result_task</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">_liveness</span> <span class="o">=</span> <span class="n">_assignee_liveness</span><span class="p">(</span><span class="n">new_owner</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_liveness</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"assignee_liveness"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_liveness</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"reassign_all"</span><span class="p">]</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

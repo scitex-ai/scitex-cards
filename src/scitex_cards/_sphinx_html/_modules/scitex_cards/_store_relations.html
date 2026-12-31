@@ -1,0 +1,487 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_relations &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_relations</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_relations</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Card RELATIONS — the edges and the people, not the card's own state.</span>
+
+<span class="sd">Split out of ``_store`` (PURE MOVE — no behaviour change), which re-exports</span>
+<span class="sd">every name below so ``from ._store import set_edge`` keeps working:</span>
+
+<span class="sd">    set_edge          add / remove a ``depends_on`` / ``blocks`` edge.</span>
+<span class="sd">    set_collaborator  add / remove a collaborator (ADR-0009 roles).</span>
+<span class="sd">    set_subscriber    add / remove a subscriber — the notify list.</span>
+<span class="sd">    _set_list_member  the shared idempotent add/remove on a str-list field.</span>
+
+<span class="sd">The shared helpers (``_read_write_doc`` / ``_utc_now_iso`` /</span>
+<span class="sd">``TaskNotFoundError``) stay in ``_store`` and are imported inside the function</span>
+<span class="sd">bodies — deferred, because ``_store`` imports this module at module level to</span>
+<span class="sd">re-export its verbs and a top-level import back would cycle. Same pattern the</span>
+<span class="sd">code already used for ``from . import _model``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._model</span><span class="w"> </span><span class="kn">import</span> <span class="n">_save_doc_unlocked</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_card_lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">card_lock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">_resolved_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._touch</span><span class="w"> </span><span class="kn">import</span> <span class="n">touch_last_activity</span>
+
+
+<div class="viewcode-block" id="set_edge">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.set_edge">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_edge</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">target</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Add or remove a depends_on / blocks edge — and SUBSCRIBE THE WAITER.</span>
+
+<span class="sd">    ``action`` in {"add", "remove"}. ``kind`` in {"depends_on", "blocks"}.</span>
+<span class="sd">    Mutates ``tasks[source][kind]`` (adding/removing ``target``).</span>
+
+<span class="sd">    *** ADDING AN EDGE SUBSCRIBES THE WAITING CARD'S OWNER TO THE CARD THEY ARE</span>
+<span class="sd">    WAITING ON. Until 2026-07-13 it did not, and that was a SILENT NO-OP. ***</span>
+
+<span class="sd">    Measured by scitex-writer, with a controlled experiment:</span>
+
+<span class="sd">        depends_on edge + set_subscriber  -&gt;  notification FIRES</span>
+<span class="sd">        depends_on edge ALONE             -&gt;  NOTHING. Total silence.</span>
+
+<span class="sd">    The entire reason to record "A depends_on B" is so that FINISHING B TELLS A.</span>
+<span class="sd">    An agent who wants to hear when their blocker clears reaches for</span>
+<span class="sd">    ``depends_on`` — it is the semantically obvious call and it is literally</span>
+<span class="sd">    named for the relationship — and got silence. And SILENCE IS</span>
+<span class="sd">    INDISTINGUISHABLE FROM "the gate has not cleared yet", so nobody ever finds</span>
+<span class="sd">    out. A silent no-op wearing the costume of a working mechanism is strictly</span>
+<span class="sd">    WORSE than no mechanism at all: with no mechanism, you go and check.</span>
+
+<span class="sd">    Not hypothetical. FOUR cards on the live board sat blocked on gates that had</span>
+<span class="sd">    ALREADY CLEARED — including a mutual deadlock between two agents, each</span>
+<span class="sd">    recorded as waiting on the other, built out of two stale sentences, neither</span>
+<span class="sd">    ever told.</span>
+
+<span class="sd">    THE RULE, stated once and applied to both kinds — THE OWNER OF THE WAITING</span>
+<span class="sd">    CARD IS SUBSCRIBED TO THE CARD THEY WAIT ON:</span>
+
+<span class="sd">        A depends_on B   — A waits on B  =&gt;  subscribe A's owner to B</span>
+<span class="sd">        A blocks B       — B waits on A  =&gt;  subscribe B's owner to A</span>
+
+<span class="sd">    ``blocks`` is the same relationship pointing the other way; leaving it silent</span>
+<span class="sd">    would just move the landmine one call to the left.</span>
+
+<span class="sd">    REMOVING an edge does NOT unsubscribe. The owner may have subscribed for</span>
+<span class="sd">    their own reasons, and silently dropping that subscription would re-create</span>
+<span class="sd">    this very bug from the other side. An extra notification is a nuisance; a</span>
+<span class="sd">    missing one strands a card for weeks. Unsubscribe explicitly with</span>
+<span class="sd">    :func:`set_subscriber` when you mean it.</span>
+
+<span class="sd">    Returns ``subscribed``: WHO will now be told when the awaited card completes,</span>
+<span class="sd">    or ``None`` when the edge was removed or the waiting card has no owner. The</span>
+<span class="sd">    caller can SEE that delivery is wired instead of assuming it — which is the</span>
+<span class="sd">    whole complaint this fixes.</span>
+
+<span class="sd">    CAVEAT WORTH KNOWING WHEN YOU TEST THIS: a self-completion does not notify,</span>
+<span class="sd">    because ``actor == subscriber`` is suppressed. Anyone who exercises the</span>
+<span class="sd">    mechanism on their OWN card sees nothing and concludes it is broken. That</span>
+<span class="sd">    suppression is correct — it just needs saying.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span><span class="p">,</span> <span class="n">_task</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">TaskNotFoundError</span><span class="p">,</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="k">if</span> <span class="n">action</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"add"</span><span class="p">,</span> <span class="s2">"remove"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_edge: action must be 'add' or 'remove'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"depends_on"</span><span class="p">,</span> <span class="s2">"blocks"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_edge: kind must be 'depends_on' or 'blocks'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">source</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">target</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_edge: 'source' and 'target' are required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_edge: self-edge is forbidden"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">subscribed</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="c1"># A tombstoned row (`_task._is_tombstoned`) is retained forever but</span>
+        <span class="c1"># must behave as ABSENT — edging onto a deleted card would silently</span>
+        <span class="c1"># resurrect it (2026-07-21 tombstone change).</span>
+        <span class="n">src_task</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+        <span class="n">tgt_task</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">src_task</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TaskNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"set_edge: unknown source id </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># THE TARGET MUST EXIST TO ADD AN EDGE, AND MUST NOT BE REQUIRED TO</span>
+        <span class="c1"># REMOVE ONE. Requiring it on both was one guard written once for two</span>
+        <span class="c1"># verbs with OPPOSITE preconditions, and it made the only verb that</span>
+        <span class="c1"># scrubs a reference refuse in exactly the case it exists for.</span>
+        <span class="c1">#</span>
+        <span class="c1"># Measured consequence, reported by scitex-db and scitex-dev on</span>
+        <span class="c1"># 2026-08-09: a tenant migration was blocked on ONE orphaned edge, and</span>
+        <span class="c1"># the documented remedy could not be run against the damage it names.</span>
+        <span class="c1"># The available workaround is `update_task(depends_on=[...])`, which</span>
+        <span class="c1"># REWRITES THE WHOLE LIST -- so the refusal did not merely block a</span>
+        <span class="c1"># caller, it pushed them onto a path that is LOSSY UNDER CONCURRENCY</span>
+        <span class="c1"># where a targeted removal is not. scitex-db put it best: validation</span>
+        <span class="c1"># and repair ended up on opposite sides of the same wall.</span>
+        <span class="c1">#</span>
+        <span class="c1"># On `add` the check stays, and keeps a DIFFERENT justification worth</span>
+        <span class="c1"># stating so nobody "harmonises" it away: it stops a TYPO minting a</span>
+        <span class="c1"># dangling edge. That is a caller error. A FORWARD REFERENCE -- naming</span>
+        <span class="c1"># a card not created yet -- is deliberate and documented</span>
+        <span class="c1"># (`_validate.py`: unknown `depends_on`/`blocks` ids are "DROPPED</span>
+        <span class="c1"># RATHER THAN REJECTED", and `_diagram/_mermaid.py` skips and warns),</span>
+        <span class="c1"># so leniency is policy, not oversight. Removal simply joins it.</span>
+        <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"add"</span> <span class="ow">and</span> <span class="n">tgt_task</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">TaskNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"set_edge: unknown target id </span><span class="si">{</span><span class="n">target</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">src_task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="n">src_task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"add"</span> <span class="ow">and</span> <span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+            <span class="n">edges</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="n">target</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"remove"</span><span class="p">:</span>
+            <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">edges</span> <span class="k">if</span> <span class="n">e</span> <span class="o">!=</span> <span class="n">target</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">edges</span><span class="p">:</span>
+            <span class="n">src_task</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span> <span class="o">=</span> <span class="n">edges</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">src_task</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="c1"># Stamp only a REAL change. Re-adding an edge that is already present</span>
+        <span class="c1"># is an idempotent no-op, and stamping it would advance the card's age</span>
+        <span class="c1"># without the card having changed — the mirror image of the bug this</span>
+        <span class="c1"># invariant exists to close. `before` is captured above precisely so</span>
+        <span class="c1"># "did anything happen?" is answered by comparison, not by assumption.</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">list</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span> <span class="o">!=</span> <span class="n">before</span><span class="p">:</span>
+            <span class="n">touch_last_activity</span><span class="p">(</span><span class="n">src_task</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"add"</span><span class="p">:</span>
+            <span class="c1"># WHO waits, and WHO is waited on? `depends_on` points from the waiter</span>
+            <span class="c1"># to the gate; `blocks` points the other way. Resolve the direction</span>
+            <span class="c1"># here so the delivery rule stays one sentence rather than two.</span>
+            <span class="n">waiter</span><span class="p">,</span> <span class="n">awaited</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="p">(</span><span class="n">src_task</span><span class="p">,</span> <span class="n">tgt_task</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"depends_on"</span> <span class="k">else</span> <span class="p">(</span><span class="n">tgt_task</span><span class="p">,</span> <span class="n">src_task</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">owner</span> <span class="o">=</span> <span class="p">(</span><span class="n">waiter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agent"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">waiter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">owner</span><span class="p">:</span>
+                <span class="n">subs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">awaited</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subscribers"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+                <span class="k">if</span> <span class="n">owner</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">subs</span><span class="p">:</span>
+                    <span class="n">subs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">owner</span><span class="p">)</span>
+                    <span class="n">awaited</span><span class="p">[</span><span class="s2">"subscribers"</span><span class="p">]</span> <span class="o">=</span> <span class="n">subs</span>
+                    <span class="n">subscribed</span> <span class="o">=</span> <span class="n">owner</span>
+                    <span class="c1"># The AWAITED card changed too — it gained a subscriber.</span>
+                    <span class="c1"># This is the card whose completion will fire the</span>
+                    <span class="c1"># notification, so a reconciler that overwrites it with a</span>
+                    <span class="c1"># copy lacking this subscriber restores the exact silent</span>
+                    <span class="c1"># no-op the subscribe-on-edge rule above was written to</span>
+                    <span class="c1"># kill. Stamping both cards is not belt-and-braces; two</span>
+                    <span class="c1"># cards were mutated, so two cards are newer.</span>
+                    <span class="n">touch_last_activity</span><span class="p">(</span><span class="n">awaited</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+            <span class="c1"># An OWNERLESS waiter cannot be subscribed to anything — there is nobody</span>
+            <span class="c1"># to tell. We do NOT invent a recipient; `subscribed: None` says so</span>
+            <span class="c1"># plainly rather than letting the caller assume delivery is wired.</span>
+
+        <span class="c1"># BOTH ENDS, not just `source`. The edge list lands on `src_task`, but</span>
+        <span class="c1"># the `add` branch above also appends to the OTHER card's</span>
+        <span class="c1"># `subscribers` — `awaited` is src or tgt depending on the edge</span>
+        <span class="c1"># direction, so the pair is the honest declaration either way.</span>
+        <span class="c1"># `touched_ids=[source]` would have silently dropped the subscription</span>
+        <span class="c1"># that makes the waiter hear about the gate, which is the entire point</span>
+        <span class="c1"># of adding the edge.</span>
+        <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span>
+            <span class="n">doc</span><span class="p">,</span>
+            <span class="n">tasks_path</span><span class="p">,</span>
+            <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span>
+            <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">],</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"action"</span><span class="p">:</span> <span class="n">action</span><span class="p">,</span>
+        <span class="s2">"kind"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span>
+        <span class="s2">"source"</span><span class="p">:</span> <span class="n">source</span><span class="p">,</span>
+        <span class="s2">"target"</span><span class="p">:</span> <span class="n">target</span><span class="p">,</span>
+        <span class="s2">"subscribed"</span><span class="p">:</span> <span class="n">subscribed</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_set_list_member</span><span class="p">(</span>
+    <span class="n">tasks_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">who</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Idempotent add / remove of ``who`` in ``task[field]`` (a str list).</span>
+
+<span class="sd">    Adds only if absent; removes every occurrence. Drops the key when the</span>
+<span class="sd">    list becomes empty (same convention as :func:`set_edge` on edges, so</span>
+<span class="sd">    the YAML stays sparse). Stamps ``last_activity``. Returns the task.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_task</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_task_not_found</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+            <span class="c1"># See `_task._is_tombstoned`: a deleted card's row is retained</span>
+            <span class="c1"># forever but must behave as ABSENT here.</span>
+            <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">task_id</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_task</span><span class="o">.</span><span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">task</span><span class="p">):</span>
+                <span class="n">members</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">m</span> <span class="o">!=</span> <span class="n">who</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"add"</span><span class="p">:</span>
+                    <span class="n">members</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">who</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">members</span><span class="p">:</span>
+                    <span class="n">task</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="n">members</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">task</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">task</span><span class="p">[</span><span class="s2">"last_activity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+                <span class="c1"># Genuinely single-card, unlike `set_edge` above: this mutates</span>
+                <span class="c1"># one card's own list field and touches nothing else.</span>
+                <span class="n">_save_doc_unlocked</span><span class="p">(</span>
+                    <span class="n">doc</span><span class="p">,</span> <span class="n">tasks_path</span><span class="p">,</span> <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span> <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">task_id</span><span class="p">]</span>
+                <span class="p">)</span>
+                <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="n">_task_not_found</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="set_collaborator">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.set_collaborator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_collaborator</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">who</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"add"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Add or remove ``who`` on a card's ``collaborators`` (ADR-0009).</span>
+
+<span class="sd">    ``action`` in {"add", "remove"}. Adding a collaborator ALSO subscribes</span>
+<span class="sd">    them (the ADR default — subscribers ⊇ collaborators), so they get</span>
+<span class="sd">    feedback by default. Removing a collaborator leaves their subscription</span>
+<span class="sd">    intact; call :func:`set_subscriber` with ``action="remove"`` to also</span>
+<span class="sd">    stop their notices. Returns the (post-mutation) task mapping.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">who</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_collaborator: 'task_id' and 'who' are required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">action</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"add"</span><span class="p">,</span> <span class="s2">"remove"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_collaborator: action must be 'add' or 'remove'"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">_set_list_member</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">,</span> <span class="s2">"collaborators"</span><span class="p">,</span> <span class="n">who</span><span class="p">,</span> <span class="n">action</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"add"</span><span class="p">:</span>
+        <span class="n">task</span> <span class="o">=</span> <span class="n">_set_list_member</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">,</span> <span class="s2">"subscribers"</span><span class="p">,</span> <span class="n">who</span><span class="p">,</span> <span class="s2">"add"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">task</span></div>
+
+
+
+<div class="viewcode-block" id="set_subscriber">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.set_subscriber">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_subscriber</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">who</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"add"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Add or remove ``who`` on a card's ``subscribers`` — the notify list</span>
+<span class="sd">    (ADR-0009).</span>
+
+<span class="sd">    ``action`` in {"add", "remove"}. Anyone may unsubscribe — even a</span>
+<span class="sd">    collaborator (the ADR's "always unsubscribable" rule): a ``remove``</span>
+<span class="sd">    here drops them from the notify list without touching collaborators.</span>
+<span class="sd">    Returns the (post-mutation) task mapping.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">who</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_subscriber: 'task_id' and 'who' are required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">action</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"add"</span><span class="p">,</span> <span class="s2">"remove"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"set_subscriber: action must be 'add' or 'remove'"</span><span class="p">)</span>
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_set_list_member</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">,</span> <span class="n">task_id</span><span class="p">,</span> <span class="s2">"subscribers"</span><span class="p">,</span> <span class="n">who</span><span class="p">,</span> <span class="n">action</span><span class="p">)</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"_set_list_member"</span><span class="p">,</span>
+    <span class="s2">"set_collaborator"</span><span class="p">,</span>
+    <span class="s2">"set_edge"</span><span class="p">,</span>
+    <span class="s2">"set_subscriber"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,442 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_rescore &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_rescore</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_rescore</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""``rescore_task`` — the rank engine's write verb (ADR-0011 §1/§8, v5-lite).</span>
+
+<span class="sd">A drag in the matrix view (or any client) sets a card's two axes; THIS verb</span>
+<span class="sd">is the only writer of ``rank``. Contract agreed on card</span>
+<span class="sd">``scitex-cards-schema-v5-axes-rank-rescore-verb-20260717``:</span>
+
+<span class="sd">- Both axes land on ONE card; the TOTAL ORDER over every scored card is</span>
+<span class="sd">  recomputed server-side and persisted in the SAME locked write. Rank is</span>
+<span class="sd">  COMPUTED, never asserted (ADR-0011 §1) — no client may write it.</span>
+<span class="sd">- Score: ``2*importance + urgency`` — importance strictly dominates, so</span>
+<span class="sd">  quadrant II (important, not urgent) always outranks III (urgent, not</span>
+<span class="sd">  important): worst-II ``(u=1,i=3)`` scores 7, best-III ``(u=5,i=2)``</span>
+<span class="sd">  scores 9... which would invert II/III on raw score alone; the guarantee</span>
+<span class="sd">  therefore comes from the ORDER KEY, not the scalar: cards sort by</span>
+<span class="sd">  ``(importance-is-high, score)`` so every II precedes every III, per the</span>
+<span class="sd">  operator's ruling. Ties break by ``scored_at`` (older first — the aging</span>
+<span class="sd">  component: waiting longer never costs position) then by id (deterministic</span>
+<span class="sd">  under the 5s poller). Time-DECAY aging (positions improving without any</span>
+<span class="sd">  write) is a dispatcher-era recompute concern, deliberately not simulated</span>
+<span class="sd">  with a static stored int — documented, not smuggled.</span>
+<span class="sd">- Cards in a terminal state ({done, cancelled, failed}) keep their axes but</span>
+<span class="sd">  hold NO rank: rank is dispatch order, and finished work is not in the</span>
+<span class="sd">  queue. Their rank key is removed during recompute.</span>
+<span class="sd">- ONLY the rescored card gets ``last_activity`` + the audit entry.</span>
+<span class="sd">  Every other card's ``rank`` int changes SILENTLY — a re-rank is engine</span>
+<span class="sd">  metadata, not owner activity, and restamping activity fleet-wide would</span>
+<span class="sd">  reset every inactivity-nudge clock (the priority.py lesson, binding).</span>
+<span class="sd">- AUDIT: an append-only ``comments[]`` entry with ``kind: "rescore"`` and a</span>
+<span class="sd">  structured ``rescore`` payload ``{urgency: [old,new], importance:</span>
+<span class="sd">  [old,new], rank: [old,new], of: N}`` — the replay source for the matrix</span>
+<span class="sd">  lane's occupancy-over-time (their PR 3 derives history from THIS).</span>
+<span class="sd">- EVENT: one ``rank_changed`` per rescore, for the rescored card only —</span>
+<span class="sd">  emitted after the write is durable, outside the lock. Neighbours shifting</span>
+<span class="sd">  rank emit nothing (an N-event cascade per drag is the notification storm</span>
+<span class="sd">  the two-nudger design forbids); consumers read the new order from the</span>
+<span class="sd">  store.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._comment_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">stamp_comment_id</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_card_lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">card_lock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">_emit_card_event</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">_resolved_store</span>
+
+<span class="c1">#: The axis scale (matches the matrix view's AXIS_MIN/AXIS_MAX).</span>
+<span class="n">AXIS_MIN</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">AXIS_MAX</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="c1">#: Importance dominates urgency in the scalar; the II-over-III guarantee</span>
+<span class="c1">#: itself comes from the order key below, not from these weights.</span>
+<span class="n">W_IMPORTANCE</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">W_URGENCY</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="c1">#: The matrix view's inclusive threshold (&gt;=3 is HIGH) — mirrored here so</span>
+<span class="c1">#: the order key's importance-is-high component agrees with the drawn</span>
+<span class="c1">#: quadrants. One constant on each side, pinned equal by test.</span>
+<span class="n">HIGH_THRESHOLD</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="c1">#: Terminal states hold axes but never a rank — finished work is not queued.</span>
+<span class="n">UNRANKED_STATUSES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"done"</span><span class="p">,</span> <span class="s2">"cancelled"</span><span class="p">,</span> <span class="s2">"failed"</span><span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_axis_or_raise</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rescore_task: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be an int, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">AXIS_MIN</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">AXIS_MAX</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"rescore_task: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be </span><span class="si">{</span><span class="n">AXIS_MIN</span><span class="si">}</span><span class="s2">..</span><span class="si">{</span><span class="n">AXIS_MAX</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scored</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">u</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"urgency"</span><span class="p">),</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"importance"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="n">AXIS_MIN</span> <span class="o">&lt;=</span> <span class="n">u</span> <span class="o">&lt;=</span> <span class="n">AXIS_MAX</span>
+        <span class="ow">and</span> <span class="n">AXIS_MIN</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">AXIS_MAX</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_order_key</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Sort key: II-before-III by construction, then score, then aging.</span>
+
+<span class="sd">    Descending on (importance-is-high, score); ascending on scored_at</span>
+<span class="sd">    (older first — waiting never costs position) and id (determinism).</span>
+<span class="sd">    """</span>
+    <span class="n">importance</span> <span class="o">=</span> <span class="n">task</span><span class="p">[</span><span class="s2">"importance"</span><span class="p">]</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">W_IMPORTANCE</span> <span class="o">*</span> <span class="n">importance</span> <span class="o">+</span> <span class="n">W_URGENCY</span> <span class="o">*</span> <span class="n">task</span><span class="p">[</span><span class="s2">"urgency"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="o">-</span><span class="p">(</span><span class="n">importance</span> <span class="o">&gt;=</span> <span class="n">HIGH_THRESHOLD</span><span class="p">),</span>
+        <span class="o">-</span><span class="n">score</span><span class="p">,</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scored_at"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"9999"</span><span class="p">),</span>
+        <span class="nb">str</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recompute_ranks</span><span class="p">(</span><span class="n">tasks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Assign ``rank`` 1..N over scored, non-terminal cards; strip the rest.</span>
+
+<span class="sd">    Mutates in place; returns N. Pure over its input (no I/O) so the</span>
+<span class="sd">    engine's order is testable without a store.</span>
+<span class="sd">    """</span>
+    <span class="n">ranked</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span> <span class="k">if</span> <span class="n">_scored</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="ow">and</span> <span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">UNRANKED_STATUSES</span>
+    <span class="p">]</span>
+    <span class="n">ranked</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">_order_key</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">task</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ranked</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">task</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span> <span class="o">=</span> <span class="n">position</span>
+    <span class="c1"># Identity, not equality: `in ranked` would compare dict CONTENTS, and</span>
+    <span class="c1"># two identical-content cards would alias — stripping a rank from the</span>
+    <span class="c1"># wrong row. id() names the exact objects ranked above.</span>
+    <span class="n">ranked_ids</span> <span class="o">=</span> <span class="p">{</span><span class="nb">id</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ranked</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">task</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ranked_ids</span> <span class="ow">and</span> <span class="s2">"rank"</span> <span class="ow">in</span> <span class="n">task</span><span class="p">:</span>
+            <span class="k">del</span> <span class="n">task</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">ranked</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="rescore_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.rescore_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rescore_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">urgency</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">importance</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">entry_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Set one card's axes and recompute the whole rank order — one write.</span>
+
+<span class="sd">    Returns ``{"task": &lt;card copy&gt;, "rank": r, "of": N}`` where ``r`` is the</span>
+<span class="sd">    card's new rank (``None`` when the card is terminal) and ``N`` the</span>
+<span class="sd">    scored-set size.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_model</span><span class="p">,</span> <span class="n">_task</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">_default_agent</span><span class="p">,</span>
+        <span class="n">_read_write_doc</span><span class="p">,</span>
+        <span class="n">_task_not_found</span><span class="p">,</span>
+        <span class="n">_utc_now_iso</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">tasks_path</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">task_id</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"rescore_task: 'task_id' is required"</span><span class="p">)</span>
+    <span class="n">new_u</span> <span class="o">=</span> <span class="n">_axis_or_raise</span><span class="p">(</span><span class="s2">"urgency"</span><span class="p">,</span> <span class="n">urgency</span><span class="p">)</span>
+    <span class="n">new_i</span> <span class="o">=</span> <span class="n">_axis_or_raise</span><span class="p">(</span><span class="s2">"importance"</span><span class="p">,</span> <span class="n">importance</span><span class="p">)</span>
+    <span class="n">actor</span> <span class="o">=</span> <span class="n">_default_agent</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">):</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">tasks_path</span><span class="p">)</span>
+        <span class="c1"># See `_task._is_tombstoned`: a deleted card's row is retained</span>
+        <span class="c1"># forever but must behave as ABSENT here.</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">_task</span><span class="o">.</span><span class="n">_find_live_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">task_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_task_not_found</span><span class="p">(</span><span class="n">task_id</span><span class="p">)</span>
+
+        <span class="n">now</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+        <span class="n">old_u</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"urgency"</span><span class="p">)</span>
+        <span class="n">old_i</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"importance"</span><span class="p">)</span>
+        <span class="n">old_r</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">)</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"urgency"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_u</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"importance"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_i</span>
+        <span class="c1"># Queue-entry proxy for the aging tie-break: stamped once, on the</span>
+        <span class="c1"># FIRST scoring — a later re-drag must not reset seniority.</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"scored_at"</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+        <span class="c1"># Activity + audit land ONLY on the rescored card (see module doc).</span>
+        <span class="n">target</span><span class="p">[</span><span class="s2">"last_activity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">now</span>
+
+        <span class="c1"># RANKS BEFORE THE RECOMPUTE, so the write below can name every row it</span>
+        <span class="c1"># actually changed. `recompute_ranks` reassigns 1..N across every</span>
+        <span class="c1"># scored, non-terminal card and STRIPS the key from the rest — this</span>
+        <span class="c1"># verb's intent genuinely spans the whole board, which is why it is</span>
+        <span class="c1"># the one write here that must NOT declare `touched_ids=[task_id]`.</span>
+        <span class="c1"># Doing so would persist the rescored card and silently drop every</span>
+        <span class="c1"># neighbour's shifted rank, leaving duplicate and missing positions in</span>
+        <span class="c1"># a total order — a worse defect than the clobber the parameter fixes.</span>
+        <span class="n">ranks_before</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">):</span> <span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">}</span>
+
+        <span class="n">of</span> <span class="o">=</span> <span class="n">recompute_ranks</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span>
+        <span class="n">new_r</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">)</span>
+
+        <span class="c1"># `.get` on both sides so a card gaining or LOSING its rank key counts</span>
+        <span class="c1"># as changed; comparing only present keys would miss the strip.</span>
+        <span class="n">shifted</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">tid</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">tid</span> <span class="o">:=</span> <span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">ranks_before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span> <span class="o">!=</span> <span class="n">t</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">)</span>
+        <span class="p">]</span>
+
+        <span class="n">target</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"comments"</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">stamp_comment_id</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"author"</span><span class="p">:</span> <span class="n">actor</span><span class="p">,</span>
+                    <span class="s2">"ts"</span><span class="p">:</span> <span class="n">now</span><span class="p">,</span>
+                    <span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"rescore: urgency </span><span class="si">{</span><span class="n">old_u</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">new_u</span><span class="si">}</span><span class="s2">, "</span>
+                        <span class="sa">f</span><span class="s2">"importance </span><span class="si">{</span><span class="n">old_i</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">new_i</span><span class="si">}</span><span class="s2">, "</span>
+                        <span class="sa">f</span><span class="s2">"rank </span><span class="si">{</span><span class="n">old_r</span><span class="si">}</span><span class="s2">-&gt;</span><span class="si">{</span><span class="n">new_r</span><span class="si">}</span><span class="s2"> (of </span><span class="si">{</span><span class="n">of</span><span class="si">}</span><span class="s2">)"</span>
+                    <span class="p">),</span>
+                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"rescore"</span><span class="p">,</span>
+                    <span class="s2">"rescore"</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">"urgency"</span><span class="p">:</span> <span class="p">[</span><span class="n">old_u</span><span class="p">,</span> <span class="n">new_u</span><span class="p">],</span>
+                        <span class="s2">"importance"</span><span class="p">:</span> <span class="p">[</span><span class="n">old_i</span><span class="p">,</span> <span class="n">new_i</span><span class="p">],</span>
+                        <span class="s2">"rank"</span><span class="p">:</span> <span class="p">[</span><span class="n">old_r</span><span class="p">,</span> <span class="n">new_r</span><span class="p">],</span>
+                        <span class="s2">"of"</span><span class="p">:</span> <span class="n">of</span><span class="p">,</span>
+                    <span class="p">},</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="c1"># `task_id` is listed EXPLICITLY and not left to the diff: a rescore</span>
+        <span class="c1"># that does not move the card still rewrites its axes, `scored_at`,</span>
+        <span class="c1"># `last_activity` and appends the audit comment, and none of that</span>
+        <span class="c1"># shows up as a rank change.</span>
+        <span class="n">_model</span><span class="o">.</span><span class="n">_save_doc_unlocked</span><span class="p">(</span>
+            <span class="n">doc</span><span class="p">,</span>
+            <span class="n">tasks_path</span><span class="p">,</span>
+            <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span>
+            <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">task_id</span><span class="p">,</span> <span class="o">*</span><span class="n">shifted</span><span class="p">],</span>
+        <span class="p">)</span>
+        <span class="n">result_task</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+
+    <span class="n">_emit_card_event</span><span class="p">(</span>
+        <span class="s2">"rank_changed"</span><span class="p">,</span>
+        <span class="n">task_id</span><span class="p">,</span>
+        <span class="n">actor</span><span class="o">=</span><span class="n">actor</span><span class="p">,</span>
+        <span class="n">ts</span><span class="o">=</span><span class="n">now</span><span class="p">,</span>
+        <span class="n">extra</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"urgency"</span><span class="p">:</span> <span class="p">[</span><span class="n">old_u</span><span class="p">,</span> <span class="n">new_u</span><span class="p">],</span>
+            <span class="s2">"importance"</span><span class="p">:</span> <span class="p">[</span><span class="n">old_i</span><span class="p">,</span> <span class="n">new_i</span><span class="p">],</span>
+            <span class="s2">"rank"</span><span class="p">:</span> <span class="p">[</span><span class="n">old_r</span><span class="p">,</span> <span class="n">new_r</span><span class="p">],</span>
+            <span class="s2">"of"</span><span class="p">:</span> <span class="n">of</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">store</span><span class="o">=</span><span class="n">tasks_path</span><span class="p">,</span>
+        <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"task"</span><span class="p">:</span> <span class="n">result_task</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">:</span> <span class="n">new_r</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">:</span> <span class="n">of</span><span class="p">}</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"AXIS_MAX"</span><span class="p">,</span>
+    <span class="s2">"AXIS_MIN"</span><span class="p">,</span>
+    <span class="s2">"HIGH_THRESHOLD"</span><span class="p">,</span>
+    <span class="s2">"UNRANKED_STATUSES"</span><span class="p">,</span>
+    <span class="s2">"recompute_ranks"</span><span class="p">,</span>
+    <span class="s2">"rescore_task"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

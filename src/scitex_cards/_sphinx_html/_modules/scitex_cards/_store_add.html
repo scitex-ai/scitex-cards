@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_add &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_add</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_add</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""``add_task`` -- the INSERT half of the store's write surface.</span>
+
+<span class="sd">Extracted from :mod:`scitex_cards._store_mutate` (PURE MOVE -- no behaviour</span>
+<span class="sd">change), which re-exports ``add_task`` so ``from ._store_mutate import add_task``</span>
+<span class="sd">and ``from ._store import add_task`` both keep working.</span>
+
+<span class="sd">Split because `_store_mutate` had reached the repo's 512-line ceiling and</span>
+<span class="sd">``update_task`` could not gain the ``expected_revision`` parameter scitex-dev's</span>
+<span class="sd">reconciler needs -- five lines of headroom does not fit a signature, a docstring</span>
+<span class="sd">and a call site. The two verbs were the obvious seam: they share only helpers</span>
+<span class="sd">that already live in their own modules.</span>
+
+<span class="sd">The owner/creator FAIL-LOUD rules and the ambient-store guard travel with the</span>
+<span class="sd">function they protect, including the measured 2026-07-20 chain that produced</span>
+<span class="sd">them.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._model</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">TaskValidationError</span><span class="p">,</span>
+    <span class="n">_save_doc_unlocked</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">refuse_ambient_store_creation</span> <span class="k">as</span> <span class="n">_refuse_ambient_store_creation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_arg</span><span class="w"> </span><span class="kn">import</span> <span class="n">refuse_ineffective_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_card_lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">card_lock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_enum_clears</span> <span class="k">as</span> <span class="n">_resolve_enum_clears</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_events</span><span class="w"> </span><span class="kn">import</span> <span class="n">_emit_card_event</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_list</span><span class="w"> </span><span class="kn">import</span> <span class="n">_resolved_store</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_target</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_store_target</span>
+
+
+<div class="viewcode-block" id="add_task">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.add_task">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_task</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"deferred"</span><span class="p">,</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">assignee</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">parent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">depends_on</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">repo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">created_by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+    <span class="n">entry_points</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">expected_revision</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">extras</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Append a new task to ``store`` and persist via :func:`save_tasks`.</span>
+
+<span class="sd">    Returns the inserted task mapping (a fresh dict, not the underlying</span>
+<span class="sd">    YAML node) for convenient round-trip use by callers — the CLI prints</span>
+<span class="sd">    it, the MCP tools serialize it as the JSON result.</span>
+
+<span class="sd">    The ``**extras`` keyword catches operator-co-designed Task dataclass</span>
+<span class="sd">    fields (``task`` / ``project`` / ``host`` / ``agent`` / ``goal`` /</span>
+<span class="sd">    ``last_activity`` / ``blocker`` / ``pr_url`` / ``issue_url`` / ``kind``</span>
+<span class="sd">    + compute metadata ``job_id`` / ``command`` / ``started_at`` /</span>
+<span class="sd">    ``finished_at``) without an explosion of named parameters. ``None``</span>
+<span class="sd">    values are dropped; non-``None`` values flow into the new task dict</span>
+<span class="sd">    and the writer's validator checks closed enums (``status`` / ``kind`` /</span>
+<span class="sd">    ``blocker``) — but a bad VALUE only warns, never refuses, per the</span>
+<span class="sd">    2026-07-10 ruling (a status value must never cost someone their</span>
+<span class="sd">    card): the write lands and the warning is returned in</span>
+<span class="sd">    ``result["warnings"]`` (see :mod:`scitex_cards._validate` and</span>
+<span class="sd">    ``test__tolerated_warnings_reach_the_writer.py``). That warn-only</span>
+<span class="sd">    contract belongs to the STORE layer (shared-store writes, where the</span>
+<span class="sd">    bad row may be another, newer agent's). This verb is a SOURCE, so it</span>
+<span class="sd">    stays strict on ABOLISHED values like ``update_task`` / ``upsert_task``</span>
+<span class="sd">    and the board create handler: a caller-supplied ``status`` in</span>
+<span class="sd">    ``ABOLISHED_STATUSES`` (``"pending"``, abolished 2026-07-10) raises</span>
+<span class="sd">    ``TaskValidationError`` BEFORE the store guard, carrying the abolition</span>
+<span class="sd">    hint. A merely-UNKNOWN value is not refused — it may be a newer</span>
+<span class="sd">    agent's status, so it flows to the warn-only save path. Only</span>
+<span class="sd">    STRUCTURAL faults (duplicate id, missing id/title, ...) raise</span>
+<span class="sd">    ``TaskValidationError`` at save time. Unknown keys are accepted at this layer</span>
+<span class="sd">    (forward-compat); the validator decides whether they're shape-valid.</span>
+
+<span class="sd">    An explicit ``status=None`` is refused: ``None`` is the store's delete</span>
+<span class="sd">    signal, and a status-less card has no lane on the board, so it would</span>
+<span class="sd">    HIDE the card rather than create it. Omit ``status`` for the</span>
+<span class="sd">    ``'deferred'`` default, or set one of ``VALID_STATUSES``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TaskValidationError</span>
+<span class="sd">        On duplicate id or any other structural fault — `save_tasks`</span>
+<span class="sd">        re-runs the full validation gate before touching disk — on an</span>
+<span class="sd">        explicit ``status=None`` (a card cannot be born status-less), or</span>
+<span class="sd">        on an ABOLISHED ``status`` (``"pending"``, which carries the</span>
+<span class="sd">        abolition hint naming what to pick instead).</span>
+<span class="sd">    RevisionConflictError</span>
+<span class="sd">        When ``expected_revision`` is armed and the id is already held —</span>
+<span class="sd">        by a live row OR a tombstone (resurrection rides ``restore_task``,</span>
+<span class="sd">        never create). NOTHING is written: the winner's row, comments,</span>
+<span class="sd">        edges and roles are untouched.</span>
+
+<span class="sd">    ``expected_revision`` makes the create a COMPARE-AND-SET on absence,</span>
+<span class="sd">    and it is OPT-IN exactly like ``update_task``'s: ``None`` (the default)</span>
+<span class="sd">    is byte-identical to before. The fence closes the cross-reader race the</span>
+<span class="sd">    in-doc duplicate check cannot see — two writers on different containers</span>
+<span class="sd">    share PostgreSQL but not the file lock, so both can pass validation and</span>
+<span class="sd">    the second's upsert silently overwrites the first's card. Armed, the</span>
+<span class="sd">    loser is refused loudly instead.</span>
+
+<span class="sd">    On a create there is no prior revision to compare — compare against WHAT</span>
+<span class="sd">    does not exist — so the predicate is ABSENCE, not equality (the same</span>
+<span class="sd">    reason scitex-dev's store uses the ``NEW_RECORD`` sentinel rather than a</span>
+<span class="sd">    number). Pass any int to arm it; the value is the caller's fencing</span>
+<span class="sd">    declaration, echoed verbatim in the conflict report, and a ``bool`` or</span>
+<span class="sd">    non-int is refused up front. A tombstoned id counts as HELD: re-creating</span>
+<span class="sd">    a deleted card must go through ``restore_task`` (guarded update-only),</span>
+<span class="sd">    never through create.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_task</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._store</span><span class="w"> </span><span class="kn">import</span> <span class="n">_read_write_doc</span><span class="p">,</span> <span class="n">_resolve_creator_or_raise</span><span class="p">,</span> <span class="n">_utc_now_iso</span>
+
+    <span class="c1"># An EXPLICIT ``status=None`` must not reach the insert: None is the</span>
+    <span class="c1"># store's delete signal, and writing it would mint a status-less row</span>
+    <span class="c1"># with no lane on the board — the exact state this verb's contract</span>
+    <span class="c1"># forbids ("a card cannot be born status-less"). The board handler</span>
+    <span class="c1"># defaults the same payload to 'deferred'; the verb refuses it here so</span>
+    <span class="c1"># direct Python callers get a loud answer. BEFORE the store guard so a</span>
+    <span class="c1"># doomed insert never touches the store.</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TaskValidationError</span><span class="p">(</span>
+            <span class="s2">"add_task: status cannot be None — every card is born carrying "</span>
+            <span class="s2">"a decision. Omit 'status' for the 'deferred' default, or set "</span>
+            <span class="sa">f</span><span class="s2">"one of </span><span class="si">{</span><span class="n">_task</span><span class="o">.</span><span class="n">VALID_STATUSES</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Same ONE rule as `update_task` (the sibling write path): a `""` on a</span>
+    <span class="c1"># closed-enum field is a clear, so the key is simply NOT written on</span>
+    <span class="c1"># insert — rather than written as `""` for the validator to reject. A</span>
+    <span class="c1"># `status=""` is refused loudly (a card cannot be born status-less).</span>
+    <span class="n">_enum_in</span> <span class="o">=</span> <span class="n">_resolve_enum_clears</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="n">status</span><span class="p">,</span> <span class="o">**</span><span class="n">extras</span><span class="p">},</span> <span class="n">source</span><span class="o">=</span><span class="s2">"add_task"</span><span class="p">)</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">_enum_in</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span>
+    <span class="n">extras</span> <span class="o">=</span> <span class="n">_enum_in</span>
+    <span class="c1"># An ABOLISHED ``status`` must not reach the warn-only save path: the</span>
+    <span class="c1"># saver only WARNS on bad values (operator ruling 2026-07-10 — a status</span>
+    <span class="c1"># value must never cost someone their card ON THE SHARED STORE, where</span>
+    <span class="c1"># the bad row may be another, newer agent's), so without this a direct</span>
+    <span class="c1"># Python/MCP caller passing ``status="pending"`` would mint a row in a</span>
+    <span class="c1"># status abolished 2026-07-10 that no live view serves (measured</span>
+    <span class="c1"># 2026-10-14: the probe row reached the live board, warning only).</span>
+    <span class="c1"># Same source-strict class as the update/upsert/reopen/restore gates.</span>
+    <span class="c1"># Refusing the CREATE costs nobody their card — no card exists yet, and</span>
+    <span class="c1"># the caller retries with a legal status — so the ruling still holds</span>
+    <span class="c1"># where it applies (reads tolerate legacy rows; save_tasks never</span>
+    <span class="c1"># destroys another writer's row). A merely-UNKNOWN value is NOT refused</span>
+    <span class="c1"># here: it may be a newer agent's status (forward-compat), so it flows</span>
+    <span class="c1"># to the warn-only save path — the ``not-a-status`` tolerance pair in</span>
+    <span class="c1"># ``test__store.py`` pins that contract. BEFORE the store guard so a</span>
+    <span class="c1"># doomed insert never touches the store; ``""``/whitespace sentinels</span>
+    <span class="c1"># never reach here (refused above by ``_resolve_enum_clears``) and</span>
+    <span class="c1"># ``None`` neither (refused above as status-less).</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">_task</span><span class="o">.</span><span class="n">ABOLISHED_STATUSES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_task</span><span class="o">.</span><span class="n">TaskValidationError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"add_task: </span><span class="si">{</span><span class="n">_task</span><span class="o">.</span><span class="n">ABOLISHED_STATUSES</span><span class="p">[</span><span class="n">status</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="n">refuse_ineffective_store</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">verb</span><span class="o">=</span><span class="s2">"add_task"</span><span class="p">)</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">expected_revision</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">expected_revision</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expected_revision</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"add_task: expected_revision must be an int (the caller's fencing "</span>
+            <span class="sa">f</span><span class="s2">"declaration) or None (fence off); got </span><span class="si">{</span><span class="n">expected_revision</span><span class="si">!r}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="c1"># A write against a store that does not exist must not INVENT one when</span>
+    <span class="c1"># nothing named the path — that is how a decoy board accumulates and then</span>
+    <span class="c1"># gets imported over the real one. See the guard's docstring for the</span>
+    <span class="c1"># measured 2026-07-20 chain. An explicit `store` is the opt-in.</span>
+    <span class="c1">#</span>
+    <span class="c1"># The guard asks ONE question — "would this write MANUFACTURE a board?" —</span>
+    <span class="c1"># and answers it with `path.exists()`. So it must be handed the store's real</span>
+    <span class="c1"># LOCATION: the canonical database, which is what `save_tasks` writes and</span>
+    <span class="c1"># what `init-store` provisions. `_resolved_store` returns a DISPLAY LABEL</span>
+    <span class="c1"># (`&lt;db_dir&gt;/tasks.yaml`) that the store backend maps to that database —</span>
+    <span class="c1"># good enough to name a store in a message, never a thing on disk. The YAML</span>
+    <span class="c1"># tier was deleted (#512), so that label can NEVER exist, and passing it here</span>
+    <span class="c1"># made the guard refuse unconditionally: every `add` failed for any agent</span>
+    <span class="c1"># without $SCITEX_STORE_DSN while its own reads and updates succeeded, and the</span>
+    <span class="c1"># error told you to run `init-store` — which did not help, because the file</span>
+    <span class="c1"># it created was not the file being tested. Reported and reproduced by</span>
+    <span class="c1"># scitex-ui on 0.17.7. Guard the database, not the label.</span>
+    <span class="c1"># resolve_store_target, NOT resolve_db_path: the latter RAISES on a server</span>
+    <span class="c1"># target, and it raises while evaluating this ARGUMENT — so every write</span>
+    <span class="c1"># against PostgreSQL died here, before the guard it feeds ever ran. The</span>
+    <span class="c1"># guard itself is fine with a DSN (it returns early; a server store cannot</span>
+    <span class="c1"># be manufactured by a write). Handing it the target as written keeps the</span>
+    <span class="c1"># existing behaviour byte-identical and stops the coercion happening on</span>
+    <span class="c1"># the way in.</span>
+    <span class="n">_refuse_ambient_store_creation</span><span class="p">(</span><span class="n">resolve_store_target</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="n">store</span><span class="p">)</span>
+    <span class="n">resolved</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># FAIL-LOUD on a missing/blank OWNER (operator mandate 2026-06-26,</span>
+    <span class="c1"># constitution rule 2 "no silent fallbacks"). The OWNER is `assignee`</span>
+    <span class="c1"># OR `agent` (lock-step below). A card with neither reached a blank</span>
+    <span class="c1"># creator/assignee on the board + a fallback lane + an owner-less</span>
+    <span class="c1"># comment relay that silently no-op'd — so an owner is REQUIRED.</span>
+    <span class="c1"># `agent` arrives via **extras (operator-co-designed field).  # noqa: E501  # hook-bypass: line-limit</span>
+    <span class="n">_agent_in</span> <span class="o">=</span> <span class="n">extras</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agent"</span><span class="p">)</span>
+    <span class="n">_owner_in</span> <span class="o">=</span> <span class="n">assignee</span> <span class="ow">or</span> <span class="n">_agent_in</span> <span class="ow">or</span> <span class="s2">""</span>
+    <span class="n">_owner_in</span> <span class="o">=</span> <span class="n">_owner_in</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">_owner_in</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">_owner_in</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_owner_in</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">TaskValidationError</span><span class="p">(</span>
+            <span class="s2">"assignee is required — pass assignee=&lt;user&gt; (or agent=&lt;user&gt;); "</span>
+            <span class="s2">"creator+assignee are mandatory and an owner-less card is "</span>
+            <span class="s2">"rejected (no silent fallback; see constitution)."</span>
+        <span class="p">)</span>
+    <span class="c1"># RESOLVE the creator STRICTLY — raises a clear, actionable error when</span>
+    <span class="c1"># it can't be resolved (blank / "unknown"). Done BEFORE any write so a</span>
+    <span class="c1"># creatorless card never touches disk. (hook-bypass: line-limit)</span>
+    <span class="n">_creator</span> <span class="o">=</span> <span class="n">_resolve_creator_or_raise</span><span class="p">(</span><span class="n">created_by</span><span class="p">)</span>
+    <span class="n">new</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="nb">id</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">:</span> <span class="n">title</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="n">status</span><span class="p">}</span>
+    <span class="c1"># D11 partial-fix (ADR-0008): auto-stamp ``created_at`` +</span>
+    <span class="c1"># ``last_activity`` at insert time. ``created_at`` is the immutable</span>
+    <span class="c1"># insert stamp; ``last_activity`` starts equal and ticks on every</span>
+    <span class="c1"># subsequent successful update_task. Callers can override by passing</span>
+    <span class="c1"># the field explicitly (e.g. importers replaying historical state).</span>
+    <span class="n">_stamp</span> <span class="o">=</span> <span class="n">_utc_now_iso</span><span class="p">()</span>
+    <span class="n">new</span><span class="p">[</span><span class="s2">"created_at"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_stamp</span>
+    <span class="n">new</span><span class="p">[</span><span class="s2">"last_activity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_stamp</span>
+    <span class="c1"># A card BORN blocked starts its blocked-check clock now, stated rather than</span>
+    <span class="c1"># inferred. Without this the row carries no `blocked_at` and</span>
+    <span class="c1"># `_blocked_age_hours` falls back to `created_at` — which returns the RIGHT</span>
+    <span class="c1"># answer here, since for a card born blocked those two instants are the same.</span>
+    <span class="c1"># That is correct-by-luck, and the luck is spent the moment the fallback</span>
+    <span class="c1"># changes. Surfaced by grant 2026-07-30 while measuring why their blocker</span>
+    <span class="c1"># change produced no stamp; the fallback is load-bearing enough that a path</span>
+    <span class="c1"># relying on it silently should not exist.</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"blocked"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._stale.active_clocks</span><span class="w"> </span><span class="kn">import</span> <span class="n">FIELD_BLOCKED_AT</span>
+
+        <span class="n">new</span><span class="p">[</span><span class="n">FIELD_BLOCKED_AT</span><span class="p">]</span> <span class="o">=</span> <span class="n">_stamp</span>
+    <span class="c1"># `created_by` — the creating USER, STRICTLY resolved above (never a</span>
+    <span class="c1"># blank/"unknown" placeholder). Drives the board detail ROLES section +</span>
+    <span class="c1"># ADR-0009's creator auto-subscribe. (hook-bypass: line-limit)</span>
+    <span class="n">new</span><span class="p">[</span><span class="s2">"created_by"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_creator</span>
+    <span class="k">if</span> <span class="n">scope</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="s2">"scope"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scope</span>
+    <span class="c1"># Keep `agent` + `assignee` in LOCK-STEP: whichever the caller supplied,</span>
+    <span class="c1"># BOTH are stamped to the resolved owner so the board/relay/notify never</span>
+    <span class="c1"># see an owner-less or half-owned card (mirrors `reassign_task`). The</span>
+    <span class="c1"># `agent` half is set from **extras after this block; force it here so</span>
+    <span class="c1"># an assignee-only OR agent-only call yields a fully-owned card. The</span>
+    <span class="c1"># explicit `agent` extra (if any) is overwritten with the same owner.</span>
+    <span class="n">new</span><span class="p">[</span><span class="s2">"assignee"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_owner_in</span>
+    <span class="n">extras</span><span class="p">[</span><span class="s2">"agent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_owner_in</span>
+    <span class="k">if</span> <span class="n">priority</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="s2">"priority"</span><span class="p">]</span> <span class="o">=</span> <span class="n">priority</span>
+    <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="s2">"parent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">parent</span>
+    <span class="k">if</span> <span class="n">note</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="s2">"note"</span><span class="p">]</span> <span class="o">=</span> <span class="n">note</span>
+    <span class="k">if</span> <span class="n">depends_on</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="s2">"depends_on"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">depends_on</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">blocks</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="s2">"blocks"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">blocks</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">repo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="s2">"repo"</span><span class="p">]</span> <span class="o">=</span> <span class="n">repo</span>
+    <span class="c1"># Operator-co-designed surface (TG 9667) + compute metadata</span>
+    <span class="c1"># (ADR-0002). Forwarded through **extras so callers don't have to</span>
+    <span class="c1"># match a long explicit parameter list and the writer's validator</span>
+    <span class="c1"># gates the closed enums.</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">extras</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">new</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="c1"># Lock for the FULL read-modify-write — without this, two concurrent</span>
+    <span class="c1"># writers each load a stale snapshot and the second `save_tasks` call</span>
+    <span class="c1"># silently clobbers the first writer's insert. See</span>
+    <span class="c1"># tests/scitex_cards/test__store.py::test_two_concurrent_writers...</span>
+    <span class="c1"># COLLECT the tolerated-value warnings this insert raises -- see the note at</span>
+    <span class="c1"># the result assembly below, and `_tolerated` for what went unseen.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._tolerated</span><span class="w"> </span><span class="kn">import</span> <span class="n">collect</span> <span class="k">as</span> <span class="n">_collect_tolerated</span>
+
+    <span class="k">with</span> <span class="n">_collect_tolerated</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span> <span class="k">as</span> <span class="n">_tolerated</span><span class="p">,</span> <span class="n">card_lock</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="nb">id</span><span class="p">):</span>
+        <span class="c1"># `missing_ok=True` is gone deliberately. It meant "an absent store</span>
+        <span class="c1"># yields an empty doc", which against a database feeds an empty doc</span>
+        <span class="c1"># into this read-modify-write and lets the subsequent save delete every</span>
+        <span class="c1"># card absent from it. A missing database is a configuration error, not</span>
+        <span class="c1"># an empty board — see `_read_write_doc`.</span>
+        <span class="n">doc</span><span class="p">,</span> <span class="n">tasks</span> <span class="o">=</span> <span class="n">_read_write_doc</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">expected_revision</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Authoritative held-check, FRESHER than the snapshot above: it</span>
+            <span class="c1"># reads the live row (live OR tombstone — both block a create)</span>
+            <span class="c1"># rather than trusting a doc that a concurrent committer may have</span>
+            <span class="c1"># already invalidated. The mirror's absence guard below stays the</span>
+            <span class="c1"># arbiter for the residual race; this turns every already-held id</span>
+            <span class="c1"># into the SAME RevisionConflictError instead of splitting fresh</span>
+            <span class="c1"># readers (TaskValidationError duplicate) from stale ones.</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">._store_errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevisionConflictError</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">._store_single_card</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_card_or_raise</span>
+
+            <span class="n">_held</span><span class="p">,</span> <span class="n">_held_rev</span> <span class="o">=</span> <span class="n">read_card_or_raise</span><span class="p">(</span>
+                <span class="n">resolve_store_target</span><span class="p">(</span><span class="n">store</span><span class="p">),</span> <span class="nb">id</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">_held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">RevisionConflictError</span><span class="p">(</span><span class="nb">id</span><span class="p">,</span> <span class="n">expected_revision</span><span class="p">,</span> <span class="n">_held_rev</span><span class="p">)</span>
+        <span class="c1"># WIP-validation gate (operator standing direction via lead a2a</span>
+        <span class="c1"># `d99b8de6839d46e586e4ee692f43c1d9` + ``5acfbb5d0db44db8a7fa4f70c399d539``,</span>
+        <span class="c1"># 2026-06-12). WARN to stderr at the limit, HARD REFUSE at 2x — EXCEPT</span>
+        <span class="c1"># for the emergency band (``priority &lt;= 1``), which is never gated and</span>
+        <span class="c1"># is stamped with an audit comment when it lands over the cap. The whole</span>
+        <span class="c1"># policy — thresholds, exemption, refusal text, audit stamp — lives in</span>
+        <span class="c1"># ``_store_wip`` so it is readable in one screen; this is the same</span>
+        <span class="c1"># focused-sibling pattern as ``_store_enums`` / ``_store_verify``.</span>
+        <span class="c1"># See that module's header for the 2026-07-12 P0 the exemption closes.</span>
+        <span class="c1"># (hook-bypass: line-limit)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._store_wip</span><span class="w"> </span><span class="kn">import</span> <span class="n">enforce_wip_gate</span>
+
+        <span class="n">enforce_wip_gate</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">tasks</span><span class="p">,</span> <span class="n">now_iso</span><span class="o">=</span><span class="n">_stamp</span><span class="p">)</span>
+        <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+        <span class="c1"># DECLARE THE ROW — same reasoning as `update_task` below, and the</span>
+        <span class="c1"># enumeration is simpler: the only dict mutated here is `new`.</span>
+        <span class="c1"># `enforce_wip_gate` READS `tasks` to count the agent's open cards but</span>
+        <span class="c1"># its docstring is explicit that it "Mutates `new` in place (appends</span>
+        <span class="c1"># the audit comment)", so no other card is written. Without this, a</span>
+        <span class="c1"># single `add_task` re-asserts the caller's entire snapshot and reverts</span>
+        <span class="c1"># anything committed between its read and its write.</span>
+        <span class="n">_fenced</span> <span class="o">=</span> <span class="n">expected_revision</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">_mirror</span> <span class="o">=</span> <span class="n">_save_doc_unlocked</span><span class="p">(</span>
+            <span class="n">doc</span><span class="p">,</span>
+            <span class="n">resolved</span><span class="p">,</span>
+            <span class="n">tasks</span><span class="o">=</span><span class="n">tasks</span><span class="p">,</span>
+            <span class="n">touched_ids</span><span class="o">=</span><span class="p">[</span><span class="n">new</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]],</span>
+            <span class="n">absent_ids</span><span class="o">=</span><span class="p">[</span><span class="n">new</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="k">if</span> <span class="n">_fenced</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">_fenced</span> <span class="ow">and</span> <span class="n">_mirror</span> <span class="ow">and</span> <span class="n">_mirror</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"revision_skipped"</span><span class="p">):</span>
+            <span class="c1"># The commit race: someone took the id between the held-check</span>
+            <span class="c1"># above and the write. The row (and its comments/edges/roles —</span>
+            <span class="c1"># the guard refuses BEFORE the drop) is untouched; report the</span>
+            <span class="c1"># winner's revision so the caller can re-read instead of retrying</span>
+            <span class="c1"># blind.</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">._store_errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">RevisionConflictError</span>
+
+            <span class="k">raise</span> <span class="n">RevisionConflictError</span><span class="p">(</span>
+                <span class="n">new</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+                <span class="n">expected_revision</span><span class="p">,</span>
+                <span class="p">(</span><span class="n">_mirror</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"revision_found"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">new</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]),</span>
+            <span class="p">)</span>
+    <span class="c1"># C5: emit a canonical `created` card-event AFTER the card is durably</span>
+    <span class="c1"># persisted + the lock released. Fail-soft (the mutation already</span>
+    <span class="c1"># succeeded). Actor = the resolved creating user (same chain that</span>
+    <span class="c1"># `created_by` resolves through). (hook-bypass: line-limit)</span>
+    <span class="n">_emit_card_event</span><span class="p">(</span>
+        <span class="s2">"card_created"</span><span class="p">,</span>
+        <span class="nb">id</span><span class="p">,</span>
+        <span class="n">actor</span><span class="o">=</span><span class="n">new</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"created_by"</span><span class="p">),</span>
+        <span class="n">store</span><span class="o">=</span><span class="n">resolved</span><span class="p">,</span>
+        <span class="n">entry_points</span><span class="o">=</span><span class="n">entry_points</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="c1"># Liveness (assignee-liveness feature): the creator just touched the</span>
+    <span class="c1"># store → stamp its heartbeat; and surface the ASSIGNEE's liveness in</span>
+    <span class="c1"># the result so the caller learns immediately if it just assigned to a</span>
+    <span class="c1"># non-running agent. Both fail-soft (never break the durable write).</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._liveness</span><span class="w"> </span><span class="kn">import</span> <span class="n">_assignee_liveness</span><span class="p">,</span> <span class="n">_heartbeat</span>
+
+    <span class="n">_heartbeat</span><span class="p">(</span><span class="n">new</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"created_by"</span><span class="p">),</span> <span class="n">resolved</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+    <span class="n">_liveness</span> <span class="o">=</span> <span class="n">_assignee_liveness</span><span class="p">(</span><span class="n">new</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">),</span> <span class="n">resolved</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_liveness</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">"assignee_liveness"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_liveness</span>
+    <span class="c1"># Same shape as `assignee_liveness` above, same reason: a fact the caller</span>
+    <span class="c1"># needs, attached rather than logged past them. THIS verb is where it</span>
+    <span class="c1"># matters most -- all three `pending` cards created after that status was</span>
+    <span class="c1"># abolished came through `add_task`, each firing a warning into the server's</span>
+    <span class="c1"># stderr. Only when non-empty, so an ordinary insert is unchanged.</span>
+    <span class="k">if</span> <span class="n">_tolerated</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">"warnings"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">_tolerated</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="c1"># The three lifecycle clocks now live in `_store_clocks`, imported at the top of</span>
+<span class="c1"># this module and re-exported below. They moved out when a THIRD one was added</span>
+<span class="c1"># (`_clear_completion_stamp_on_leaving_done`) and this file passed the 512-line</span>
+<span class="c1"># limit: they are pure, they share one shape, and they are the only pieces of</span>
+<span class="c1"># this module another module reaches for by name. Existing imports from here</span>
+<span class="c1"># still resolve — see `__all__`.</span>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"add_task"</span><span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

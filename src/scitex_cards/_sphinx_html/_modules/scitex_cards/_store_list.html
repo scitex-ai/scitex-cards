@@ -1,0 +1,601 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scitex_cards._store_list &mdash; scitex-cards v0.57.1</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            scitex-cards
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#extras">Extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#rendering-backends">Rendering backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#task-schema">Task schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart.html#where-your-task-data-lives">Where your task data lives</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli_reference.html">CLI Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli_reference.html#universal-flags">Universal flags</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/scitex_cards.html">scitex_cards — Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#quick-start">Quick Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.list_agents"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentDirectoryPort.get_agent"><code class="docutils literal notranslate"><span class="pre">AgentDirectoryPort.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentIdentityError"><code class="docutils literal notranslate"><span class="pre">AgentIdentityError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo"><code class="docutils literal notranslate"><span class="pre">AgentInfo</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host_at_name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host_at_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.name"><code class="docutils literal notranslate"><span class="pre">AgentInfo.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.host"><code class="docutils literal notranslate"><span class="pre">AgentInfo.host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.status"><code class="docutils literal notranslate"><span class="pre">AgentInfo.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.AgentInfo.extra"><code class="docutils literal notranslate"><span class="pre">AgentInfo.extra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.DmExchangeError"><code class="docutils literal notranslate"><span class="pre">DmExchangeError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.list_agents"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.list_agents()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.EmptyAgentDirectory.get_agent"><code class="docutils literal notranslate"><span class="pre">EmptyAgentDirectory.get_agent()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.NotificationWatchUnavailable"><code class="docutils literal notranslate"><span class="pre">NotificationWatchUnavailable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskNotFoundError"><code class="docutils literal notranslate"><span class="pre">TaskNotFoundError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.TaskValidationError"><code class="docutils literal notranslate"><span class="pre">TaskValidationError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.ack_notifications"><code class="docutils literal notranslate"><span class="pre">ack_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.add_task"><code class="docutils literal notranslate"><span class="pre">add_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.canonical_agent_id"><code class="docutils literal notranslate"><span class="pre">canonical_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.comment_task"><code class="docutils literal notranslate"><span class="pre">comment_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.complete_task"><code class="docutils literal notranslate"><span class="pre">complete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dedup_agents"><code class="docutils literal notranslate"><span class="pre">dedup_agents()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.delete_task"><code class="docutils literal notranslate"><span class="pre">delete_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_hide"><code class="docutils literal notranslate"><span class="pre">dm_hide()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_list"><code class="docutils literal notranslate"><span class="pre">dm_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send"><code class="docutils literal notranslate"><span class="pre">dm_send()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.dm_send_document"><code class="docutils literal notranslate"><span class="pre">dm_send_document()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.get_task"><code class="docutils literal notranslate"><span class="pre">get_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.health"><code class="docutils literal notranslate"><span class="pre">health()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_clear"><code class="docutils literal notranslate"><span class="pre">help_clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.help_wait"><code class="docutils literal notranslate"><span class="pre">help_wait()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.list_tasks"><code class="docutils literal notranslate"><span class="pre">list_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.parse_agent_id"><code class="docutils literal notranslate"><span class="pre">parse_agent_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.poll_notifications"><code class="docutils literal notranslate"><span class="pre">poll_notifications()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reassign_task"><code class="docutils literal notranslate"><span class="pre">reassign_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.reopen_task"><code class="docutils literal notranslate"><span class="pre">reopen_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.rescore_task"><code class="docutils literal notranslate"><span class="pre">rescore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_agent_directory"><code class="docutils literal notranslate"><span class="pre">resolve_agent_directory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_store"><code class="docutils literal notranslate"><span class="pre">resolve_store()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.restore_task"><code class="docutils literal notranslate"><span class="pre">restore_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_collaborator"><code class="docutils literal notranslate"><span class="pre">set_collaborator()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_edge"><code class="docutils literal notranslate"><span class="pre">set_edge()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.set_subscriber"><code class="docutils literal notranslate"><span class="pre">set_subscriber()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks"><code class="docutils literal notranslate"><span class="pre">summarize_tasks()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.update_task"><code class="docutils literal notranslate"><span class="pre">update_task()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_cards.html#scitex_cards.watch_notifications"><code class="docutils literal notranslate"><span class="pre">watch_notifications()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">scitex-cards</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">scitex_cards._store_list</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for scitex_cards._store_list</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""The store's READ / QUERY surface: ``list_tasks``, ``summarize_tasks``, ``_match``.</span>
+
+<span class="sd">Extracted from :mod:`scitex_cards._store`, which had grown to 1,645 lines around two</span>
+<span class="sd">unrelated jobs — the WRITE surface (add / update / complete / delete / comment, the</span>
+<span class="sd">locked read-modify-write cycle, enum gating, event emission) and this, the read</span>
+<span class="sd">surface. They share nothing but a store path, and the read surface is the half that</span>
+<span class="sd">the fleet hits on every poll. ``_store`` re-exports every name defined here, so no</span>
+<span class="sd">caller had to move.</span>
+
+<span class="sd">THE DATABASE IS the store (see :mod:`scitex_cards._store_backend`) — no other</span>
+<span class="sd">backend and no way to select one. :func:`list_tasks` always reads through</span>
+<span class="sd">:func:`scitex_cards._model.load_tasks`, which reads the canonical database via</span>
+<span class="sd">:func:`scitex_cards._store._read_canonical_db_or_raise`. An unresolvable or</span>
+<span class="sd">unreadable store RAISES with an actionable message; there is no YAML chain and no</span>
+<span class="sd">bundled example left to fall back to (both were deleted 2026-07-19/21).</span>
+
+<span class="sd">This module used to also dispatch to a second, index-backed read path (the S2</span>
+<span class="sd">accelerator) when a set of runtime checks passed, and fell back to this</span>
+<span class="sd">Python-predicate path otherwise. That accelerator is DELETED (2026-07-21</span>
+<span class="sd">incident): once the database became canonical rather than a mirror, its</span>
+<span class="sd">freshness guard</span>
+<span class="sd">compared the DB's provenance stamp against a YAML file that no longer exists, so it</span>
+<span class="sd">refused to serve and fell back — and that fallback resolved to an empty bundled</span>
+<span class="sd">example, silently serving a blank board while claiming reads were merely slow. A</span>
+<span class="sd">mirror that can never again pass its own freshness check is not a slow path, it is</span>
+<span class="sd">dead code that fails dangerous. One read path, always exercised, always through the</span>
+<span class="sd">same ownership-guarded reader.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._model</span><span class="w"> </span><span class="kn">import</span> <span class="n">VALID_STATUSES</span><span class="p">,</span> <span class="n">load_tasks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">local_store_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._store_target</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_store_target</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._task</span><span class="w"> </span><span class="kn">import</span> <span class="n">_is_tombstoned</span>
+
+<span class="c1">#: Env var an agent sets to scope its default `list_tasks` / `summary` view. The</span>
+<span class="c1">#: CLI's `--scope` flag overrides this; pass `scope=""` in the Python API to see</span>
+<span class="c1">#: the unfiltered store.</span>
+<span class="n">ENV_SCOPE</span> <span class="o">=</span> <span class="s2">"SCITEX_CARDS_SCOPE"</span>
+
+<span class="c1">#: The one scope spelling that names an OWNER rather than a lens. Written by</span>
+<span class="c1">#: ``reassign_task`` and the help-card writer as ``f"agent:{who}"``; read here.</span>
+<span class="n">AGENT_SCOPE_PREFIX</span> <span class="o">=</span> <span class="s2">"agent:"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">agent_scope</span><span class="p">(</span><span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The canonical scope string naming ``agent_id``'s own slice."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">AGENT_SCOPE_PREFIX</span><span class="si">}{</span><span class="n">agent_id</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_owner_named_by</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The agent a scope names, or ``None`` when the scope is a LENS.</span>
+
+<span class="sd">    ``agent:scitex-ui`` -&gt; ``scitex-ui``; ``fleet`` / ``ecosystem`` /</span>
+<span class="sd">    ``project:x`` -&gt; ``None``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">scope</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">AGENT_SCOPE_PREFIX</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">scope</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">AGENT_SCOPE_PREFIX</span><span class="p">)</span> <span class="p">:]</span> <span class="ow">or</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_in_scope</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Does this card belong in the view named by ``scope``?</span>
+
+<span class="sd">    A LENS (``fleet``, ``ecosystem``, a project name) is matched exactly: it</span>
+<span class="sd">    names a view, and a card is filed under it or it is not.</span>
+
+<span class="sd">    ``agent:&lt;id&gt;`` IS NOT A LENS, it is an OWNER, and that is the distinction</span>
+<span class="sd">    this function exists to make. A card assigned to ``&lt;id&gt;`` is that agent's</span>
+<span class="sd">    work regardless of which lens a PEER happened to file it under, so it is</span>
+<span class="sd">    not excluded for carrying ``fleet``, ``ecosystem``, or no scope at all.</span>
+
+<span class="sd">    WHY THIS CHANGED, 2026-08-06. Exact equality here, combined with this</span>
+<span class="sd">    package's own MCP instructions telling every agent to "call list_tasks with</span>
+<span class="sd">    scope='agent:&lt;id&gt;' to see only your slice", hid work from the people</span>
+<span class="sd">    responsible for it. Measured on the CANONICAL store the day of the fix</span>
+<span class="sd">    (PostgreSQL — read through this package's own resolver, after a first pass</span>
+<span class="sd">    against a stale pre-migration ``cards.db`` produced numbers for the wrong</span>
+<span class="sd">    board): 441 open cards owned by an agent were excluded from that agent's</span>
+<span class="sd">    own scoped query, across 39 owners — 398 of them simply because nobody set</span>
+<span class="sd">    a scope when filing. The ``lead`` agent had 12 hidden and 0 visible, so its</span>
+<span class="sd">    slice query returned an empty board while it held work.</span>
+
+<span class="sd">    Reported independently by scitex-agent-container, scitex-ui and scitex-app,</span>
+<span class="sd">    none of whom were looking for it; each had followed the instruction and</span>
+<span class="sd">    reported "my slice" from it with confidence. The failure is silent by</span>
+<span class="sd">    construction — a filter that returns fewer rows looks exactly like a board</span>
+<span class="sd">    with fewer cards.</span>
+
+<span class="sd">    THE NARROWER FIX WAS CHOSEN DELIBERATELY. The proposal on the card was to</span>
+<span class="sd">    treat a MISSING scope as unknown and surface such cards in EVERYONE's view.</span>
+<span class="sd">    That fails safe but adds hundreds of other people's cards to every board,</span>
+<span class="sd">    and a human filtering that by hand reintroduces the same omission wearing</span>
+<span class="sd">    different clothes. Owner-matching surfaces each hidden card to exactly the</span>
+<span class="sd">    agent responsible for it and to nobody else.</span>
+
+<span class="sd">    A card whose scope names a DIFFERENT agent while being assigned to this one</span>
+<span class="sd">    matches both queries. That state is contradictory data, and showing it to</span>
+<span class="sd">    both parties is the honest rendering of it.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scope"</span><span class="p">)</span> <span class="o">==</span> <span class="n">scope</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="n">owner</span> <span class="o">=</span> <span class="n">_owner_named_by</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">)</span> <span class="o">==</span> <span class="n">owner</span> <span class="ow">or</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agent"</span><span class="p">)</span> <span class="o">==</span> <span class="n">owner</span>
+
+
+<span class="c1">#: The LOCAL task-file path for a store, NOT the resolved store target (which</span>
+<span class="c1">#: may be a PostgreSQL DSN). Defined once in :mod:`scitex_cards._paths`; this</span>
+<span class="c1">#: private alias keeps every existing call site and the ``_store`` re-export</span>
+<span class="c1">#: working unchanged. See that function's docstring for why the old name was</span>
+<span class="c1">#: wrong and why the value is still needed.</span>
+<span class="n">_resolved_store</span> <span class="o">=</span> <span class="n">local_store_path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_default_scope</span><span class="p">(</span><span class="n">arg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Resolve a scope argument, honoring ``$SCITEX_CARDS_SCOPE`` as the default.</span>
+
+<span class="sd">    ``None`` (caller didn't pass anything) → env var if set, else ``None``</span>
+<span class="sd">    (no filter).</span>
+<span class="sd">    Empty string ``""`` → caller explicitly opted out of filtering.</span>
+<span class="sd">    Non-empty string → used as-is.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">arg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ENV_SCOPE</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">env</span> <span class="k">if</span> <span class="n">env</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">arg</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">arg</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_match</span><span class="p">(</span>
+    <span class="n">task</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">assignee</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">statuses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">agent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">repo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+    <span class="n">blocker</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">id_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">blocking_me</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">overdue</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""String-equality + predicate filter. ``None`` / empty = no constraint.</span>
+
+<span class="sd">    Filter semantics (per PR #66 / ADR-0008 D2 + D10):</span>
+<span class="sd">      - ``scope`` matches a LENS exactly, but an ``agent:&lt;id&gt;`` scope names</span>
+<span class="sd">        an OWNER and also matches any card assigned to ``&lt;id&gt;`` whatever</span>
+<span class="sd">        lens it carries — see :func:`_in_scope` for why, and for what it</span>
+<span class="sd">        cost while the two were the same comparison.</span>
+<span class="sd">      - ``status`` (single) and ``statuses`` (multi) are OR-combined: a</span>
+<span class="sd">        row matches if its status is in ``set([status]) ∪ set(statuses)``</span>
+<span class="sd">        (after dropping ``None``).</span>
+<span class="sd">      - ``blocker="__none"`` matches rows with no blocker field (the</span>
+<span class="sd">        explicit "no blocker named" filter the board's `/graph` uses).</span>
+<span class="sd">      - ``kind=None`` is NO filter; ``kind="task"`` matches both</span>
+<span class="sd">        explicit ``"task"`` AND ``absent`` rows (since absent ≡ "task"</span>
+<span class="sd">        per ADR-0002).</span>
+<span class="sd">      - ``id_prefix`` is a substring match on the front of ``id`` —</span>
+<span class="sd">        the cheap "find my project's rows" without remembering exact</span>
+<span class="sd">        ids.</span>
+<span class="sd">      - ``blocking_me`` is the BLOCKING-YOU predicate (board-v3 panel):</span>
+<span class="sd">        ``status == "blocked" AND blocker == "operator-decision"``.</span>
+<span class="sd">        Composes with the other filters via AND.</span>
+<span class="sd">      - a TOMBSTONED row (see :func:`scitex_cards._task._is_tombstoned`)</span>
+<span class="sd">        never matches, regardless of any other filter — see the 2026-07-21</span>
+<span class="sd">        tombstone change: ``delete_task`` keeps the row on disk forever, so</span>
+<span class="sd">        board reads must keep excluding it exactly as when it was</span>
+<span class="sd">        physically removed.</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">_is_tombstoned</span><span class="p">(</span><span class="n">task</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">scope</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_in_scope</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">assignee</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">assignee</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">agent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agent"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">agent</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">project</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"project"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">project</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">host</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"host"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">host</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">repo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"repo"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">repo</span><span class="p">:</span>  <span class="c1"># hook-bypass: line-limit</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">blocker</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">blocker</span> <span class="o">==</span> <span class="s2">"__none"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"blocker"</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"blocker"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">blocker</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">eff</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"task"</span>
+        <span class="k">if</span> <span class="n">eff</span> <span class="o">!=</span> <span class="n">kind</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">id_prefix</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">id_prefix</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="c1"># Union the single + multi status constraints. None and empty list</span>
+    <span class="c1"># collapse to "no constraint." When BOTH are provided, the union is</span>
+    <span class="c1"># checked (so callers can extend an existing single-status default).</span>
+    <span class="n">allowed</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">allowed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">statuses</span><span class="p">:</span>
+        <span class="n">allowed</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">statuses</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">allowed</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">blocking_me</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+        <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"blocked"</span> <span class="ow">and</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"blocker"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"operator-decision"</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">overdue</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._model</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_overdue</span> <span class="k">as</span> <span class="n">_is_overdue</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_overdue</span><span class="p">(</span><span class="n">task</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+
+<div class="viewcode-block" id="list_tasks">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.list_tasks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_tasks</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">assignee</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="c1"># PR #66 additions per ADR-0008 D2 / D10:</span>
+    <span class="n">statuses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">agent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">repo</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+    <span class="n">blocker</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">id_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">blocking_me</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">overdue</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Snapshot the store, then filter by any combination of fields.</span>
+
+<span class="sd">    Filter semantics:</span>
+
+<span class="sd">    - ``scope=None`` (default): use ``$SCITEX_CARDS_SCOPE`` if set, else</span>
+<span class="sd">      no filter. ``scope=""`` opts out of the env default explicitly.</span>
+<span class="sd">      ``scope="agent:&lt;id&gt;"`` names an OWNER, not a lens: it returns every</span>
+<span class="sd">      card assigned to ``&lt;id&gt;`` as well as those filed under that scope,</span>
+<span class="sd">      so work a peer filed under ``fleet`` or under no scope still reaches</span>
+<span class="sd">      the agent responsible for it (:func:`_in_scope`).</span>
+<span class="sd">    - ``assignee`` / ``agent`` / ``project`` / ``host`` / ``repo`` /</span>
+<span class="sd">      ``status``: ``None`` = no filter; any string = exact match.</span>
+<span class="sd">      (Generic Req 8 — no fuzzy / glob; callers compose.) ``repo`` matches</span>
+<span class="sd">      the card's ``repo`` field (``owner/repo``) — the reusable seam a</span>
+<span class="sd">      producer uses to resolve repo-&gt;card at emit time (find-card verb).</span>
+<span class="sd">      (hook-bypass: line-limit)</span>
+<span class="sd">    - ``statuses`` (list) AND ``status`` (single) are OR-combined.</span>
+<span class="sd">    - ``blocker="__none"`` matches rows with no blocker field; any other</span>
+<span class="sd">      value is an exact match (closed-enum gating at the CLI layer).</span>
+<span class="sd">    - ``kind="task"`` matches both explicit ``"task"`` AND absent rows</span>
+<span class="sd">      (since absent ≡ ``"task"`` per ADR-0002).</span>
+<span class="sd">    - ``id_prefix`` matches the front of ``id`` (cheap project-rollup</span>
+<span class="sd">      lookup without exact id).</span>
+<span class="sd">    - ``blocking_me=True`` is the board's BLOCKING-YOU predicate</span>
+<span class="sd">      (``status == "blocked" AND blocker == "operator-decision"``);</span>
+<span class="sd">      composes with the other filters via AND.</span>
+
+<span class="sd">    The returned list contains fresh dicts, safe to mutate without</span>
+<span class="sd">    affecting the on-disk store (no save here).</span>
+
+<span class="sd">    Reads always go through :func:`scitex_cards._model.load_tasks`, which reads the</span>
+<span class="sd">    ONE canonical database and raises rather than returning an empty or</span>
+<span class="sd">    stale document when the store cannot be resolved (see the module docstring —</span>
+<span class="sd">    the S2 index-backed accelerator that used to dispatch here is deleted).</span>
+<span class="sd">    """</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="n">scope_eff</span> <span class="o">=</span> <span class="n">_default_scope</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+    <span class="c1"># tolerant=True: this is a PURE read — nothing it returns is written back,</span>
+    <span class="c1"># so one unreadable row must not blank the whole board. The mutate verbs</span>
+    <span class="c1"># keep the strict door, where omitting a row would DELETE it.</span>
+    <span class="n">tasks</span> <span class="o">=</span> <span class="n">load_tasks</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="n">tolerant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="nb">dict</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span>
+        <span class="k">if</span> <span class="n">_match</span><span class="p">(</span>
+            <span class="n">t</span><span class="p">,</span>
+            <span class="n">scope</span><span class="o">=</span><span class="n">scope_eff</span><span class="p">,</span>
+            <span class="n">assignee</span><span class="o">=</span><span class="n">assignee</span><span class="p">,</span>
+            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span>
+            <span class="n">statuses</span><span class="o">=</span><span class="n">statuses</span><span class="p">,</span>
+            <span class="n">agent</span><span class="o">=</span><span class="n">agent</span><span class="p">,</span>
+            <span class="n">project</span><span class="o">=</span><span class="n">project</span><span class="p">,</span>
+            <span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span>
+            <span class="n">repo</span><span class="o">=</span><span class="n">repo</span><span class="p">,</span>  <span class="c1"># hook-bypass: line-limit</span>
+            <span class="n">blocker</span><span class="o">=</span><span class="n">blocker</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span>
+            <span class="n">id_prefix</span><span class="o">=</span><span class="n">id_prefix</span><span class="p">,</span>
+            <span class="n">blocking_me</span><span class="o">=</span><span class="n">blocking_me</span><span class="p">,</span>
+            <span class="n">overdue</span><span class="o">=</span><span class="n">overdue</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="summarize_tasks">
+<a class="viewcode-back" href="../../api/scitex_cards.html#scitex_cards.summarize_tasks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">summarize_tasks</span><span class="p">(</span>
+    <span class="n">store</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">assignee</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return numeric progress counts grouped by status, scope, assignee.</span>
+
+<span class="sd">    Output shape (always present keys):</span>
+
+<span class="sd">    ::</span>
+
+<span class="sd">        {</span>
+<span class="sd">          "store": "/abs/path/to/cards.db",</span>
+<span class="sd">          "total": int,</span>
+<span class="sd">          "by_status": {&lt;status&gt;: int, ...},  # one key per VALID_STATUSES</span>
+<span class="sd">          "by_scope": {&lt;scope|""&gt;: int, ...},</span>
+<span class="sd">          "by_assignee": {&lt;assignee|""&gt;: int, ...},</span>
+<span class="sd">        }</span>
+
+<span class="sd">    Tasks with no scope / assignee bucket under the empty string ``""``.</span>
+<span class="sd">    The ``by_status`` map is densified to all :data:`VALID_STATUSES` so</span>
+<span class="sd">    consumers (web UI, progress widgets) don't have to special-case</span>
+<span class="sd">    zero-count keys.</span>
+
+<span class="sd">    AGGREGATED IN PYTHON, ON PURPOSE. It could be a handful of ``GROUP BY``</span>
+<span class="sd">    queries, and that is precisely the temptation to resist: a second</span>
+<span class="sd">    aggregation written in SQL is a second implementation to keep in step with</span>
+<span class="sd">    this one, and it is not covered by the equality proof that makes</span>
+<span class="sd">    :func:`list_tasks` safe to switch. One path at a time, each proven</span>
+<span class="sd">    identical before the next.</span>
+
+<span class="sd">    (This paragraph said "Still YAML-only, ON PURPOSE" until 2026-08-09. That</span>
+<span class="sd">    was false and had become misleading: the counts come from ``load_tasks``,</span>
+<span class="sd">    which reads whatever the canonical resolver resolves -- PostgreSQL on this</span>
+<span class="sd">    fleet. The stale word is what made the mislabelled ``store`` key below look</span>
+<span class="sd">    intentional rather than wrong.)</span>
+<span class="sd">    """</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="n">_resolved_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+    <span class="c1"># tolerant=True: this is a PURE read — nothing it returns is written back,</span>
+    <span class="c1"># so one unreadable row must not blank the whole board. The mutate verbs</span>
+    <span class="c1"># keep the strict door, where omitting a row would DELETE it.</span>
+    <span class="n">tasks</span> <span class="o">=</span> <span class="n">load_tasks</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="n">tolerant</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">scope_eff</span> <span class="o">=</span> <span class="n">_default_scope</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+    <span class="n">by_status</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">VALID_STATUSES</span><span class="p">}</span>
+    <span class="n">by_scope</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">by_assignee</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_match</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">scope_eff</span><span class="p">,</span> <span class="n">assignee</span><span class="o">=</span><span class="n">assignee</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">st</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">st</span> <span class="ow">in</span> <span class="n">by_status</span><span class="p">:</span>
+            <span class="n">by_status</span><span class="p">[</span><span class="n">st</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">sc</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scope"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span>
+        <span class="n">by_scope</span><span class="p">[</span><span class="n">sc</span><span class="p">]</span> <span class="o">=</span> <span class="n">by_scope</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">asg</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"assignee"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span>
+        <span class="n">by_assignee</span><span class="p">[</span><span class="n">asg</span><span class="p">]</span> <span class="o">=</span> <span class="n">by_assignee</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">asg</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="c1"># THE STORE LABEL COMES FROM THE RESOLVER, NOT FROM A COMPOSED PATH.</span>
+        <span class="c1">#</span>
+        <span class="c1"># It used to report `_resolved_store(store)` -- the LEGACY path</span>
+        <span class="c1"># resolver -- while the counts above came from `load_tasks`, which</span>
+        <span class="c1"># reads the canonical store. Two different resolvers, one output, and</span>
+        <span class="c1"># nothing forced them to agree.</span>
+        <span class="c1">#</span>
+        <span class="c1"># Measured by scitex-storage 2026-08-09 on scitex-compute-04:</span>
+        <span class="c1">#   summarize_tasks -&gt; "store": "/home/agent/.scitex/cards/tasks.yaml"</span>
+        <span class="c1">#   resolve_store   -&gt; "postgresql://scitex_cards@127.0.0.1:5432/..."</span>
+        <span class="c1">#   on disk         -&gt; NO tasks.yaml, NO cards.db; only a lockfile for</span>
+        <span class="c1">#                      a store file that does not exist</span>
+        <span class="c1"># The COUNTS were right (10 blocked / 24 done / 18 deferred matched</span>
+        <span class="c1"># PostgreSQL exactly). So it read the correct store and MISLABELLED it.</span>
+        <span class="c1">#</span>
+        <span class="c1"># Cosmetic in effect, dangerous in kind, and that is why it is fixed</span>
+        <span class="c1"># rather than noted: this package's own doctor calls the resolved path</span>
+        <span class="c1"># the SOLE store identity, and ADR-0016's failure mode BEGINS with</span>
+        <span class="c1"># someone believing the wrong path is authoritative. A verb that</span>
+        <span class="c1"># confidently prints a nonexistent tasks.yaml sends the next person</span>
+        <span class="c1"># debugging a board discrepancy to chase a file that cannot exist.</span>
+        <span class="c1"># Same family as the board silently serving a store nobody chose.</span>
+        <span class="s2">"store"</span><span class="p">:</span> <span class="n">resolve_store_target</span><span class="p">(</span><span class="n">store</span><span class="p">),</span>
+        <span class="s2">"total"</span><span class="p">:</span> <span class="n">total</span><span class="p">,</span>
+        <span class="s2">"by_status"</span><span class="p">:</span> <span class="n">by_status</span><span class="p">,</span>
+        <span class="s2">"by_scope"</span><span class="p">:</span> <span class="n">by_scope</span><span class="p">,</span>
+        <span class="s2">"by_assignee"</span><span class="p">:</span> <span class="n">by_assignee</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ENV_SCOPE"</span><span class="p">,</span>
+    <span class="s2">"_default_scope"</span><span class="p">,</span>
+    <span class="s2">"_match"</span><span class="p">,</span>
+    <span class="s2">"_resolved_store"</span><span class="p">,</span>
+    <span class="s2">"list_tasks"</span><span class="p">,</span>
+    <span class="s2">"summarize_tasks"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># EOF</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
