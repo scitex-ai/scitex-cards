@@ -24,7 +24,7 @@ USAGE, from anywhere:
     YNW_DUMP=./cards_dump.json.gz <venv>/python scripts/fleet-semantic-merge.py
 
 On ywata-note-win the venv with both deps is
-/home/ywatanabe/proj/scitex-cards/.venv/bin/python (.env-3.11 has psycopg but an
+~/proj/scitex-cards/.venv/bin/python (.env-3.11 has psycopg but an
 older scitex).
 """
 
