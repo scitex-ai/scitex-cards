@@ -266,7 +266,7 @@ def test_an_authenticated_request_reaches_the_handler():
 def test_exposing_the_board_without_a_password_refuses():
     """THE test. A password nobody is forced to set is a password nobody sets."""
     # Arrange
-    hosts = "192.168.11.121"
+    hosts = "192.0.2.10"
 
     # Act
     try:
@@ -285,7 +285,7 @@ def test_exposing_the_board_without_a_password_refuses():
 def test_the_refusal_names_the_variable_that_fixes_it():
     """A refusal that does not say what to set just looks like a crash."""
     # Arrange
-    hosts = "192.168.11.121"
+    hosts = "192.0.2.10"
 
     # Act
     try:
@@ -301,7 +301,7 @@ def test_the_refusal_names_the_variable_that_fixes_it():
 def test_a_whitespace_password_is_not_a_password():
     """A stray space in a shell export must not count as protection."""
     # Arrange
-    hosts = "192.168.11.121"
+    hosts = "192.0.2.10"
 
     # Act
     try:
@@ -317,7 +317,7 @@ def test_a_whitespace_password_is_not_a_password():
 def test_a_password_lets_the_same_exposure_through():
     """The other half: with a password, the LAN host is permitted."""
     # Arrange
-    hosts = "192.168.11.121"
+    hosts = "192.0.2.10"
 
     # Act
     assert_exposure_is_authenticated(hosts, "correct-horse")
