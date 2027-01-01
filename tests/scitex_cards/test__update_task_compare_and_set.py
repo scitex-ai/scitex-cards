@@ -17,6 +17,7 @@ import pytest
 
 from scitex_cards._store import add_task, get_task, update_task
 from scitex_cards._store_errors import RevisionConflictError
+from scitex_cards._validate import TaskValidationError
 
 
 def _revision(task_id="c1"):
@@ -128,6 +129,19 @@ def test_an_unchanged_update_keeps_its_revision(seeded, postgres_dsn):
 
     # Assert
     assert _revision(seeded) == revision
+
+
+@pytest.mark.parametrize("new_id", ["another-card", None])
+def test_update_rejects_an_id_change_before_resolving_the_store(tmp_path, new_id):
+    # Arrange
+    invalid_store = tmp_path / "missing"
+
+    # Act
+    call = partial(update_task, invalid_store, "original-card", id=new_id)
+
+    # Assert
+    with pytest.raises(TaskValidationError, match="id cannot be changed or cleared"):
+        call()
 
 
 # --------------------------------------------------------------------------

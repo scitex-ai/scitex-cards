@@ -127,7 +127,7 @@ def update_task(
     Any keyword argument becomes a field on the task. Passing ``None`` for
     a field DELETES it (matches the operator's mental model: "clear the
     scope" = `update_task(..., scope=None)`). To leave a field untouched,
-    just omit it.
+    just omit it. The card's id cannot be changed or cleared.
 
     ``expected_revision`` makes the write a COMPARE-AND-SET: pass the ``revision``
     you read and it lands only if nobody has written since. On a mismatch NOTHING
@@ -183,6 +183,8 @@ def update_task(
 
     if not task_id:
         raise TypeError("update_task() requires a non-empty task_id")
+    if fields.pop("id", task_id) != task_id:
+        raise _task.TaskValidationError("update_task: id cannot be changed or cleared")
     # Refuse control parameters BEFORE anything is read or locked, so a
     # doomed call never touches the store. See `_CONTROL_KWARGS` for why
     # each name is listed; the short version is that `**fields` would
