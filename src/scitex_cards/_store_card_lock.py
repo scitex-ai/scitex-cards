@@ -54,8 +54,7 @@ FILE_LOCK_LIMIT_S = 20.0
 #: which can still carry the setting of another client. The same ``tasks`` then
 #: had two different keys, and two writers of one card did not meet.
 _KEY = (
-    "hashtextextended('scitex-cards:' || 'tasks'::regclass::oid::text"
-    " || ':' || {}, 0)"
+    "hashtextextended('scitex-cards:' || 'tasks'::regclass::oid::text || ':' || {}, 0)"
 )
 _TIMEOUTS = (
     f"set_config('lock_timeout', '{LOCK_TIMEOUT}', true), "
@@ -96,7 +95,7 @@ _held: ContextVar["_Held | None"] = ContextVar("scitex_cards_held", default=None
 @contextlib.contextmanager
 def card_lock(
     path: str | Path, *card_ids: str, one_card: bool = False
-) -> Iterator[None]:
+) -> Iterator[str]:
     """Hold ``card_ids`` (none named: the whole board) for a read-change-write.
 
     Everything read inside the block is what the previous writer committed.
@@ -106,6 +105,9 @@ def card_lock(
     ``one_card`` is for a verb that uses only ``read_card_or_raise`` and
     ``write_card_or_raise``. Those need no schema check, which costs more than
     the card itself.
+
+    Yields the canonical database target of the held connection. The path
+    only selects the local file lock.
     """
     from ._db import init_schema
     from ._store_canonical_read import _guarded_connection
@@ -123,7 +125,7 @@ def card_lock(
             held.lock()
             token = _held.set(held)
             try:
-                yield
+                yield target
             finally:
                 _held.reset(token)
         finally:

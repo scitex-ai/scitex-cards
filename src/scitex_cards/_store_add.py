@@ -277,8 +277,10 @@ def add_task(
     # insert on that connection so a one-slot pool can serve this verb.
     from ._tolerated import collect as _collect_tolerated
 
-    target = resolve_store_target(store)
-    with _collect_tolerated(id) as _tolerated, card_lock(resolved, id, one_card=True):
+    with (
+        _collect_tolerated(id) as _tolerated,
+        card_lock(resolved, id, one_card=True) as target,
+    ):
         if expected_revision is not None:
             existing, revision = read_card_or_raise(target, id)
             if existing is not None:
