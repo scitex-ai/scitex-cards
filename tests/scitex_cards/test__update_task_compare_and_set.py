@@ -64,8 +64,13 @@ def seeded(postgres_dsn):
     writable cluster. Carried on the fixture so every consumer inherits it
     even if a future test forgets the bare param.
     """
-    add_task(id="c1", title="Original", status="deferred", assignee="tester",
-             created_by="tester")
+    add_task(
+        id="c1",
+        title="Original",
+        status="deferred",
+        assignee="tester",
+        created_by="tester",
+    )
     return "c1"
 
 
@@ -111,6 +116,18 @@ def test_omitting_the_guard_still_writes(seeded, postgres_dsn):
     merged = call(title="Plain")
     # Assert
     assert merged["title"] == "Plain"
+
+
+def test_an_unchanged_update_keeps_its_revision(seeded, postgres_dsn):
+    # Arrange
+    card = update_task(None, seeded, title="Updated")
+    revision = _revision(seeded)
+
+    # Act
+    update_task(None, seeded, last_activity=card["last_activity"])
+
+    # Assert
+    assert _revision(seeded) == revision
 
 
 # --------------------------------------------------------------------------

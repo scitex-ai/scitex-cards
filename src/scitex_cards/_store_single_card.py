@@ -114,7 +114,11 @@ def read_card_or_raise(target: str, task_id: str) -> tuple[dict | None, int | No
 
 
 def write_card_or_raise(
-    target: str, card: dict, *, expected_revision: int | None
+    target: str,
+    card: dict,
+    *,
+    expected_revision: int | None,
+    skip_unchanged: bool = False,
 ) -> dict:
     """Write ONE card back, as a compare-and-set on the revision it was read at.
 
@@ -139,7 +143,9 @@ def write_card_or_raise(
     ``WHERE tasks.revision = ?`` inside ``_insert_tasks`` is what makes the
     compare-and-set atomic; ``commit`` below is what ends it.
 
-    Returns the row counts ``_write_card`` returns.
+    With ``skip_unchanged``, preserve the mirror's update semantics: matching
+    content does not advance the revision, and an explicit revision requires
+    a changed row. Returns the row counts ``_write_card`` returns.
     """
     task_id = str(card.get("id") or "")
     if not task_id:
@@ -148,6 +154,19 @@ def write_card_or_raise(
     held = held_connection_for_write(target)
     conn = _guarded_connection(target) if held is None else held
     try:
+        if skip_unchanged:
+            conn.execute(_HASH_DDL)
+            previous = conn.execute(
+                f"SELECT hash FROM {HASH_TABLE} WHERE task_id = ?", (task_id,)
+            ).fetchone()
+            if previous is not None and previous["hash"] == _card_hash(card):
+                if expected_revision is not None:
+                    raise ValueError(
+                        "expected_revision guards exactly one row, but this write "
+                        "would touch 0: []. Omit expected_revision for an unchanged card."
+                    )
+                conn.rollback()
+                return {"tasks": 0, "comments": 0, "edges": 0, "roles": 0}
         counts = _write_card(conn, card, expected_revision=expected_revision)
         if counts.get("revision_skipped"):
             conn.rollback()
