@@ -294,7 +294,11 @@ def add_task(
             ).fetchall()
             enforce_wip_gate(new, tasks, now_iso=_stamp)
         write_card_or_raise(
-            target, new, expected_revision=expected_revision, expect_absent=True
+            target,
+            new,
+            expected_revision=expected_revision,
+            expect_absent=True,
+            check_store_payloads=True,
         )
     # C5: emit a canonical `created` card-event AFTER the card is durably
     # persisted + the lock released. Fail-soft (the mutation already

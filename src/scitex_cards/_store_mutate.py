@@ -244,13 +244,11 @@ def update_task(
     # maintainer of the package that abolished it, each firing this warning into
     # a place they never looked.
     from ._store_single_card import read_card_or_raise, write_card_or_raise
-    from ._store_target import resolve_store_target
     from ._tolerated import collect as _collect_tolerated
 
-    target = resolve_store_target(None)
     with (
         _collect_tolerated(task_id) as _tolerated,
-        card_lock(resolved, task_id, one_card=True),
+        card_lock(resolved, task_id, one_card=True) as target,
     ):
         task, _ = read_card_or_raise(target, task_id)
         if task is None or _task._is_tombstoned(task):
@@ -317,7 +315,11 @@ def update_task(
         # not sign. Those are different facts.
         _stamp_cancellation_attribution(task, prior_status, os.environ.get(ENV_AGENT))
         write_card_or_raise(
-            target, task, expected_revision=expected_revision, skip_unchanged=True
+            target,
+            task,
+            expected_revision=expected_revision,
+            skip_unchanged=True,
+            check_store_payloads=True,
         )
         result = dict(task)
         transitioned_to_done = fields.get("status") == "done" and prior_status != "done"

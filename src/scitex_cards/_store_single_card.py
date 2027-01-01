@@ -58,7 +58,7 @@ sidecar path.
 
 from __future__ import annotations
 
-from ._db_export import missing_payload_refusal
+from ._db_export import _repair, missing_payload_refusal
 from ._db_payload import card_from_payload
 from ._mirror_hashes import _HASH_DDL, HASH_TABLE, _card_hash
 from ._mirror_rows import _write_card
@@ -113,6 +113,30 @@ def read_card_or_raise(target: str, task_id: str) -> tuple[dict | None, int | No
                 conn.close()
 
 
+def _refuse_unrebuildable_rows(conn) -> None:
+    """Check missing payloads on the writer's connection without exporting."""
+    row = conn.execute(
+        "SELECT 'tasks' AS table_name, id, last_activity, NULL AS created_at,"
+        " NULL AS ts FROM tasks WHERE card_json IS NULL"
+        " UNION ALL SELECT 'users', id, NULL, created_at, NULL"
+        " FROM users WHERE record_json IS NULL"
+        " UNION ALL SELECT 'messages', id, NULL, NULL, ts"
+        " FROM messages WHERE record_json IS NULL LIMIT 1"
+    ).fetchone()
+    if row is not None:
+        table = row["table_name"]
+        if table == "tasks":
+            raise missing_payload_refusal(row["id"], row["last_activity"])
+        _repair(row, table)
+
+    # Legacy notifications can be reconstructed. Apply the export's rebuild
+    # rule only to those missing a payload.
+    for notification in conn.execute(
+        "SELECT * FROM notifications WHERE record_json IS NULL"
+    ):
+        _repair(notification, "notifications")
+
+
 def write_card_or_raise(
     target: str,
     card: dict,
@@ -120,6 +144,7 @@ def write_card_or_raise(
     expected_revision: int | None,
     skip_unchanged: bool = False,
     expect_absent: bool = False,
+    check_store_payloads: bool = False,
 ) -> dict:
     """Write ONE card back, as a compare-and-set on the revision it was read at.
 
@@ -150,6 +175,9 @@ def write_card_or_raise(
 
     With ``expect_absent``, insert only. A conflicting row raises a duplicate
     validation error, or a revision conflict if the caller requested fencing.
+
+    ``check_store_payloads`` preserves the missing-payload refusal for verbs
+    that previously loaded the whole store, without decoding healthy rows.
     """
     task_id = str(card.get("id") or "")
     if not task_id:
@@ -158,6 +186,8 @@ def write_card_or_raise(
     held = held_connection_for_write(target)
     conn = _guarded_connection(target) if held is None else held
     try:
+        if check_store_payloads:
+            _refuse_unrebuildable_rows(conn)
         if skip_unchanged:
             conn.execute(_HASH_DDL)
             previous = conn.execute(
