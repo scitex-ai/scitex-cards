@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scitex-cards"
-version = "0.57.2"
+version = "0.57.3"
 description = "Canonical task-card store with pluggable adapters (mermaid dependency graphs)"
 readme = "README.md"
 license = "AGPL-3.0-only"
@@ -92,15 +92,9 @@ dependencies = [
     # scitex-app/scitex-ui retired: every remaining consumer (i18n settings,
     # project_scope, context_processors, tag libraries, app shells) resolves
     # through scitex-sdk (verified against the published wheels).
-    # <4 is MEASURED, 2026-09-05: fastmcp 4.0.3 stopped holding mcp below
-    # 2.0, so an unbounded resolution now installs mcp 2.1.1, whose
-    # ServerSession no longer takes the initialization options positionally.
-    # `_mcp_channel.py` opens the live channel session with the 1.x shape and
-    # raises TypeError at the handshake (CI run 33935106759, every Python).
-    # The bound states the versions that actually pass; the port to mcp 2.x
-    # is its own card (cards-fresh-install-resolves-fastmcp-4-mcp-2-...),
-    # and this line must not outlive that decision.
-    "fastmcp>=2.0,<4",
+    # Keep older FastMCP releases out of the resolution with Pydantic 2.14.
+    # FastMCP 4 uses MCP SDK 2, but the channel still opens an SDK 1 session.
+    "fastmcp>=3.4.17,<4",
     "pydantic>=2,<3",
 ]
 
@@ -217,8 +211,8 @@ mcp = [
     # resolving, and now resolving to a COMPLETE install, is the point.
     #
     # Restated rather than left empty, per PS-214 -- see the `web` note above.
-    # Same <4 bound as `dependencies`, for the same measured reason.
-    "fastmcp>=2.0,<4",
+    # Keep the same compatibility range as the runtime dependency.
+    "fastmcp>=3.4.17,<4",
 ]
 postgres = [
     # KEPT DELIBERATELY, THOUGH IT IS NOW REDUNDANT: psycopg was promoted to a

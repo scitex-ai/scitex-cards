@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.57.3] - 2027-01-01
+
+- Require FastMCP 3.4.17 or newer within the 3.x series so the MCP server
+  works with Pydantic 2.14.
+
 ## [0.57.2] - 2027-01-01
 
 - Correct the first-use examples, connection settings, and CLI help.
