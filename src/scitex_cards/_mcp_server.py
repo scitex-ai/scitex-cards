@@ -23,7 +23,7 @@ not a safe MCP response contract.
 
 Import semantics
 ----------------
-``fastmcp`` is an OPTIONAL dependency (``pip install scitex-cards[all]``).
+``fastmcp`` is installed with the base package (``pip install scitex-cards``).
 Importing this module without fastmcp installed raises :class:`ImportError`
 with a clear install hint — it does NOT raise at ``import scitex_cards``
 time (the CLI guards the import; the MCP `start` verb surfaces the same

@@ -67,7 +67,7 @@ def failure_status(
         code = 503
         persistence_known = True
         observation = "the PostgreSQL driver was unavailable before the write"
-        action = "install `scitex-cards[all]`, then retry the command"
+        action = "run `pip install scitex-cards`, then retry the command"
     elif isinstance(exc, (StoreError, PostgresError)):
         code = 503
         persistence_known = persistence_known_absent

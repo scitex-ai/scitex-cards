@@ -1,7 +1,7 @@
 ---
 description: |
   [TOPIC] Installation
-  [DETAILS] pip install scitex-cards; the [web] extra adds the Django board;
+  [DETAILS] pip install scitex-cards includes the Django board and MCP server;
   PNG rendering needs mmdc or outbound kroki.io. Verify with
   `python -c "import scitex_cards"`.
 tags: [scitex-cards-installation]
@@ -11,7 +11,7 @@ tags: [scitex-cards-installation]
 
 ```bash
 # Recommended — uv resolver
-uv pip install scitex-cards[all]
+uv pip install scitex-cards
 
 # Plain pip also works
 pip install scitex-cards
@@ -23,7 +23,6 @@ System requirements: Python ≥ 3.10.
 
 | Extra   | Adds                                                        |
 |---------|-------------------------------------------------------------|
-| `web`   | Django + scitex-sdk for the `scitex-cards board`          |
 | `docs`  | Sphinx + RTD theme for building the documentation           |
 | `dev`   | pytest, pytest-cov, scitex-dev (test + audit toolchain)     |
 | `all`   | everything above                                            |

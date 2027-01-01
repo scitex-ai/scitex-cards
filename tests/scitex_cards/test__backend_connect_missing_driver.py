@@ -2,11 +2,9 @@
 # -*- coding: utf-8 -*-
 """A missing PostgreSQL driver must say what to install.
 
-THIS IS THE FAILURE A DEFAULT INSTALL ACTUALLY HITS. psycopg is declared in the
-``all`` / ``dev`` / ``postgres`` extras and NOT in ``mcp`` -- and ``mcp`` is
-what both deployment paths install, the host venv and the container recipe. So
-on a fresh machine the driver is simply absent, and the first thing to touch
-PostgreSQL is the thing that finds out.
+The base package declares psycopg as a runtime dependency. An incomplete
+installation can still lack the driver, so the connection error must explain
+how to install it.
 
 Measured 2026-07-31: every other check passed in exactly that state. The wheel
 contained ``_backend_connect``, ``connect()`` dispatched correctly, the schema
@@ -19,11 +17,10 @@ that the message carries the INSTALL COMMAND, because that is what turns a
 confusing outage into a five-minute repair.
 """
 
-from _banned import DRIVER, ENGINE  # noqa: F401
-
 import sys
 
 import pytest
+from _banned import DRIVER, ENGINE  # noqa: F401
 
 from scitex_cards._backend_connect import connect
 
@@ -32,7 +29,7 @@ PG_URL = "postgresql://scitex_cards@127.0.0.1:5432/scitex_cards"
 
 @pytest.fixture
 def psycopg_hidden():
-    """Make ``import psycopg`` fail, the way a default install does.
+    """Make ``import psycopg`` fail as in an incomplete installation.
 
     A real absence, not a patched function: the module is removed from
     ``sys.modules`` and a finder that refuses it is put at the FRONT of
@@ -86,10 +83,10 @@ def test_the_error_names_the_install_command(psycopg_hidden):
         message = str(exc)
 
     # Assert
-    assert "pip install 'scitex-cards[all]'" in message
+    assert "pip install scitex-cards" in message
 
 
-def test_the_error_explains_why_a_default_install_lacks_it(psycopg_hidden):
+def test_the_error_identifies_the_missing_driver(psycopg_hidden):
     # Arrange
     target = PG_URL
 
@@ -101,7 +98,7 @@ def test_the_error_explains_why_a_default_install_lacks_it(psycopg_hidden):
         message = str(exc)
 
     # Assert
-    assert "mcp" in message
+    assert "psycopg driver" in message
 
 
 def test_the_error_reports_the_target_it_was_given(psycopg_hidden):

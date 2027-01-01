@@ -195,10 +195,9 @@ def connect(
         # that fixes it, is the difference between a five-minute repair and a
         # confusing outage.
         raise ModuleNotFoundError(
-            "PostgreSQL support needs the psycopg driver, which is NOT "
-            "installed here. It ships in an optional extra that 'mcp' does not "
-            "include, so a default install has no driver:\n"
-            "    pip install 'scitex-cards[all]'\n"
+            "PostgreSQL support needs the psycopg driver, which is missing from "
+            "this environment. Install scitex-cards with its dependencies:\n"
+            "    pip install scitex-cards\n"
             "    (or add psycopg[binary]>=3.1 to whatever installs this env)\n"
             f"target was: {describe_store_target(target)!r}"
         ) from exc

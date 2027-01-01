@@ -198,9 +198,7 @@ def _check_channel_capable() -> dict[str, Any]:
         return {
             "ok": False,
             "detail": f"import scitex_cards._mcp_channel failed ({exc})",
-            "hint": (
-                "upgrade to scitex-cards>=0.7.32: pip install -U 'scitex-cards[all]'"
-            ),
+            "hint": ("upgrade to scitex-cards>=0.7.32: pip install -U scitex-cards"),
         }
     missing = [attr for attr in ("_serve", "_run") if not hasattr(channel, attr)]
     if missing:
@@ -209,7 +207,7 @@ def _check_channel_capable() -> dict[str, Any]:
             "detail": f"scitex_cards._mcp_channel missing {missing}",
             "hint": (
                 "upgrade to scitex-cards>=0.7.32 (the unified tools+channel "
-                "server): pip install -U 'scitex-cards[all]'"
+                "server): pip install -U scitex-cards"
             ),
         }
     return {
@@ -314,16 +312,24 @@ def health(
         # notification was ever created, with every card-side check green.
         # Reported as a FAILURE rather than an info line, because a split is not
         # a normal state.
-        _run_check("backend_mode", lambda: check_backend_mode(store), severity=DELIVERY),
+        _run_check(
+            "backend_mode", lambda: check_backend_mode(store), severity=DELIVERY
+        ),
         _run_check("agent_id", lambda: _check_agent_id(agent_id)),
-        _run_check("notifyd_alive", lambda: _check_notifyd_alive(store), severity=DELIVERY),
+        _run_check(
+            "notifyd_alive", lambda: _check_notifyd_alive(store), severity=DELIVERY
+        ),
         # Is anything actually being DELIVERED? notifyd_alive answers the
         # narrower "is the process ticking", and it was green throughout the
         # 2026-07-28 outage in which every tick failed to read the store and
         # the operator's DMs went undelivered for a day. A liveness signal that
         # only proves the loop is spinning is not a signal for what it exists
         # to do.
-        _run_check("delivery_liveness", lambda: _check_delivery_liveness(store), severity=DELIVERY),
+        _run_check(
+            "delivery_liveness",
+            lambda: _check_delivery_liveness(store),
+            severity=DELIVERY,
+        ),
         _run_check(
             "channel_drain",
             lambda: _check_channel_drain(soft_agent, store, unseen_threshold),
@@ -348,7 +354,9 @@ def health(
         # drain kept marking records seen. Delivery here is fire-and-forget, so
         # a name the client does not know does not delay a notification, it
         # destroys it — silently. This is the only check that asks the far end.
-        _run_check("channel_reaches_session", check_channel_reaches_session, severity=DELIVERY),
+        _run_check(
+            "channel_reaches_session", check_channel_reaches_session, severity=DELIVERY
+        ),
         # Did anything we pushed ever get CONFIRMED? channel_reaches_session
         # reads the launch line, which only exists when a Claude launcher is in
         # our ancestry — under a container runtime that supplies the allowlist
