@@ -145,7 +145,8 @@ def _emit(payload, *, as_json: bool, human: str) -> None:
         examples=(
             (
                 "{prog} add my-task 'Implement my-task' "
-                '--agent "$SCITEX_CARDS_AGENT_ID" --project scitex-cards',
+                '--status in_progress --agent "$SCITEX_CARDS_AGENT_ID" '
+                "--project scitex-cards",
                 "",
             ),
         ),
@@ -158,7 +159,7 @@ def _emit(payload, *, as_json: bool, human: str) -> None:
     type=_STATUS_CHOICE,
     default="deferred",
     show_default=True,
-    help="Initial status (closed enum — see VALID_STATUSES).",
+    help="If omitted, the card goes to the backlog (deferred) and can still be picked up.",
 )
 # Operator-co-designed surface (TG 9667).
 @click.option(
