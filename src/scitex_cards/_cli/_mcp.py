@@ -55,7 +55,7 @@ _SERVER_PATH = "scitex_cards._mcp_server:mcp"
 _CLI_NAME = "scitex-cards"
 
 _INSTALL_HINT = (
-    "scitex-cards MCP tools require the [mcp] extra:\n  pip install 'scitex-cards[all]'"
+    "MCP dependencies are missing. Install scitex-cards with its dependencies."
 )
 
 
@@ -147,9 +147,7 @@ def _attach_unified_start(group: click.Group) -> None:
         "-y",
         "--yes",
         is_flag=True,
-        help=(
-            "Skip confirmation (no-op for default stdio; reserved for HTTP mode)."
-        ),
+        help=("Skip confirmation (no-op for default stdio; reserved for HTTP mode)."),
     )
     def start(http, tools_only, host, port, dry_run, yes) -> None:
         _ = yes  # accepted for §2 compliance; no interactive prompt today

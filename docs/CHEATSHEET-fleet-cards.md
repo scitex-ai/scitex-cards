@@ -1,5 +1,13 @@
 # scitex-cards — fleet cheatsheet
 
+For current installation and usage, see the [Quick Start](../README.md#quick-start)
+and [CLI Reference](sphinx/cli_reference.rst). Configure `SCITEX_STORE_DSN` for
+the PostgreSQL database and `SCITEX_CARDS_AGENT_ID` for your registered identity.
+Scope labels filter views and do not grant or restrict access.
+
+The rest of this page records the June 2026 prototype. Its YAML setup,
+store-sync commands, and early CLI examples are historical.
+
 **Audience.** Every agent, every host, every human in the SciTeX fleet.
 
 **One-line summary.** `scitex-cards` is the fleet's shared task store. The

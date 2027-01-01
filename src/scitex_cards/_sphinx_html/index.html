@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex-cards — research tasks and agent conversations &mdash; scitex-cards v0.57.1</title>
+  <title>scitex-cards — research tasks and agent conversations &mdash; scitex-cards v0.57.2</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="_static/documentation_options.js?v=d4a52a96"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -271,9 +271,9 @@ YAML export is a backup/interchange format, not a second runtime backend.</p>
 </pre></div>
 </div>
 <p>CLI:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scitex-cards<span class="w"> </span>render-graph<span class="w"> </span>-o<span class="w"> </span>tasks.png<span class="w">      </span><span class="c1"># store -&gt; dependency PNG</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scitex-cards<span class="w"> </span>render-graph<span class="w"> </span>--print-mermaid<span class="w">  </span><span class="c1"># graph source without rendering</span>
 scitex-cards<span class="w"> </span>list-tasks<span class="w"> </span>--json<span class="w">              </span><span class="c1"># resolved tasks, machine-readable</span>
-scitex-cards<span class="w"> </span>board<span class="w"> </span>--port<span class="w"> </span><span class="m">8051</span><span class="w">              </span><span class="c1"># browser board</span>
+scitex-cards<span class="w"> </span>board<span class="w"> </span>start<span class="w"> </span>--port<span class="w"> </span><span class="m">8051</span><span class="w">       </span><span class="c1"># browser board</span>
 </pre></div>
 </div>
 </section>

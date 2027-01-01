@@ -1,0 +1,7 @@
+{
+  "reminders": {
+    "interval_minutes": 5,
+    "escalate_after": 3,
+    "escalate_priority": 1
+  }
+}

@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.57.2] - 2027-01-01
+
+- Correct the first-use examples, connection settings, and CLI help.
+- Explain where graph data goes when PNG rendering falls back to a remote service.
+- Report a GitHub search timeout as a concise CLI error.
+- Use a documentation-only address in the board host example.
+
 ## [0.57.1] - 2026-12-31
 
 ### Fixed

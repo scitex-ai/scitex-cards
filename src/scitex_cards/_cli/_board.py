@@ -84,8 +84,7 @@ def _board_run_server(
         import django  # noqa: F401
     except ImportError:
         raise click.ClickException(
-            "The board needs the web extra. Install it with:\n"
-            "  pip install scitex-cards[all]"
+            "Django is missing. Install scitex-cards with its dependencies."
         ) from None
 
     _os.environ.setdefault(
@@ -126,7 +125,7 @@ def _board_run_server(
             "13316: noun-verb CLI convention, no bare-noun back-compat). "
             "Writes a pidfile at ~/.scitex/cards/board.pid so `stop` / "
             "`restart` / `status` work reliably from any terminal. "
-            "`board start --help` documents the web extra it requires."
+            "See `board start --help` for options."
         ),
         command_categories=(("Core", ("start", "stop", "restart", "status")),),
     ),
@@ -173,8 +172,7 @@ def board_group(ctx: click.Context) -> None:
         summary="Launch the board server (blocking, foreground).",
         description=(
             "Writes a pidfile at ~/.scitex/cards/board.pid so other "
-            "terminals can `board stop` / `board restart`. Requires the "
-            "web extra: pip install scitex-cards[all]."
+            "terminals can `board stop` / `board restart`."
         ),
         examples=(("{prog} board start --port 8051", "Serve on port 8051."),),
     ),

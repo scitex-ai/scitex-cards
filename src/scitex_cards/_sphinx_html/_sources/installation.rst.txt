@@ -4,7 +4,7 @@ Installation
 .. code-block:: bash
 
     # Recommended -- uv resolver
-    uv pip install "scitex-cards[all]"
+    uv pip install scitex-cards
 
     # Plain pip also works
     pip install scitex-cards
@@ -39,7 +39,8 @@ Rendering backends
 PNG output from ``scitex-cards render-graph`` needs **one** of:
 
 - ``mmdc`` (mermaid-cli, with a puppeteer/playwright chromium) on ``PATH``, or
-- outbound access to ``kroki.io`` (the automatic fallback).
+- outbound access to ``kroki.io`` (the fallback sends the graph source,
+  including card titles, if local rendering fails).
 
 Printing the mermaid source (``scitex-cards render-graph --print-mermaid``)
 needs neither.
