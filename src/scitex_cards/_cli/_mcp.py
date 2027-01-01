@@ -54,9 +54,7 @@ _SERVER_PATH = "scitex_cards._mcp_server:mcp"
 # what we ANNOUNCE is safe; renaming what we PUBLISH is not. See
 _CLI_NAME = "scitex-cards"
 
-_INSTALL_HINT = (
-    "MCP dependencies are missing. Install scitex-cards with its dependencies."
-)
+_INSTALL_HINT = "MCP dependencies are missing. Run: pip install scitex-cards"
 
 
 def _try_import_mcp():
