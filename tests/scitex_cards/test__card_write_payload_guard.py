@@ -3,6 +3,7 @@
 import ast
 from collections import Counter
 from contextlib import closing
+from json import JSONDecodeError
 from pathlib import Path
 
 import pytest
@@ -53,7 +54,7 @@ _PR = "https://github.com/example/research/pull/1"
 
 
 @pytest.fixture
-def store_beside_unreadable_user():
+def seeded_store():
     store = resolve_store_target(None)
     seed_db_from_doc(
         {
@@ -66,18 +67,34 @@ def store_beside_unreadable_user():
         store,
     )
     help_wait(agent="waiting", question="First question", host="test-host")
-    with closing(connect(store)) as conn:
-        conn.execute("UPDATE users SET record_json = NULL WHERE id = ?", (_USER,))
-        conn.commit()
     return store
 
 
+def _set_user_payload(store, payload):
+    with closing(connect(store)) as conn:
+        conn.execute("UPDATE users SET record_json = ? WHERE id = ?", (payload, _USER))
+        conn.commit()
+
+
+@pytest.fixture
+def store_beside_unreadable_user(seeded_store):
+    _set_user_payload(seeded_store, None)
+    return seeded_store
+
+
 @pytest.mark.parametrize("operation", ["add", "update", "complete", "link", "default"])
+@pytest.mark.parametrize(
+    ("payload", "error", "message"),
+    [
+        pytest.param(None, ExportRefused, _USER, id="missing"),
+        pytest.param("{", JSONDecodeError, "Expecting property name", id="malformed"),
+    ],
+)
 def test_strict_writers_refuse_an_unreadable_row(
-    store_beside_unreadable_user, operation
+    seeded_store, operation, payload, error, message
 ):
     # Arrange
-    store = store_beside_unreadable_user
+    _set_user_payload(seeded_store, payload)
     actions = {
         "add": lambda: add_task(
             id="new-card", title="New", status="deferred", assignee="a", created_by="a"
@@ -86,7 +103,7 @@ def test_strict_writers_refuse_an_unreadable_row(
         "complete": lambda: complete_task(task_id="open-card", by="a"),
         "link": lambda: complete_task(task_id="done-card", by="a", pr_url=_PR),
         "default": lambda: write_card_or_raise(
-            store,
+            seeded_store,
             {"id": "new-card", "title": "New", "status": "deferred"},
             expected_revision=None,
             expect_absent=True,
@@ -95,14 +112,25 @@ def test_strict_writers_refuse_an_unreadable_row(
 
     # Act
     # Assert
-    with pytest.raises(ExportRefused, match=_USER):
+    with pytest.raises(error, match=message):
         actions[operation]()
+
+
+def test_comment_still_works_beside_an_unreadable_row(store_beside_unreadable_user):
+    # Arrange
+    text = "Research note"
+
+    # Act
+    comment_task(task_id="open-card", text=text, by="a")
+    comments = get_task(task_id="open-card")["comments"]
+
+    # Assert
+    assert comments[-1]["text"] == text
 
 
 @pytest.mark.parametrize(
     ("operation", "card_id", "field", "expected"),
     [
-        ("comment", "open-card", "comments", "Research note"),
         ("help-create", "help-new-waiting", "note", "First question"),
         ("help-refresh", "help-waiting-waiting", "note", "Second question"),
         ("help-clear", "help-waiting-waiting", "status", "done"),
@@ -114,9 +142,6 @@ def test_existing_single_card_writers_still_work_beside_an_unreadable_row(
 ):
     # Arrange
     actions = {
-        "comment": lambda: comment_task(
-            task_id="open-card", text="Research note", by="a"
-        ),
         "help-create": lambda: help_wait(
             agent="new", question="First question", host="test-host"
         ),
@@ -132,8 +157,6 @@ def test_existing_single_card_writers_still_work_beside_an_unreadable_row(
     # Act
     actions[operation]()
     value = get_task(task_id=card_id)[field]
-    if field == "comments":
-        value = value[-1]["text"]
 
     # Assert
     assert value == expected

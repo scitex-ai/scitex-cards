@@ -58,7 +58,7 @@ sidecar path.
 
 from __future__ import annotations
 
-from ._db_export import _repair, missing_payload_refusal
+from ._db_export import export_doc, missing_payload_refusal
 from ._db_payload import card_from_payload
 from ._mirror_hashes import _HASH_DDL, HASH_TABLE, _card_hash
 from ._mirror_rows import _write_card
@@ -113,30 +113,6 @@ def read_card_or_raise(target: str, task_id: str) -> tuple[dict | None, int | No
                 conn.close()
 
 
-def _refuse_unrebuildable_rows(conn) -> None:
-    """Check missing payloads on the writer's connection without exporting."""
-    row = conn.execute(
-        "SELECT 'tasks' AS table_name, id, last_activity, NULL AS created_at,"
-        " NULL AS ts FROM tasks WHERE card_json IS NULL"
-        " UNION ALL SELECT 'users', id, NULL, created_at, NULL"
-        " FROM users WHERE record_json IS NULL"
-        " UNION ALL SELECT 'messages', id, NULL, NULL, ts"
-        " FROM messages WHERE record_json IS NULL LIMIT 1"
-    ).fetchone()
-    if row is not None:
-        table = row["table_name"]
-        if table == "tasks":
-            raise missing_payload_refusal(row["id"], row["last_activity"])
-        _repair(row, table)
-
-    # Legacy notifications can be reconstructed. Apply the export's rebuild
-    # rule only to those missing a payload.
-    for notification in conn.execute(
-        "SELECT * FROM notifications WHERE record_json IS NULL"
-    ):
-        _repair(notification, "notifications")
-
-
 def write_card_or_raise(
     target: str,
     card: dict,
@@ -176,9 +152,9 @@ def write_card_or_raise(
     With ``expect_absent``, insert only. A conflicting row raises a duplicate
     validation error, or a revision conflict if the caller requested fencing.
 
-    By default, refuse unrebuildable missing payloads anywhere in the store
-    without decoding healthy rows. Only existing verbs scoped to a single
-    card may opt out of checking unrelated rows.
+    By default, decode and check all payloads using the canonical exporter.
+    Only existing verbs scoped to a single card may opt out of checking
+    unrelated rows.
     """
     task_id = str(card.get("id") or "")
     if not task_id:
@@ -188,7 +164,7 @@ def write_card_or_raise(
     conn = _guarded_connection(target) if held is None else held
     try:
         if check_store_payloads:
-            _refuse_unrebuildable_rows(conn)
+            export_doc(conn=conn)
         if skip_unchanged:
             conn.execute(_HASH_DDL)
             previous = conn.execute(
