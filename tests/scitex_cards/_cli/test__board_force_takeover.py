@@ -342,7 +342,7 @@ _CHILD_CLI = "from scitex_cards._cli import main; main()"
 
 _needs_django = pytest.mark.skipif(
     importlib.util.find_spec("django") is None,
-    reason="the board needs the web extra: pip install scitex-cards[all]",
+    reason="the board needs Django: pip install scitex-cards",
 )
 
 

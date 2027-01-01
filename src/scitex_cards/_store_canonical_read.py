@@ -182,15 +182,13 @@ def _guarded_connection(target: str):
 def _store_errors() -> tuple[type[BaseException], ...]:
     """Every driver error class that can escape a store read.
 
-    Caught by MEANING rather than named literally, because the driver is an
-    OPTIONAL dependency (it ships in the `postgres` extra, not in a default
-    install). An install without it must not fail at the error-class lookup --
-    this is a read-MODIFY-write helper, so an exception escaping HERE is not a
-    clean failure, it is an unguarded one.
+    The standard installation includes psycopg. Looking up the driver error
+    classes lazily lets an incomplete installation fail at connection time
+    with the installation hint.
     """
     errors: list[type[BaseException]] = []
     try:
-        import psycopg  # noqa: PLC0415 -- optional dependency
+        import psycopg  # noqa: PLC0415
     except ModuleNotFoundError:
         return tuple(errors)
     errors.append(psycopg.Error)
@@ -267,7 +265,7 @@ def _missing_table_errors() -> tuple[type[BaseException], ...]:
     """
     errors: list[type[BaseException]] = []
     try:
-        from psycopg import errors as _pg_errors  # noqa: PLC0415 -- optional
+        from psycopg import errors as _pg_errors  # noqa: PLC0415
     except ModuleNotFoundError:
         return tuple(errors)
     errors.append(_pg_errors.UndefinedTable)

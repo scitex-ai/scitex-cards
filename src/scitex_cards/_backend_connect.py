@@ -168,8 +168,8 @@ def connect(
     on the live store; leaving it visible means the call sites get found while
     it is still cheap. Use column names.
 
-    ``psycopg`` is imported lazily so an install that never opens a store does
-    not need the driver present.
+    The standard installation includes ``psycopg``. Import it when opening
+    the store so an incomplete installation gets a targeted error.
     """
     # THE DOOR WHERE A GUESS DOES DAMAGE. Resolution is total and stays total;
     # opening is where a target that is not the store stops being a wrong string
@@ -179,21 +179,8 @@ def connect(
     backend = BACKEND_POSTGRES
 
     try:
-        import psycopg  # noqa: F401, PLC0415 -- optional dependency, resolved on demand
+        import psycopg  # noqa: F401, PLC0415 -- resolved on demand
     except ModuleNotFoundError as exc:  # pragma: no cover - environment-dependent
-        # A BARE ModuleNotFoundError NAMES THE SYMPTOM, NOT THE FIX. Measured
-        # 2026-07-31: psycopg is declared in the `all`, `dev` and `postgres`
-        # extras but NOT in `mcp`, and `mcp` is what both deployment paths
-        # install -- the host venv and the container recipe. So the driver is
-        # absent by default on every machine that has not asked for it, and the
-        # failure surfaces only when something first touches PostgreSQL, which
-        # is at cutover.
-        #
-        # Every other check passes in that state: the wheel contains this
-        # module, connect() dispatches correctly, the schema builds. The code is
-        # right and the environment cannot run it. Saying so, with the command
-        # that fixes it, is the difference between a five-minute repair and a
-        # confusing outage.
         raise ModuleNotFoundError(
             "PostgreSQL support needs the psycopg driver, which is missing from "
             "this environment. Install scitex-cards with its dependencies:\n"

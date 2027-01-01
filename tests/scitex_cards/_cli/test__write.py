@@ -1329,7 +1329,7 @@ def test_sync_apply_mentions_phase(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
-# mcp subgroup — env-dependent (graceful in both [mcp] installed / missing)   #
+# mcp subgroup — env-dependent (fastmcp installed or missing)   #
 # --------------------------------------------------------------------------- #
 def test_mcp_install_exits_zero():
     # Arrange

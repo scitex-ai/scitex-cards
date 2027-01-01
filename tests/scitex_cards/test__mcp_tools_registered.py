@@ -24,7 +24,7 @@ import asyncio
 
 import pytest
 
-pytest.importorskip("fastmcp", reason="MCP tools require the [mcp] extra")
+pytest.importorskip("fastmcp", reason="MCP tools require fastmcp")
 
 
 def _registered_names() -> set[str]:

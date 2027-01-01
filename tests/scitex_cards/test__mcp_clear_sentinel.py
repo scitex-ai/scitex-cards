@@ -28,7 +28,7 @@ import json
 
 import pytest
 
-pytest.importorskip("fastmcp", reason="MCP tools require the [mcp] extra")
+pytest.importorskip("fastmcp", reason="MCP tools require fastmcp")
 
 from scitex_cards._store import add_task  # noqa: E402
 
