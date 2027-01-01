@@ -145,7 +145,13 @@ def help_wait(
             from ._store_clocks import _clear_completion_stamp_on_leaving_done
 
             _clear_completion_stamp_on_leaving_done(existing, prior_status)
-            write_card_or_raise(target, existing, expected_revision=None)
+            write_card_or_raise(
+                target,
+                existing,
+                expected_revision=None,
+                # Help-wait refresh only reads and changes its own card.
+                check_store_payloads=False,
+            )
             return dict(existing)
         stamp = _utc_now_iso()
         new = {
@@ -160,7 +166,13 @@ def help_wait(
             "created_at": stamp,
             "last_activity": stamp,
         }
-        write_card_or_raise(target, new, expected_revision=None)
+        write_card_or_raise(
+            target,
+            new,
+            expected_revision=None,
+            # Help-wait can open its own card beside an unrelated broken row.
+            check_store_payloads=False,
+        )
         return dict(new)
 
 
@@ -190,7 +202,13 @@ def help_clear(
         target["status"] = "done"
         target.pop("blocker", None)
         target["last_activity"] = _utc_now_iso()
-        write_card_or_raise(store_target, target, expected_revision=None)
+        write_card_or_raise(
+            store_target,
+            target,
+            expected_revision=None,
+            # Help-clear has the same single-card scope as help-wait refresh.
+            check_store_payloads=False,
+        )
         return {"task_id": card_id, "cleared": True, "task": dict(target)}
 
 

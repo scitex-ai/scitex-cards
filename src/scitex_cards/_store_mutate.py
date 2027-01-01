@@ -29,10 +29,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from ._model import (
-    TaskValidationError,
-    _save_doc_unlocked,
-)
+from ._model import TaskValidationError
 from ._store_add import add_task  # noqa: F401 -- re-export, see module docstring
 from ._store_arg import refuse_ineffective_store
 from ._store_card_lock import card_lock
@@ -73,8 +70,7 @@ def _wip_statuses() -> frozenset[str]:
 #: reaches exactly one row. The refusal outlived its reason by six days because
 #: it stated a CONCLUSION rather than the CONDITION it depended on -- had it read
 #: "refused while update_task is whole-document RMW" it would have expired
-#: visibly. The read is still whole-document; that is a scale property now, not a
-#: correctness one.
+#: visibly. The read and write now both use the connection holding that row.
 #:
 #: ``tasks_path`` is the same concept as this function's ``store`` parameter
 #: under the name the backend/MCP layers use for it. It is NOT hypothetical:
@@ -131,7 +127,7 @@ def update_task(
     Any keyword argument becomes a field on the task. Passing ``None`` for
     a field DELETES it (matches the operator's mental model: "clear the
     scope" = `update_task(..., scope=None)`). To leave a field untouched,
-    just omit it.
+    just omit it. The card's id cannot be changed or cleared.
 
     ``expected_revision`` makes the write a COMPARE-AND-SET: pass the ``revision``
     you read and it lands only if nobody has written since. On a mismatch NOTHING
@@ -183,10 +179,12 @@ def update_task(
         hint naming what to pick instead.
     """
     from . import _task
-    from ._store import ENV_AGENT, _read_write_doc, _task_not_found, _utc_now_iso
+    from ._store import ENV_AGENT, _task_not_found, _utc_now_iso
 
     if not task_id:
         raise TypeError("update_task() requires a non-empty task_id")
+    if fields.pop("id", task_id) != task_id:
+        raise _task.TaskValidationError("update_task: id cannot be changed or cleared")
     # Refuse control parameters BEFORE anything is read or locked, so a
     # doomed call never touches the store. See `_CONTROL_KWARGS` for why
     # each name is listed; the short version is that `**fields` would
@@ -235,8 +233,6 @@ def update_task(
         )
     refuse_ineffective_store(store, verb="update_task")
     resolved = _resolved_store(store)
-    result: dict | None = None
-    transitioned_to_done = False
     # C5: capture the (from, to) status pair when `status` actually flips
     # so we can emit the matching card-event AFTER the lock. None = no flip.
     # (hook-bypass: line-limit)
@@ -247,126 +243,88 @@ def update_task(
     # `pending` cards were created after that status was abolished, by the
     # maintainer of the package that abolished it, each firing this warning into
     # a place they never looked.
+    from ._store_single_card import read_card_or_raise, write_card_or_raise
     from ._tolerated import collect as _collect_tolerated
 
-    with _collect_tolerated(task_id) as _tolerated, card_lock(resolved, task_id):
-        doc, tasks = _read_write_doc(resolved)
-        for task in tasks:
-            # See `_task._is_tombstoned`: a deleted card's row is retained
-            # forever but must behave as ABSENT — mutating it here would
-            # silently resurrect it (2026-07-21 tombstone change).
-            if task.get("id") == task_id and not _task._is_tombstoned(task):
-                prior_status = task.get("status")
-                prior_blocker = task.get("blocker")
-                prior_owner = task.get("agent") or task.get("assignee")
-                for key, value in fields.items():
-                    if value is None:
-                        task.pop(key, None)
-                    else:
-                        task[key] = value
-                # `agent` and `assignee` are two spellings of ONE owner. Setting
-                # one alone left the card with the old owner for every reader
-                # of the other: the new owner heard nothing, ever.
-                new_owner = fields.get("agent") or fields.get("assignee")
-                if new_owner:
-                    if not fields.get("agent"):
-                        task["agent"] = new_owner
-                    if not fields.get("assignee"):
-                        task["assignee"] = new_owner
-                    if new_owner != prior_owner:
-                        owner_change = (prior_owner, new_owner)
-                # D11 partial-fix (ADR-0008): auto-stamp ``last_activity``
-                # on every successful mutation (drives the recency-color
-                # signal on the board). Skip if the caller passed an
-                # explicit ``last_activity`` field this call — their
-                # value wins over the auto-stamp.
-                if "last_activity" not in fields:
-                    task["last_activity"] = _utc_now_iso()
-                # Stamp the backlog age clock ONCE, on entry into `deferred`.
-                # Never on a re-defer: `last_activity` above already moved, and
-                # if the age clock moved with it, a card re-deferred every week
-                # would read as permanently young and could never expire. The
-                # rot would be real and invisible at the same time.
-                # LEAVING `done` must drop the completion stamp. Placed with the
-                # other transition clocks, at the one point a status change is
-                # applied, so a future exit from `done` inherits it without its
-                # author knowing the invariant exists. Before this, the only
-                # unstamping path was `reopen_task` — which forces
-                # status=blocked, and is therefore wrong for a card being
-                # deferred or cancelled. So every honest exit kept the stamp.
-                _clear_completion_stamp_on_leaving_done(task, prior_status)
-                _stamp_deferred_at(task, prior_status)
-                # Same lesson, the blocked-check's clock: stamp when the
-                # (status, blocker) PAIR moves, never on a passing comment.
-                _stamp_blocked_at(task, prior_status, prior_blocker)
-                # WHO cancelled this, and when. Added 2026-08-20 after 844
-                # cards — including one titled "three live vulns" and 213 at
-                # priority 1 — were cancelled in a single unattributed
-                # operation that the store cannot identify, because it keeps
-                # no mutation audit at all.
-                #
-                # BEST-EFFORT, DELIBERATELY, and NOT the fail-loud resolver.
-                # `_resolve_creator_or_raise` raises "creator unresolved" —
-                # the exact error a supervisor process with no agent id in its
-                # environment hit 347 times on 2026-08-20. Using it here would
-                # make cancels FAIL for precisely the unattended callers whose
-                # cancellations most need attributing, and the operator has
-                # ruled that a card must always be writable. An unresolvable
-                # actor is therefore WRITTEN DOWN as `unresolved` rather than
-                # omitted: an absent field means the card predates this stamp,
-                # a present `unresolved` means somebody cancelled it and did
-                # not sign. Those are different facts.
-                _stamp_cancellation_attribution(
-                    task, prior_status, os.environ.get(ENV_AGENT)
-                )
-                # DECLARE THE ROW. Without `touched_ids` the mirror treats
-                # "differs from the database" as "the caller meant to write
-                # it" — so this whole-document write re-asserts every card in
-                # the caller's snapshot, silently reverting anything another
-                # agent committed since the read. Both writers are told they
-                # succeeded. Measured by figrecipe 2026-08-10: a
-                # `complete_task` that RETURNED `status=done` was later found
-                # back at `status=blocked`.
-                #
-                # `[task_id]` is sufficient here and that is verified, not
-                # assumed: this function mutates exactly one dict — the card
-                # matched by id — through `fields`, the `last_activity`
-                # auto-stamp, and the three lifecycle clocks, every one of
-                # which takes `task` and writes only `task[...]`. Contrast
-                # `_store_rescore`, which shifts NEIGHBOURING rows and
-                # therefore must declare them too; under-declaring is the way
-                # this parameter goes wrong (see `_store_relations:181`).
-                _mirror = _save_doc_unlocked(
-                    doc,
-                    resolved,
-                    tasks=tasks,
-                    touched_ids=[task_id],
-                    expected_revision=expected_revision,
-                )
-                # RAISE rather than return counts. The mirror reports a refusal as
-                # `revision_skipped`; a caller who does not inspect it is told
-                # nothing and believes the write landed -- the invisible lost
-                # update, reintroduced one layer up from where it was fixed.
-                if _mirror and _mirror.get("revision_skipped"):
-                    from ._store_errors import RevisionConflictError
-
-                    raise RevisionConflictError(
-                        task_id,
-                        expected_revision,
-                        (_mirror.get("revision_found") or {}).get(task_id),
-                    )
-                result = dict(task)
-                transitioned_to_done = (
-                    fields.get("status") == "done" and prior_status != "done"
-                )
-                # Record a genuine status flip (post-state differs from
-                # prior): `status` present in fields AND changed value.
-                new_status = task.get("status")
-                if "status" in fields and new_status != prior_status:
-                    status_change = (prior_status, new_status)
-                break
-    if result is None:
-        raise _task_not_found(task_id)
+    with (
+        _collect_tolerated(task_id) as _tolerated,
+        card_lock(resolved, task_id, one_card=True) as target,
+    ):
+        task, _ = read_card_or_raise(target, task_id)
+        if task is None or _task._is_tombstoned(task):
+            raise _task_not_found(task_id)
+        prior_status = task.get("status")
+        prior_blocker = task.get("blocker")
+        prior_owner = task.get("agent") or task.get("assignee")
+        for key, value in fields.items():
+            if value is None:
+                task.pop(key, None)
+            else:
+                task[key] = value
+        # `agent` and `assignee` are two spellings of ONE owner. Setting
+        # one alone left the card with the old owner for every reader
+        # of the other: the new owner heard nothing, ever.
+        new_owner = fields.get("agent") or fields.get("assignee")
+        if new_owner:
+            if not fields.get("agent"):
+                task["agent"] = new_owner
+            if not fields.get("assignee"):
+                task["assignee"] = new_owner
+            if new_owner != prior_owner:
+                owner_change = (prior_owner, new_owner)
+        # D11 partial-fix (ADR-0008): auto-stamp ``last_activity``
+        # on every successful mutation (drives the recency-color
+        # signal on the board). Skip if the caller passed an
+        # explicit ``last_activity`` field this call — their
+        # value wins over the auto-stamp.
+        if "last_activity" not in fields:
+            task["last_activity"] = _utc_now_iso()
+        # Stamp the backlog age clock ONCE, on entry into `deferred`.
+        # Never on a re-defer: `last_activity` above already moved, and
+        # if the age clock moved with it, a card re-deferred every week
+        # would read as permanently young and could never expire. The
+        # rot would be real and invisible at the same time.
+        # LEAVING `done` must drop the completion stamp. Placed with the
+        # other transition clocks, at the one point a status change is
+        # applied, so a future exit from `done` inherits it without its
+        # author knowing the invariant exists. Before this, the only
+        # unstamping path was `reopen_task` — which forces
+        # status=blocked, and is therefore wrong for a card being
+        # deferred or cancelled. So every honest exit kept the stamp.
+        _clear_completion_stamp_on_leaving_done(task, prior_status)
+        _stamp_deferred_at(task, prior_status)
+        # Same lesson, the blocked-check's clock: stamp when the
+        # (status, blocker) PAIR moves, never on a passing comment.
+        _stamp_blocked_at(task, prior_status, prior_blocker)
+        # WHO cancelled this, and when. Added 2026-08-20 after 844
+        # cards — including one titled "three live vulns" and 213 at
+        # priority 1 — were cancelled in a single unattributed
+        # operation that the store cannot identify, because it keeps
+        # no mutation audit at all.
+        #
+        # BEST-EFFORT, DELIBERATELY, and NOT the fail-loud resolver.
+        # `_resolve_creator_or_raise` raises "creator unresolved" —
+        # the exact error a supervisor process with no agent id in its
+        # environment hit 347 times on 2026-08-20. Using it here would
+        # make cancels FAIL for precisely the unattended callers whose
+        # cancellations most need attributing, and the operator has
+        # ruled that a card must always be writable. An unresolvable
+        # actor is therefore WRITTEN DOWN as `unresolved` rather than
+        # omitted: an absent field means the card predates this stamp,
+        # a present `unresolved` means somebody cancelled it and did
+        # not sign. Those are different facts.
+        _stamp_cancellation_attribution(task, prior_status, os.environ.get(ENV_AGENT))
+        write_card_or_raise(
+            target,
+            task,
+            expected_revision=expected_revision,
+            skip_unchanged=True,
+        )
+        result = dict(task)
+        transitioned_to_done = fields.get("status") == "done" and prior_status != "done"
+        new_status = task.get("status")
+        if "status" in fields and new_status != prior_status:
+            status_change = (prior_status, new_status)
     # Active-unblock DRIVE (ADR-0009) — a direct status→done via
     # update_task() drives the same unblock as complete_task(). Outside
     # the lock; the handler's per-card token dedupe makes a double-path

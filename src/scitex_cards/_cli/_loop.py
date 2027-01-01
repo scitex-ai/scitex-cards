@@ -175,7 +175,13 @@ def _auto_claim(path, picked: dict, *, assignee: str) -> bool:
             ),
         ]
         card["last_activity"] = now
-        write_card_or_raise(target, card, expected_revision=revision)
+        write_card_or_raise(
+            target,
+            card,
+            expected_revision=revision,
+            # Auto-claim compares and updates only the picked card.
+            check_store_payloads=False,
+        )
     return True
 
 

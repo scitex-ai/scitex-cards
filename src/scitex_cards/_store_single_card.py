@@ -58,14 +58,14 @@ sidecar path.
 
 from __future__ import annotations
 
-from ._db_export import missing_payload_refusal
+from ._db_export import export_doc, missing_payload_refusal
 from ._db_payload import card_from_payload
 from ._mirror_hashes import _HASH_DDL, HASH_TABLE, _card_hash
 from ._mirror_rows import _write_card
 from ._store_canonical_read import _guarded_connection
 from ._store_card_lock import held_connection, held_connection_for_write
 from ._store_errors import RevisionConflictError
-from ._validate import WRITE_SOURCE, _validate_tasks
+from ._validate import WRITE_SOURCE, TaskValidationError, _validate_tasks
 
 #: How many times an append-only verb re-reads and re-applies after losing a
 #: compare-and-set race before it gives up and raises. Three is enough for two
@@ -114,7 +114,13 @@ def read_card_or_raise(target: str, task_id: str) -> tuple[dict | None, int | No
 
 
 def write_card_or_raise(
-    target: str, card: dict, *, expected_revision: int | None
+    target: str,
+    card: dict,
+    *,
+    expected_revision: int | None,
+    skip_unchanged: bool = False,
+    expect_absent: bool = False,
+    check_store_payloads: bool = True,
 ) -> dict:
     """Write ONE card back, as a compare-and-set on the revision it was read at.
 
@@ -139,7 +145,16 @@ def write_card_or_raise(
     ``WHERE tasks.revision = ?`` inside ``_insert_tasks`` is what makes the
     compare-and-set atomic; ``commit`` below is what ends it.
 
-    Returns the row counts ``_write_card`` returns.
+    With ``skip_unchanged``, preserve the mirror's update semantics: matching
+    content does not advance the revision, and an explicit revision requires
+    a changed row. Returns the row counts ``_write_card`` returns.
+
+    With ``expect_absent``, insert only. A conflicting row raises a duplicate
+    validation error, or a revision conflict if the caller requested fencing.
+
+    By default, decode and check all payloads using the canonical exporter.
+    Only existing verbs scoped to a single card may opt out of checking
+    unrelated rows.
     """
     task_id = str(card.get("id") or "")
     if not task_id:
@@ -148,9 +163,33 @@ def write_card_or_raise(
     held = held_connection_for_write(target)
     conn = _guarded_connection(target) if held is None else held
     try:
-        counts = _write_card(conn, card, expected_revision=expected_revision)
+        if check_store_payloads:
+            export_doc(conn=conn)
+        if skip_unchanged:
+            conn.execute(_HASH_DDL)
+            previous = conn.execute(
+                f"SELECT hash FROM {HASH_TABLE} WHERE task_id = ?", (task_id,)
+            ).fetchone()
+            if previous is not None and previous["hash"] == _card_hash(card):
+                if expected_revision is not None:
+                    raise ValueError(
+                        "expected_revision guards exactly one row, but this write "
+                        "would touch 0: []. Omit expected_revision for an unchanged card."
+                    )
+                conn.rollback()
+                return {"tasks": 0, "comments": 0, "edges": 0, "roles": 0}
+        counts = _write_card(
+            conn,
+            card,
+            expected_revision=None if expect_absent else expected_revision,
+            expect_absent=expect_absent,
+        )
         if counts.get("revision_skipped"):
             conn.rollback()
+            if expect_absent and expected_revision is None:
+                raise TaskValidationError(
+                    f"{WRITE_SOURCE}: duplicate task id {task_id!r}"
+                )
             raise RevisionConflictError(
                 task_id,
                 -1 if expected_revision is None else expected_revision,

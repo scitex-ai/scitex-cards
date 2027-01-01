@@ -26,8 +26,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
-from ._store_card_lock import card_lock
 from ._store_arg import refuse_ineffective_store
+from ._store_card_lock import card_lock
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
 
@@ -115,7 +115,13 @@ def comment_task(
         # list-stale, digests) — found 2026-07-10 when the idle guard kept
         # flagging a card that had received progress comments minutes earlier.
         card["last_activity"] = entry["ts"]
-        write_card_or_raise(target, card, expected_revision=revision)
+        write_card_or_raise(
+            target,
+            card,
+            expected_revision=revision,
+            # The existing comment path tolerates broken rows outside this card.
+            check_store_payloads=False,
+        )
         owner = card.get("agent") or card.get("assignee")
         # Persistent role lists (ADR-0009) — captured under the lock so
         # the bus emit below works off a consistent snapshot.

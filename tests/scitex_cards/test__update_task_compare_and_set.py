@@ -17,6 +17,7 @@ import pytest
 
 from scitex_cards._store import add_task, get_task, update_task
 from scitex_cards._store_errors import RevisionConflictError
+from scitex_cards._validate import TaskValidationError
 
 
 def _revision(task_id="c1"):
@@ -64,8 +65,13 @@ def seeded(postgres_dsn):
     writable cluster. Carried on the fixture so every consumer inherits it
     even if a future test forgets the bare param.
     """
-    add_task(id="c1", title="Original", status="deferred", assignee="tester",
-             created_by="tester")
+    add_task(
+        id="c1",
+        title="Original",
+        status="deferred",
+        assignee="tester",
+        created_by="tester",
+    )
     return "c1"
 
 
@@ -111,6 +117,31 @@ def test_omitting_the_guard_still_writes(seeded, postgres_dsn):
     merged = call(title="Plain")
     # Assert
     assert merged["title"] == "Plain"
+
+
+def test_an_unchanged_update_keeps_its_revision(seeded, postgres_dsn):
+    # Arrange
+    card = update_task(None, seeded, title="Updated")
+    revision = _revision(seeded)
+
+    # Act
+    update_task(None, seeded, last_activity=card["last_activity"])
+
+    # Assert
+    assert _revision(seeded) == revision
+
+
+@pytest.mark.parametrize("new_id", ["another-card", None])
+def test_update_rejects_an_id_change_before_resolving_the_store(tmp_path, new_id):
+    # Arrange
+    invalid_store = tmp_path / "missing"
+
+    # Act
+    call = partial(update_task, invalid_store, "original-card", id=new_id)
+
+    # Assert
+    with pytest.raises(TaskValidationError, match="id cannot be changed or cleared"):
+        call()
 
 
 # --------------------------------------------------------------------------
