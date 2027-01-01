@@ -319,7 +319,6 @@ def update_task(
             task,
             expected_revision=expected_revision,
             skip_unchanged=True,
-            check_store_payloads=True,
         )
         result = dict(task)
         transitioned_to_done = fields.get("status") == "done" and prior_status != "done"

@@ -144,7 +144,7 @@ def write_card_or_raise(
     expected_revision: int | None,
     skip_unchanged: bool = False,
     expect_absent: bool = False,
-    check_store_payloads: bool = False,
+    check_store_payloads: bool = True,
 ) -> dict:
     """Write ONE card back, as a compare-and-set on the revision it was read at.
 
@@ -176,8 +176,9 @@ def write_card_or_raise(
     With ``expect_absent``, insert only. A conflicting row raises a duplicate
     validation error, or a revision conflict if the caller requested fencing.
 
-    ``check_store_payloads`` preserves the missing-payload refusal for verbs
-    that previously loaded the whole store, without decoding healthy rows.
+    By default, refuse unrebuildable missing payloads anywhere in the store
+    without decoding healthy rows. Only existing verbs scoped to a single
+    card may opt out of checking unrelated rows.
     """
     task_id = str(card.get("id") or "")
     if not task_id:

@@ -298,7 +298,6 @@ def add_task(
             new,
             expected_revision=expected_revision,
             expect_absent=True,
-            check_store_payloads=True,
         )
     # C5: emit a canonical `created` card-event AFTER the card is durably
     # persisted + the lock released. Fail-soft (the mutation already

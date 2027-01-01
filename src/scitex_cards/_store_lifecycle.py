@@ -26,8 +26,8 @@ from pathlib import Path
 
 from ._comment_ids import stamp_comment_id
 from ._model import _save_doc_unlocked
-from ._store_card_lock import card_lock
 from ._store_arg import refuse_ineffective_store
+from ._store_card_lock import card_lock
 from ._store_events import _emit_card_event, _emit_unblock_for_dependents
 from ._store_list import _resolved_store
 from ._touch import touch_last_activity
@@ -74,28 +74,20 @@ def clear_completion_stamp(task: dict) -> bool:
     return any(meta.get(key) is not None for key in COMPLETION_STAMP_KEYS)
 
 
-def _link_pr_to_done_card(task_id: str, pr_url: str) -> dict:
-    """Put ``pr_url`` on a card that is already ``done``; return the card.
-
-    Called inside the ``card_lock`` block of ``complete_task``, so the card is
-    read again and written on the transaction that holds it. A card that is no
-    longer ``done`` is refused instead of being changed, because the caller
-    asked about a completed card.
-    """
+def _link_pr_to_done_card(target: str, task_id: str, pr_url: str) -> dict | None:
+    """Update a done card's link on its locked connection, or defer to completion."""
     from . import _task
-    from ._store import _task_not_found, _utc_now_iso
-    from ._store_errors import RevisionConflictError
+    from ._store import _utc_now_iso
     from ._store_single_card import read_card_or_raise, write_card_or_raise
-    from ._store_target import resolve_store_target
 
-    target = resolve_store_target(None)
     card, revision = read_card_or_raise(target, task_id)
-    if card is None or _task._is_tombstoned(card):
-        raise _task_not_found(task_id)
-    if card.get("status") != COMPLETED_STATUS:
-        raise RevisionConflictError(task_id, None, revision)
-    if card.get("pr_url") == pr_url:
-        return card
+    if (
+        card is None
+        or _task._is_tombstoned(card)
+        or card.get("status") != COMPLETED_STATUS
+        or card.get("pr_url") == pr_url
+    ):
+        return None
     card["pr_url"] = pr_url
     touch_last_activity(card, _utc_now_iso())
     write_card_or_raise(target, card, expected_revision=revision)
@@ -135,9 +127,14 @@ def complete_task(
         raise TypeError("complete_task() requires a non-empty task_id")
     refuse_ineffective_store(store, verb="complete_task")
     resolved = _resolved_store(store)
+    if pr_url is not None:
+        with card_lock(resolved, task_id, one_card=True) as target:
+            linked = _link_pr_to_done_card(target, task_id, pr_url)
+            if linked is not None:
+                return linked
     result: dict | None = None
     transitioned = False
-    with card_lock(resolved, task_id):
+    with card_lock(resolved, task_id) as target:
         doc, tasks = _read_write_doc(resolved)
         # `not _task._is_tombstoned(task)`: a tombstoned row is retained on
         # disk forever but must behave as ABSENT — completing a deleted
@@ -148,7 +145,10 @@ def complete_task(
                     # Idempotent: don't refresh the stamp, just return.
                     # No unblock emit — re-completing changed nothing.
                     if pr_url is not None and task.get("pr_url") != pr_url:
-                        return _link_pr_to_done_card(task_id, pr_url)
+                        # It became done after the first lock was released.
+                        linked = _link_pr_to_done_card(target, task_id, pr_url)
+                        if linked is not None:
+                            return linked
                     return dict(task)
                 task["status"] = "done"
                 if pr_url is not None:
