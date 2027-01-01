@@ -1,11 +1,8 @@
-# scitex-cards (`scitex-cards`)
-
-> Renamed from **scitex-cards** (2026-07-16). `pip install scitex-cards`, `import scitex_cards`,
-> and the `scitex-cards` CLI keep working through one transition window via the bundled shim.
+# scitex-cards
 
 <p align="center">
   <a href="https://scitex.ai">
-    <img src="docs/scitex-logo-blue-cropped.png" alt="SciTeX" width="400">
+    <img src="docs/scitex-icon-navy-inverted.png" alt="SciTeX" width="80">
   </a>
 </p>
 
@@ -56,21 +53,20 @@ accelerator remains optional.
 
 ## Quick Start
 
+Set `SCITEX_STORE_DSN` to a PostgreSQL database you can access before running
+these examples. Installation does not provision a database.
+
 ```python
 import scitex_cards as cards
 
-# Task CRUD + roles (the same functions the MCP tools wrap)
-cards.add_task(None, id="c1", title="Wire the notify rail", status="in_progress")
-cards.comment_task(None, "c1", "resolver done; dispatch next", by="alice")
-cards.set_subscriber(None, task_id="c1", who="bob", action="add")
-rows = cards.list_tasks(None, status="in_progress")
+rows = cards.list_tasks(status="in_progress")
+print(f"{len(rows)} cards in progress")
 ```
 
 From the shell:
 
 ```bash
 # store: $SCITEX_STORE_DSN (PostgreSQL on 55432); unset raises
-scitex-cards render-graph -o tasks.png     # dependency PNG
 scitex-cards render-graph --print-mermaid  # inspect the mermaid without rendering
 scitex-cards list-tasks --json             # resolved tasks, machine-readable
 scitex-cards export --format markdown      # stable status-grouped task list
@@ -85,7 +81,7 @@ scitex-cards board start --port 8051       # kanban / timeline GUI
 ## Installation
 
 ```bash
-uv pip install "scitex-cards[all]"
+uv pip install scitex-cards
 ```
 
 > uv's Rust resolver handles the SciTeX dep set quickly. Plain `pip install scitex-cards` also works.
@@ -95,20 +91,15 @@ uv pip install "scitex-cards[all]"
 > pip install scitex-cards
 > ```
 
-<details>
-<summary>Per-surface extras</summary>
-
-`[mcp]` for the MCP + channel servers, `[web]` for the Django board. Rendering a PNG
-additionally needs either `mmdc` (mermaid-cli, with a puppeteer/playwright chromium) on `PATH`,
-or outbound access to `kroki.io` (the automatic fallback).
-
-</details>
+The board and MCP dependencies are included. PNG rendering uses `mmdc` with
+Chromium. If local rendering fails, the command sends the graph source,
+including card titles, to `kroki.io`. For private cards, use `--print-mermaid`
+and render the result locally.
 
 ### Configuration
 
-Copy [`.env.example`](.env.example) to `.env` (gitignored) at your project root, then edit. CLI
-flags always override env vars; the full list of variables (with inline comments) lives in
-`.env.example`. Notable ones for the fleet slice:
+Set the connection and identity explicitly in your shell. See
+[`.env.example`](.env.example) for examples.
 
 ```bash
 export SCITEX_STORE_DSN=postgresql://…:55432/scitex  # shared PostgreSQL state
@@ -129,7 +120,7 @@ flowchart TB
     store["`**SCITEX_STORE_DSN**<br/>PostgreSQL :55432<br/>cards · users · messages · inboxes`"]
 
     mcp["MCP server<br/>(scitex-cards mcp start)<br/>CRUD + roles + edges + poll"]
-    board["Board GUI<br/>(scitex-cards board · :8051)<br/>kanban + timeline + resolve"]
+    board["Board GUI<br/>(scitex-cards board start · :8051)<br/>kanban + timeline + resolve"]
     notifyd["notifyd daemon<br/>(scitex-cards notifyd)<br/>reminders + escalation + delivery"]
     chan["per-agent channel servers<br/>(scitex-cards mcp channel --agent X)<br/>drain inbox → push into Claude"]
 
@@ -420,7 +411,7 @@ open_cards = [t for t in list_tasks(None) if t["status"] == "in_progress"]
 complete_task(None, "my-card")
 ```
 
-`scitex-cards dev list-python-apis -v` enumerates the full public surface.
+`scitex-cards list-python-apis -v` enumerates the full public surface.
 
 </details>
 
@@ -428,7 +419,7 @@ complete_task(None, "my-card")
 <summary><strong>CLI — task store</strong></summary>
 
 ```bash
-scitex-cards render-graph -o tasks.png       # dependency PNG
+scitex-cards render-graph --print-mermaid    # graph source without rendering
 scitex-cards list-tasks --json               # resolved tasks, machine-readable
 scitex-cards list-tasks --assignee X --status in_progress
 scitex-cards export --format markdown         # title-only task list on stdout
@@ -578,7 +569,7 @@ untouched `deferred` cards.
 
 `scitex-cards` is part of [**SciTeX**](https://scitex.ai).
 
->Four Freedoms for Research
+>Four Freedoms for Scientific Research
 >
 >0. The freedom to **run** your research anywhere — your machine, your terms.
 >1. The freedom to **study** how every step works — from raw data to final manuscript.

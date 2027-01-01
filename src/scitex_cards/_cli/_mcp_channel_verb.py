@@ -64,8 +64,8 @@ def attach_channel_verb(mcp_group: click.Group) -> None:
             from .._mcp_channel import main as channel_main
         except ImportError as exc:  # pragma: no cover — mcp SDK missing
             raise click.ClickException(
-                "scitex-cards mcp channel needs the MCP SDK: "
-                f"pip install 'scitex-cards[all]' ({exc})"
+                "The MCP SDK is missing. Install scitex-cards with its dependencies. "
+                f"({exc})"
             ) from None
         try:
             channel_main(name=name, interval=interval, agent=agent)

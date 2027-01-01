@@ -34,27 +34,30 @@ from .._task import _is_tombstoned
 from ._compat import spec_command_kwargs
 
 
-def _gh_merged_prs(since: str) -> list[dict]:
+def _gh_merged_prs(
+    since: str, *, timeout: float = 120, gh_executable: str = "gh"
+) -> list[dict]:
     """Fetch ``ywatanabe1989/*`` PRs merged in the ``--since`` window."""
-    proc = subprocess.run(
-        [
-            "gh",
-            "search",
-            "prs",
-            "--owner",
-            "ywatanabe1989",
-            "--merged",
-            "--merged-at",
-            f"{since}..*",
-            "--limit",
-            "300",
-            "--json",
-            "number,title,repository,author",
-        ],
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
+    command = [
+        gh_executable,
+        "search",
+        "prs",
+        "--owner",
+        "ywatanabe1989",
+        "--merged",
+        "--merged-at",
+        f"{since}..*",
+        "--limit",
+        "300",
+        "--json",
+        "number,title,repository,author",
+    ]
+    try:
+        proc = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise click.ClickException(
+            f"gh search prs timed out after {timeout:g} seconds"
+        ) from None
     if proc.returncode != 0:
         raise click.ClickException(f"gh search prs failed: {proc.stderr.strip()}")
     return json.loads(proc.stdout or "[]")
@@ -157,9 +160,7 @@ def sync_github_cmd(since: str | None, dry_run: bool, assume_yes: bool) -> None:
     tasks = load_tasks(path)
     # `load_tasks` also returns deleted cards. Someone deleted that card on
     # purpose: it is neither updated (that is refused) nor created again.
-    deleted_urls = {
-        t["pr_url"] for t in tasks if t.get("pr_url") and _is_tombstoned(t)
-    }
+    deleted_urls = {t["pr_url"] for t in tasks if t.get("pr_url") and _is_tombstoned(t)}
     by_pr_url = {
         t["pr_url"]: t for t in tasks if t.get("pr_url") and not _is_tombstoned(t)
     }

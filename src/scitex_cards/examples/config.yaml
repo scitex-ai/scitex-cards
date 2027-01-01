@@ -1,4 +1,8 @@
-# scitex-cards configuration knobs.
+# Historical YAML reference. Current versions read JSON. Copy config.json
+# from this directory to ~/.scitex/cards/config.json or to the project's
+# .scitex/cards/config.json.
+#
+# Original scitex-cards configuration knobs.
 #
 # Resolved across two scopes and LAYERED (user is the base, project overrides
 # it key-by-key):

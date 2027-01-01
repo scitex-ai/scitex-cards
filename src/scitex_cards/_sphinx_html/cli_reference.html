@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CLI Reference &mdash; scitex-cards v0.57.1</title>
+  <title>CLI Reference &mdash; scitex-cards v0.57.2</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="_static/documentation_options.js?v=d4a52a96"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -170,23 +170,23 @@ scitex-cards<span class="w"> </span>--help-recursive<span class="w">    </span><
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">render-graph</span> <span class="pre">[-o</span> <span class="pre">PNG]</span> <span class="pre">[--tasks</span> <span class="pre">PATH]</span> <span class="pre">[--print-mermaid]</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">render-graph</span> <span class="pre">[-o</span> <span class="pre">PNG]</span> <span class="pre">[--print-mermaid]</span></code></p></td>
 <td><p>Render the dependency graph to PNG (or print mermaid source).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list-tasks</span> <span class="pre">[--tasks</span> <span class="pre">PATH]</span> <span class="pre">[--json]</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">list-tasks</span> <span class="pre">[--json]</span></code></p></td>
 <td><p>List resolved tasks (id / status / title).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">--format</span> <span class="pre">markdown</span> <span class="pre">[--detail</span> <span class="pre">LEVEL]</span> <span class="pre">[--group-by</span> <span class="pre">FIELD]</span> <span class="pre">[-o</span> <span class="pre">NEW_FILE</span> <span class="pre">--yes]</span> <span class="pre">[--dry-run]</span></code></p></td>
 <td><p>Export a deterministic Markdown task list (stdout by default).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">board</span> <span class="pre">[--port</span> <span class="pre">N]</span> <span class="pre">[--tasks</span> <span class="pre">PATH]</span> <span class="pre">[--no-browser]</span></code></p></td>
-<td><p>Launch the read-only web board (needs the <code class="docutils literal notranslate"><span class="pre">[web]</span></code> extra).</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">board</span> <span class="pre">start</span> <span class="pre">[--port</span> <span class="pre">N]</span> <span class="pre">[--no-browser]</span></code></p></td>
+<td><p>Launch the web board for the configured store.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list-python-apis</span> <span class="pre">[-v/-vv/-vvv]</span> <span class="pre">[--json]</span></code></p></td>
 <td><p>Introspect the public Python API.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp</span> <span class="pre">list-tools</span> <span class="pre">[--json]</span></code></p></td>
-<td><p>List MCP tools (none yet — on the roadmap).</p></td>
+<td><p>List the available MCP tools.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skills</span> <span class="pre">{list,</span> <span class="pre">get,</span> <span class="pre">install}</span></code></p></td>
 <td><p>List / print / install the bundled agent skills.</p></td>
@@ -207,9 +207,8 @@ scitex-cards<span class="w"> </span>--help-recursive<span class="w">    </span><
 <li><p><code class="docutils literal notranslate"><span class="pre">--json</span></code> — machine-readable output on every data-reading command.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-V</span></code>, <code class="docutils literal notranslate"><span class="pre">--version</span></code> — print <code class="docutils literal notranslate"><span class="pre">scitex-cards/X.Y.Z</span></code>.</p></li>
 </ul>
-<p>Every command resolves the store the same way, and there is ONE store identity:
-<code class="docutils literal notranslate"><span class="pre">--store</span></code> → <code class="docutils literal notranslate"><span class="pre">$SCITEX_STORE_DSN</span></code> (PostgreSQL on 55432). Nothing else — unset
-raises. No second-engine tier, no project scope, no bundled-example fallback.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">SCITEX_STORE_DSN</span></code> to select your PostgreSQL store. See
+<a class="reference internal" href="quickstart.html"><span class="doc">Quick Start</span></a> for store configuration.</p>
 </section>
 </section>
 

@@ -31,7 +31,9 @@ To write a PNG, choose a destination and run:
     scitex-cards render-graph -o tasks.png
 
 Rendering uses local ``mmdc`` when available, with a network fallback to
-``kroki.io``. See :doc:`installation` for rendering requirements.
+``kroki.io`` that sends the graph source, including card titles. For private
+cards, print the Mermaid source and render it locally. See :doc:`installation`
+for rendering requirements.
 
 Task schema
 -----------

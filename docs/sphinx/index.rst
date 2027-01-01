@@ -64,9 +64,9 @@ CLI:
 
 .. code-block:: bash
 
-    scitex-cards render-graph -o tasks.png      # store -> dependency PNG
+    scitex-cards render-graph --print-mermaid  # graph source without rendering
     scitex-cards list-tasks --json              # resolved tasks, machine-readable
-    scitex-cards board --port 8051              # browser board
+    scitex-cards board start --port 8051       # browser board
 
 Four Freedoms for Research
 --------------------------

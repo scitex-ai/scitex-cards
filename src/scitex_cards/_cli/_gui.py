@@ -121,8 +121,7 @@ def _refuse_unconfigured_store() -> None:
             "The verb the operator's startup script calls. Blocking and "
             "headless by design: it does NOT open a browser (use `gui open` "
             "for that), so it is safe to background with `&` in a loop over "
-            "every SciTeX tool. Requires the web extra: "
-            "pip install scitex-cards[all]."
+            "every SciTeX tool."
         ),
         examples=(
             ("{prog} gui serve", "Serve on 127.0.0.1:8051 (blocking)."),

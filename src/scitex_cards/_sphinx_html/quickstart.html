@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Start &mdash; scitex-cards v0.57.1</title>
+  <title>Quick Start &mdash; scitex-cards v0.57.2</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e35da0fc"></script>
+      <script src="_static/documentation_options.js?v=d4a52a96"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -177,7 +177,9 @@ scitex-cards<span class="w"> </span>list-tasks<span class="w"> </span>--json
 </pre></div>
 </div>
 <p>Rendering uses local <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> when available, with a network fallback to
-<code class="docutils literal notranslate"><span class="pre">kroki.io</span></code>. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> for rendering requirements.</p>
+<code class="docutils literal notranslate"><span class="pre">kroki.io</span></code> that sends the graph source, including card titles. For private
+cards, print the Mermaid source and render it locally. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>
+for rendering requirements.</p>
 <section id="task-schema">
 <h2>Task schema<a class="headerlink" href="#task-schema" title="Link to this heading"></a></h2>
 <p>Cards returned by <code class="docutils literal notranslate"><span class="pre">list_tasks</span></code> include these fields:</p>
