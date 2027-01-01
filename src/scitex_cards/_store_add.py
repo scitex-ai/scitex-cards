@@ -21,17 +21,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ._model import (
-    TaskValidationError,
-    _save_doc_unlocked,
-)
+from ._model import TaskValidationError
 from ._paths import refuse_ambient_store_creation as _refuse_ambient_store_creation
 from ._store_arg import refuse_ineffective_store
-from ._store_card_lock import card_lock
+from ._store_card_lock import card_lock, held_connection
 from ._store_enums import resolve_enum_clears as _resolve_enum_clears
+from ._store_errors import RevisionConflictError
 from ._store_events import _emit_card_event
 from ._store_list import _resolved_store
+from ._store_single_card import read_card_or_raise, write_card_or_raise
 from ._store_target import resolve_store_target
+from ._store_wip import WIP_STATUSES, enforce_wip_gate
 
 
 def add_task(
@@ -120,7 +120,7 @@ def add_task(
     never through create.
     """
     from . import _task
-    from ._store import _read_write_doc, _resolve_creator_or_raise, _utc_now_iso
+    from ._store import _resolve_creator_or_raise, _utc_now_iso
 
     # An EXPLICIT ``status=None`` must not reach the insert: None is the
     # store's delete signal, and writing it would mint a status-less row
@@ -162,14 +162,11 @@ def add_task(
     # never reach here (refused above by ``_resolve_enum_clears``) and
     # ``None`` neither (refused above as status-less).
     if status in _task.ABOLISHED_STATUSES:
-        raise _task.TaskValidationError(
-            f"add_task: {_task.ABOLISHED_STATUSES[status]}"
-        )
+        raise _task.TaskValidationError(f"add_task: {_task.ABOLISHED_STATUSES[status]}")
     refuse_ineffective_store(store, verb="add_task")
     resolved = _resolved_store(store)
     if expected_revision is not None and (
-        isinstance(expected_revision, bool)
-        or not isinstance(expected_revision, int)
+        isinstance(expected_revision, bool) or not isinstance(expected_revision, int)
     ):
         raise TypeError(
             "add_task: expected_revision must be an int (the caller's fencing "
@@ -276,79 +273,27 @@ def add_task(
             continue
         new[key] = value
 
-    # Lock for the FULL read-modify-write — without this, two concurrent
-    # writers each load a stale snapshot and the second `save_tasks` call
-    # silently clobbers the first writer's insert. See
-    # tests/scitex_cards/test__store.py::test_two_concurrent_writers...
-    # COLLECT the tolerated-value warnings this insert raises -- see the note at
-    # the result assembly below, and `_tolerated` for what went unseen.
+    # Lock the id even before it has a row. Keep the work-count check and
+    # insert on that connection so a one-slot pool can serve this verb.
     from ._tolerated import collect as _collect_tolerated
 
-    with _collect_tolerated(id) as _tolerated, card_lock(resolved, id):
-        # `missing_ok=True` is gone deliberately. It meant "an absent store
-        # yields an empty doc", which against a database feeds an empty doc
-        # into this read-modify-write and lets the subsequent save delete every
-        # card absent from it. A missing database is a configuration error, not
-        # an empty board — see `_read_write_doc`.
-        doc, tasks = _read_write_doc(resolved)
+    target = resolve_store_target(store)
+    with _collect_tolerated(id) as _tolerated, card_lock(resolved, id, one_card=True):
         if expected_revision is not None:
-            # Authoritative held-check, FRESHER than the snapshot above: it
-            # reads the live row (live OR tombstone — both block a create)
-            # rather than trusting a doc that a concurrent committer may have
-            # already invalidated. The mirror's absence guard below stays the
-            # arbiter for the residual race; this turns every already-held id
-            # into the SAME RevisionConflictError instead of splitting fresh
-            # readers (TaskValidationError duplicate) from stale ones.
-            from ._store_errors import RevisionConflictError
-            from ._store_single_card import read_card_or_raise
-
-            _held, _held_rev = read_card_or_raise(
-                resolve_store_target(store), id
-            )
-            if _held is not None:
-                raise RevisionConflictError(id, expected_revision, _held_rev)
-        # WIP-validation gate (operator standing direction via lead a2a
-        # `d99b8de6839d46e586e4ee692f43c1d9` + ``5acfbb5d0db44db8a7fa4f70c399d539``,
-        # 2026-06-12). WARN to stderr at the limit, HARD REFUSE at 2x — EXCEPT
-        # for the emergency band (``priority <= 1``), which is never gated and
-        # is stamped with an audit comment when it lands over the cap. The whole
-        # policy — thresholds, exemption, refusal text, audit stamp — lives in
-        # ``_store_wip`` so it is readable in one screen; this is the same
-        # focused-sibling pattern as ``_store_enums`` / ``_store_verify``.
-        # See that module's header for the 2026-07-12 P0 the exemption closes.
-        # (hook-bypass: line-limit)
-        from ._store_wip import enforce_wip_gate
-
-        enforce_wip_gate(new, tasks, now_iso=_stamp)
-        tasks.append(new)
-        # DECLARE THE ROW — same reasoning as `update_task` below, and the
-        # enumeration is simpler: the only dict mutated here is `new`.
-        # `enforce_wip_gate` READS `tasks` to count the agent's open cards but
-        # its docstring is explicit that it "Mutates `new` in place (appends
-        # the audit comment)", so no other card is written. Without this, a
-        # single `add_task` re-asserts the caller's entire snapshot and reverts
-        # anything committed between its read and its write.
-        _fenced = expected_revision is not None
-        _mirror = _save_doc_unlocked(
-            doc,
-            resolved,
-            tasks=tasks,
-            touched_ids=[new["id"]],
-            absent_ids=[new["id"]] if _fenced else None,
+            existing, revision = read_card_or_raise(target, id)
+            if existing is not None:
+                raise RevisionConflictError(id, expected_revision, revision)
+        agent = new.get("agent")
+        if agent and new.get("status") in WIP_STATUSES:
+            conn = held_connection(target)
+            assert conn is not None
+            tasks = conn.execute(
+                "SELECT agent, status FROM tasks WHERE agent = ?", (agent,)
+            ).fetchall()
+            enforce_wip_gate(new, tasks, now_iso=_stamp)
+        write_card_or_raise(
+            target, new, expected_revision=expected_revision, expect_absent=True
         )
-        if _fenced and _mirror and _mirror.get("revision_skipped"):
-            # The commit race: someone took the id between the held-check
-            # above and the write. The row (and its comments/edges/roles —
-            # the guard refuses BEFORE the drop) is untouched; report the
-            # winner's revision so the caller can re-read instead of retrying
-            # blind.
-            from ._store_errors import RevisionConflictError
-
-            raise RevisionConflictError(
-                new["id"],
-                expected_revision,
-                (_mirror.get("revision_found") or {}).get(new["id"]),
-            )
     # C5: emit a canonical `created` card-event AFTER the card is durably
     # persisted + the lock released. Fail-soft (the mutation already
     # succeeded). Actor = the resolved creating user (same chain that
@@ -387,7 +332,6 @@ def add_task(
 # limit: they are pure, they share one shape, and they are the only pieces of
 # this module another module reaches for by name. Existing imports from here
 # still resolve — see `__all__`.
-
 
 
 __all__ = ["add_task"]
