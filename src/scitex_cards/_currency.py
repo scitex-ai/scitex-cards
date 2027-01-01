@@ -11,10 +11,8 @@ INSTALLED distribution against the latest release AND validates its payload
 via scitex-dev's dedicated staleness module. It is applied at the two process
 ENTRY points (CLI, MCP server) rather than at DB-open.
 
-DECOUPLING. scitex-dev is an OPTIONAL dependency (the ``currency`` extra) —
-a standalone scitex-cards install without scitex-dev keeps working exactly as
-before; this gate is then simply a no-op. Never promote it to a hard
-dependency.
+The standard installation includes scitex-dev. The gate is a no-op in an
+environment where scitex-dev is missing.
 
 WHERE THE WORDS LIVE. Every constant and pure text function this module emits
 is in :mod:`scitex_cards._currency_text` and re-exported here. The split line
@@ -228,9 +226,7 @@ def _load_currency_checker():
         import importlib
 
         staleness = importlib.import_module("scitex_dev.staleness")
-        return staleness.ensure_current, getattr(
-            staleness, "StalenessError", Exception
-        )
+        return staleness.ensure_current, getattr(staleness, "StalenessError", Exception)
     except _RAIL_SAFE_ERRORS:  # absent/broken tooling is UNKNOWN, not OK
         return None
 
@@ -257,8 +253,9 @@ def check_currency(
     *,
     service: bool = False,
     is_overlay: Callable[[], bool] = _running_over_overlay,
-    load_ensure_current: Callable[[], Callable[[str], None] | None]
-    = _load_ensure_current,
+    load_ensure_current: Callable[
+        [], Callable[[str], None] | None
+    ] = _load_ensure_current,
     error_is_set: Callable[[], bool] = _error_severity_is_set,
 ) -> None:
     """Raise (bare host) or warn (overlay) when this install is stale or broken.
@@ -310,9 +307,8 @@ class CurrencyVerdict:
         ``"current"`` — scitex-dev checked and this install is fresh+intact.
         ``"stale"``   — scitex-dev checked and REFUSED; the CLI/MCP rail is
         therefore erroring right now for the same reason.
-        ``"unknown"`` — no answer was obtained: scitex-dev is absent (the
-        optional ``currency`` extra is not installed) or it failed in a way
-        that is not a verdict. NOT evidence of currency.
+        ``"unknown"`` — scitex-dev is missing or failed before it could
+        determine whether the installation is current.
     detail:
         scitex-dev's message VERBATIM when ``state == "stale"``; ``None``
         otherwise. Verbatim because the reader needs the *actual* versions

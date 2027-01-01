@@ -78,7 +78,7 @@ _LEADING_DIGITS_RE = re.compile(r"^\d+")
 #: The exact remediation the operator asked for in the error message.
 UPGRADE_COMMANDS = (
     "pip install -U scitex-cards",
-    "uv pip install -e ~/proj/scitex-cards[all]   (editable checkout)",
+    "uv pip install -e ~/proj/scitex-cards   (editable checkout)",
 )
 
 

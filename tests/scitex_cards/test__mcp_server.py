@@ -38,7 +38,7 @@ fastmcp = pytest.importorskip(
     "fastmcp",
     reason=(
         "fastmcp not installed. "
-        "Install with `pip install scitex-cards[all]` to run the MCP tests."
+        "Install with `pip install scitex-cards` to run the MCP tests."
     ),
 )
 

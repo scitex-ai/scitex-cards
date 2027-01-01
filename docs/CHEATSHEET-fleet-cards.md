@@ -30,7 +30,7 @@ own slice via the `scope` and `assignee` fields.
 
 ```bash
 # 1.1 Install
-pip install 'scitex-cards[all]'   # [mcp] extra is needed for the MCP server
+pip install scitex-cards
 
 # 1.2 Where do your tasks live? (read-only — won't create files)
 scitex-cards resolve-store                # ✅ LIVE — prints resolved path + precedence chain
@@ -183,7 +183,8 @@ scitex-cards mcp install          # 🟡 PHASE-1 — wire into local MCP config
 ```
 
 **Install hint.** If `import scitex_cards._mcp_server` raises ImportError,
-you didn't install the `[mcp]` extra. `pip install 'scitex-cards[all]'`.
+check that the CLI and its dependencies are installed in the same Python
+environment. Install with `pip install scitex-cards`.
 
 ---
 
@@ -427,8 +428,8 @@ the backlog sweep does the same for untouched `deferred` cards.
 
 | Symptom                                   | Fix                                                |
 | ----------------------------------------- | -------------------------------------------------- |
-| `scitex-cards` not found                   | `pip install 'scitex-cards[all]'`                   |
-| `import scitex_cards._mcp_server` fails    | You didn't install the `[mcp]` extra              |
+| `scitex-cards` not found                   | `pip install scitex-cards`                         |
+| `import scitex_cards._mcp_server` fails    | Check that the CLI and its dependencies are installed in the same Python environment |
 | `list` returns nothing                    | `$SCITEX_CARDS_SCOPE` is filtering you out; try `--scope ''` |
 | Concurrent writers seem to lose data      | `fcntl.flock` should serialize them; check that all writers go through `_store.py` / `save_tasks` (NOT raw YAML writes) |
 | `add` fails with `TaskValidationError`    | Duplicate `id`, invalid `status`, or `priority` not an int |
