@@ -1,0 +1,26 @@
+{% load static %}
+    let _mermaidLoaded = null;
+    function _ensureMermaid() {
+      if (_mermaidLoaded) return _mermaidLoaded;
+      _mermaidLoaded = new Promise((resolve) => {
+        if (window.mermaid) return resolve();
+        const s = document.createElement("script");
+        {% static 'scitex_cards/vendor/mermaid-10.9.6/mermaid.min.js' as mermaid_url %}
+        s.src = "{{ mermaid_url|escapejs }}";
+        s.onload = () => {
+          try {
+            window.mermaid.initialize({
+              startOnLoad: false, theme: "dark", securityLevel: "loose",
+              // Use the same ceiling as the board's graph size check.
+              maxTextSize: STX.graphBuilders.MERMAID_MAX_TEXT,
+              // Keep the natural SVG size so _mountGraphSvg controls fitting.
+              flowchart: { useMaxWidth: false, htmlLabels: true },
+            });
+          } catch {}
+          resolve();
+        };
+        s.onerror = () => resolve();
+        document.head.appendChild(s);
+      });
+      return _mermaidLoaded;
+    }

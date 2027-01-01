@@ -571,7 +571,7 @@ def _announce_missing_turn_urls_in_background(store) -> None:
 def _static_graph_page(request) -> str:
     """Render a self-contained mermaid graph page (no React build needed).
 
-    Uses mermaid.js from a CDN to draw the same ``build_mermaid`` source the
+    Uses the bundled Mermaid to draw the same ``build_mermaid`` source the
     PNG export uses, so the operator can view the graph even when the frontend
     toolchain has not produced a Vite bundle.
     """
@@ -601,7 +601,7 @@ def _render_static_graph_page(request, internal_chrome: bool) -> str:
 
 def _static_graph_markup(mermaid_src, store, count, error, internal_chrome) -> str:
     """Present real read results; browser visibility grants no Store authority."""
-    from django.utils.html import escape
+    from scitex_cards._django._static_graph_template import render_static_graph
 
     if internal_chrome:
         summary = f"Failed to load task store: {error}"
@@ -610,42 +610,7 @@ def _static_graph_markup(mermaid_src, store, count, error, internal_chrome) -> s
     else:
         summary = "Failed to load task store."
 
-    body = (
-        f'<pre class="mermaid">{mermaid_src}</pre>'
-        if mermaid_src
-        else f'<p class="err">{escape(summary)}</p>'
-    )
-    location = f" &middot; <code>{escape(store)}</code>" if internal_chrome else ""
-    meta = (
-        f'<p class="meta">{count} tasks{location}</p>'
-        if store
-        else ""
-    )
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>SciTeX Cards</title>
-<style>
-  body {{ font-family: -apple-system, system-ui, sans-serif; background: #1e1e2e;
-    color: #e0e0e0; margin: 0; padding: 24px; }}
-  h1 {{ color: #7c5cbf; font-size: 1.3rem; }}
-  .meta {{ color: #a0a0b0; font-size: 0.85rem; }}
-  .err {{ color: #ff6b6b; }}
-  code {{ background: #313145; padding: 2px 6px; border-radius: 4px; }}
-  .mermaid {{ background: #fafafa; border-radius: 8px; padding: 16px; }}
-</style>
-<script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-  mermaid.initialize({{ startOnLoad: true, theme: "default" }});
-</script>
-</head>
-<body>
-  <h1>SciTeX Cards &mdash; dependency graph</h1>
-  {meta}
-  {body}
-</body>
-</html>"""
+    return render_static_graph(mermaid_src, store, count, summary, internal_chrome)
 
 
 #: Endpoints allowed to answer from a board that is one refresh-cycle behind.

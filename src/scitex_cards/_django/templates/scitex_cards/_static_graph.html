@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SciTeX Cards</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #1e1e2e;
+    color: #e0e0e0; margin: 0; padding: 24px; }
+  h1 { color: #7c5cbf; font-size: 1.3rem; }
+  .meta { color: #a0a0b0; font-size: 0.85rem; }
+  .err { color: #ff6b6b; }
+  code { background: #313145; padding: 2px 6px; border-radius: 4px; }
+  .mermaid { background: #fafafa; border-radius: 8px; padding: 16px; }
+</style>
+<script src="{% static 'scitex_cards/vendor/mermaid-10.9.6/mermaid.min.js' %}"></script>
+<script type="text/javascript">
+  window.mermaid.initialize({ startOnLoad: true, theme: "default" });
+</script>
+</head>
+<body>
+  <h1>SciTeX Cards &mdash; dependency graph</h1>
+  {% if store %}<p class="meta">{{ count|stringformat:"s" }} tasks{% if internal_chrome %} &middot; <code>{{ store }}</code>{% endif %}</p>{% endif %}
+  {% if mermaid_src %}<pre class="mermaid">{{ mermaid_src|safe }}</pre>{% else %}<p class="err">{{ summary }}</p>{% endif %}
+</body>
+</html>
