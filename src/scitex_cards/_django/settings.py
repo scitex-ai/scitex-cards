@@ -94,7 +94,7 @@ if PUBLIC_HOST:
 # LAN / mobile access (opt-in). When the board is bound to 0.0.0.0 (via
 # `scitex-cards board --host 0.0.0.0`) so a phone on the same network can reach
 # it, Django still rejects the LAN Host header unless it is allowed here. Set
-# SCITEX_CARDS_ALLOWED_HOSTS to a comma-separated list (e.g. "192.168.11.121",
+# SCITEX_CARDS_ALLOWED_HOSTS to a comma-separated list (e.g. "192.0.2.10",
 # or "*" to allow any) to permit it. Default stays loopback-only.
 #
 # THIS KNOB IS THE MOMENT THE OPERATING SYSTEM STOPS BEING THE ACCESS CONTROL.

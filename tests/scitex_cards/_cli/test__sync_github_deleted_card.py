@@ -8,10 +8,13 @@ import json
 import os
 import subprocess
 import sys
+from functools import partial
 
+import click
 import pytest
 
 from scitex_cards import _store
+from scitex_cards._cli._sync_github import _gh_merged_prs
 
 _PULL_REQUESTS = [
     {
@@ -58,6 +61,22 @@ def test_pull_requests_after_a_deleted_card_are_imported(sync):
     sync()
     # Assert
     assert [t["id"] for t in _store.list_tasks(None)] == ["pr-r9-2"]
+
+
+def test_github_timeout_is_a_cli_error(tmp_path):
+    # Arrange
+    gh = tmp_path / "gh"
+    gh.write_text("#!/bin/sh\nexec sleep 5\n")
+    gh.chmod(0o755)
+
+    # Act
+    run_search = partial(
+        _gh_merged_prs, "2027-01-01", timeout=0.05, gh_executable=str(gh)
+    )
+
+    # Assert
+    with pytest.raises(click.ClickException, match="gh search prs timed out"):
+        run_search()
 
 
 # EOF

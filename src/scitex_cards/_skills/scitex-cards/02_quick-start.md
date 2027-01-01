@@ -36,8 +36,10 @@ scitex-cards render-graph --print-mermaid
 scitex-cards list-tasks --json
 
 # start the browser board; Django and scitex-sdk are core dependencies
-scitex-cards board --port 8051
+scitex-cards board start --port 8051
 ```
 
 To render a PNG, use `scitex-cards render-graph -o tasks.png`. This writes a
-file and uses local `mmdc` when available, with a network fallback to `kroki.io`.
+file and uses local `mmdc` when available. If local rendering fails, the graph
+source, including card titles, is sent to `kroki.io`. For private cards, print
+the Mermaid source and render it locally.
