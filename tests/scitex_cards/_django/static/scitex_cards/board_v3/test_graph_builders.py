@@ -50,11 +50,10 @@ TEMPLATE = (
 
 
 def _board_sources() -> str:
-    """Board markup as served: board_v3.html plus its three partials.
+    """Read board markup and the partials that supply its graph behavior.
 
-    Since the unified page (operator 2026-10-20) the DOM-half builders and
-    guards the graph tests pin live in _board_foot.html — one source served
-    standalone AND embedded.
+    The board foot supplies the DOM builders and guards for both standalone
+    and embedded pages, including the partial that initializes Mermaid.
     """
     base = TEMPLATE.parent
     return "\n".join(
@@ -64,6 +63,7 @@ def _board_sources() -> str:
             base / "_board_pane.html",
             base / "_board_head.html",
             base / "_board_foot.html",
+            base / "_board_mermaid_loader.html",
         )
     )
 
