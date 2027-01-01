@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""PG-free pins for the help-wait completion-stamp hole.
+"""Completion stamp checks for help-wait and its transition clock.
 
 ``help_wait`` (``src/scitex_cards/_help_wait.py``) re-runs every time the
 agent waits again. Its existing-card branch flipped the row to
@@ -18,12 +18,8 @@ The fix calls the named ``_clear_completion_stamp_on_leaving_done`` clock
 after the flip, before the save — never two inline pops. A refresh of an
 already-``blocked`` card is not a transition, so it is untouched.
 
-These pins NEVER drive ``help_wait`` end-to-end: past the read the path
-takes the store lock, and a bogus file store path does NOT isolate (a
-prior probe mirrored to the live board). Source-order pins + the pure
-clock only, in the established ``*_pending_abolished`` style. The
-store-backed round-trip twin (wait -> complete -> re-wait unstamps)
-belongs in ``test__help_wait.py`` for CI-with-PG.
+The round trip uses the test suite's isolated PostgreSQL store to check
+the returned card and the row independently.
 
 Deliberately NOT fixed here (different class, recorded): ``help_clear``
 entering ``done`` does not stamp ``completed_at`` — mixed convention
@@ -34,9 +30,11 @@ mints a stamp in the first place.
 
 from __future__ import annotations
 
-import inspect
+import os
 
-from scitex_cards import _help_wait
+import pytest
+
+from scitex_cards import _help_wait, _store
 from scitex_cards._model import VALID_STATUSES
 from scitex_cards._store_clocks import _clear_completion_stamp_on_leaving_done
 from scitex_cards._store_lifecycle import COMPLETED_STATUS, COMPLETION_STAMP_KEYS
@@ -53,80 +51,41 @@ def _stamped_done() -> dict:
     }
 
 
-def test_help_wait_source_captures_prior_status_before_the_flip_case1():
+@pytest.fixture
+def stamped_help_card(postgres_dsn):
+    store = os.environ["SCITEX_CARDS_TASKS_YAML_SHARED"]
+    card = _help_wait.help_wait(store, "alice")
+    _store.complete_task(store, card["id"])
+    saved = _store.get_task(store, task_id=card["id"])
+    assert saved["status"] == "done"
+    assert saved["_log_meta"]["completed_at"]
+    assert saved["_log_meta"]["completed_by"]
+    return store, card["id"]
+
+
+def test_help_wait_returns_the_card_without_its_completion_stamp(stamped_help_card):
     # Arrange
-    # Arrange
+    store, _ = stamped_help_card
     # Act
-    src = inspect.getsource(_help_wait.help_wait)
+    reopened = _help_wait.help_wait(store, "alice")
     # Assert
-    assert 'prior_status = existing.get("status")' in src
+    assert (
+        reopened["status"],
+        {"completed_at", "completed_by"} & reopened.get("_log_meta", {}).keys(),
+    ) == ("blocked", set())
 
 
-def test_help_wait_source_captures_prior_status_before_the_flip_case2():
+def test_help_wait_saves_the_card_without_its_completion_stamp(stamped_help_card):
     # Arrange
-    # Arrange
+    store, card_id = stamped_help_card
     # Act
-    src = inspect.getsource(_help_wait.help_wait)
+    _help_wait.help_wait(store, "alice")
+    saved = _store.get_task(store, task_id=card_id)
     # Assert
-    assert src.index('prior_status = existing.get("status")') < src.index(
-        'existing["status"] = "blocked"'
-    )
-
-
-def test_help_wait_source_calls_the_named_clock_case1():
-    # Arrange
-    # Arrange
-    # Act
-    src = inspect.getsource(_help_wait.help_wait)
-    # Assert
-    assert "_clear_completion_stamp_on_leaving_done(existing, prior_status)" in src
-
-
-def test_help_wait_source_calls_the_named_clock_case2():
-    # Arrange
-    # Arrange
-    # Act
-    src = inspect.getsource(_help_wait.help_wait)
-    # Assert
-    assert '"completed_at"' not in src
-
-
-def test_help_wait_source_calls_the_named_clock_case3():
-    # Arrange
-    # Arrange
-    # Act
-    src = inspect.getsource(_help_wait.help_wait)
-    # Assert
-    assert "'completed_at'" not in src
-
-
-def test_help_wait_source_imports_the_clock_from_store_clocks():
-    # Arrange
-    # Arrange
-    # Act
-    src = inspect.getsource(_help_wait.help_wait)
-    # Assert
-    assert "from ._store_clocks import _clear_completion_stamp_on_leaving_done" in src
-
-
-def test_help_wait_clear_runs_after_the_flip_before_the_save_case1():
-    # Arrange
-    # Arrange
-    src = inspect.getsource(_help_wait.help_wait)
-    # Act
-    clear_at = src.index("_clear_completion_stamp_on_leaving_done(existing, prior_status)")
-    # Assert
-    assert clear_at > src.index('existing["status"] = "blocked"')
-
-
-def test_help_wait_clear_runs_after_the_flip_before_the_save_case2():
-    # Arrange
-    # Arrange
-    src = inspect.getsource(_help_wait.help_wait)
-    # Act
-    clear_at = src.index("_clear_completion_stamp_on_leaving_done(existing, prior_status)")
-    # Assert
-    assert clear_at < src.index("write_card_or_raise(target, existing")
+    assert (
+        saved["status"],
+        {"completed_at", "completed_by"} & saved.get("_log_meta", {}).keys(),
+    ) == ("blocked", set())
 
 
 def test_help_wait_doc_records_the_clear_case1():
@@ -269,22 +228,15 @@ def test_detectors_are_non_vacuous_case2():
     assert _stamped_done()["status"] == COMPLETED_STATUS
 
 
-def test_help_clear_deliberately_does_not_stamp_case1():
+def test_help_clear_deliberately_does_not_stamp(postgres_dsn):
     # Arrange
-    # Arrange
+    store = os.environ["SCITEX_CARDS_TASKS_YAML_SHARED"]
+    waiting = _help_wait.help_wait(store, "alice")
     # Act
-    src = inspect.getsource(_help_wait.help_clear)
+    _help_wait.help_clear(store, "alice")
+    saved = _store.get_task(store, task_id=waiting["id"])
     # Assert
-    assert "completed_at" not in src
-
-
-def test_help_clear_deliberately_does_not_stamp_case2():
-    # Arrange
-    # Arrange
-    # Act
-    src = inspect.getsource(_help_wait.help_clear)
-    # Assert
-    assert "complete_task" not in src
+    assert {"completed_at", "completed_by"}.isdisjoint(saved.get("_log_meta", {}))
 
 
 # EOF
