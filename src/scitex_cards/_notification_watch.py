@@ -11,6 +11,7 @@ from typing import Any
 
 from scitex_dev.status import StatusCode
 
+from ._db_users import RECIPIENT_KEYS_CHANNEL, _forget_cached_rows
 from ._inbox_postgres import NOTIFICATION_CHANNEL, _connect, resolve_dsn
 
 __all__ = ["NotificationWatchUnavailable", "watch_notifications"]
@@ -95,8 +96,6 @@ class _NotificationWatch:
     def __init__(self, agent: str, *, timeout: float | None, store: Any):
         self._agent = agent
         self._store = store
-        self._recipient_ids = self._keys()
-        self._keys_read_at = time.monotonic()
         try:
             writer_dsn = resolve_dsn(store)
             listener_dsn = resolve_notification_dsn(store)
@@ -105,7 +104,13 @@ class _NotificationWatch:
                 raise NotificationWatchUnavailable(status)
             self._conn = _connect(listener_dsn)
             self._conn.execute(f"LISTEN {NOTIFICATION_CHANNEL}")
+            self._conn.execute(f"LISTEN {RECIPIENT_KEYS_CHANNEL}")
             self._conn.commit()
+            # Subscribe before reading so a concurrent registration cannot
+            # slip between the snapshot and LISTEN.
+            _forget_cached_rows(store)
+            self._recipient_ids = self._keys()
+            self._keys_read_at = time.monotonic()
             self._notices = self._conn.notifies(timeout=timeout)
         except NotificationWatchUnavailable:
             raise
@@ -142,6 +147,11 @@ class _NotificationWatch:
 
     def __next__(self) -> dict:
         for notice in self._notices:
+            if notice.channel == RECIPIENT_KEYS_CHANNEL:
+                # Coalesce registry changes until an unknown recipient arrives.
+                _forget_cached_rows(self._store)
+                self._keys_read_at = float("-inf")
+                continue
             if not self._is_mine(notice.payload):
                 continue
             return {

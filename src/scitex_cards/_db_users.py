@@ -83,6 +83,8 @@ import contextlib
 from pathlib import Path
 from typing import Any, Callable, Iterator
 
+RECIPIENT_KEYS_CHANNEL = "scitex_cards_recipient_keys"
+
 #: Read contract for a registry row. ``repair=True`` is the TOLERANT board-read
 #: contract (the backup rail uses ``False``), and tolerant is right here: a
 #: registry that refuses to load because one row is damaged takes identity
@@ -253,9 +255,7 @@ def load_users_rows(store: str | Path | None = None) -> list[dict]:
 
     conn = open_read_db(_db_target(store))
     try:
-        rows = conn.execute(
-            "SELECT * FROM users ORDER BY created_at, id"
-        ).fetchall()
+        rows = conn.execute("SELECT * FROM users ORDER BY created_at, id").fetchall()
     finally:
         conn.close()
     out: list[dict[str, Any]] = []
@@ -302,6 +302,7 @@ def save_users_rows(users: list[dict], store: str | Path | None = None) -> None:
     conn = open_db(_db_target(store))
     try:
         _insert_users(conn, users)
+        conn.execute("SELECT pg_notify(?, '')", (RECIPIENT_KEYS_CHANNEL,))
         conn.commit()
     finally:
         conn.close()
@@ -356,9 +357,12 @@ def edit_user_row(
         if row is None:
             return None
         user = _record(row, "users", repair=_REPAIR)
+        names = tuple(user.get("names") or ())
         change(user)
         _refuse_unserialisable([user])
         _insert_users(conn, [user])
+        if tuple(user.get("names") or ()) != names:
+            conn.execute("SELECT pg_notify(?, '')", (RECIPIENT_KEYS_CHANNEL,))
         conn.commit()
     finally:
         try:
