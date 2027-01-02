@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pages no longer load files from other hosts.
+
 ## [0.57.3] - 2027-01-01
 
 - Require FastMCP 3.4.17 or newer within the 3.x series so the MCP server

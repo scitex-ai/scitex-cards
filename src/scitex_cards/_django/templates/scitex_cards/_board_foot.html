@@ -1658,40 +1658,7 @@
       }, { timeout: 3000 });
     }
 
-    let _mermaidLoaded = null;
-    function _ensureMermaid() {
-      if (_mermaidLoaded) return _mermaidLoaded;
-      _mermaidLoaded = new Promise((resolve) => {
-        if (window.mermaid) return resolve();
-        const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js";
-        s.onload = () => {
-          try {
-            window.mermaid.initialize({
-              startOnLoad: false, theme: "dark", securityLevel: "loose",
-              // Pin the ceiling we guard against rather than inheriting
-              // whatever the library defaults to. This is not raising the
-              // limit — it is the same 50,000 mermaid 10 already uses — but
-              // it makes _exceedsMermaidLimit's constant true by
-              // construction, so a library default change cannot silently
-              // put the guard and the renderer on different numbers.
-              maxTextSize: STX.graphBuilders.MERMAID_MAX_TEXT,
-              // useMaxWidth:false → mermaid emits the diagram at its natural
-              // px size + a viewBox; _mountGraphSvg() then does the scaling
-              // (fit-to-panel by default, 1:1 on demand). Letting mermaid do
-              // the fit instead would hard-cap the diagram at the width of
-              // whatever container it happened to render in — which, for an
-              // OFF-DOM render, is not the panel.
-              flowchart: { useMaxWidth: false, htmlLabels: true },
-            });
-          } catch {}
-          resolve();
-        };
-        s.onerror = () => resolve();
-        document.head.appendChild(s);
-      });
-      return _mermaidLoaded;
-    }
+    {% include 'scitex_cards/_board_mermaid_loader.html' %}
 
     // === Details column (right) ══════════════════════════════════════
     // The SDK sidebar owns collapse; content tabs keep their own selection.
