@@ -7,7 +7,6 @@ from __future__ import annotations
 import http.server
 import json
 import threading
-import time
 
 import pytest
 
@@ -17,7 +16,7 @@ from scitex_cards._inbox import poll_inbox
 from scitex_cards._notification_watch import watch_notifications
 from scitex_cards._paths import resolve_tasks_path
 from scitex_cards._store_upsert import upsert_task
-from scitex_cards._users import register_user, resolve_user
+from scitex_cards._users import add_alias, register_user, resolve_user
 from scitex_cards._wake_watcher import WatcherState, run_watcher_once
 
 
@@ -152,8 +151,19 @@ def test_the_doorbell_rings_for_an_agent_that_registers_while_it_waits():
     # Arrange
     with watch_notifications("quin", timeout=10) as doorbell:
         user = register_user(kind="agent", names=["quin"])
-        time.sleep(1.1)
         _store.add_task(None, id="c1", title="t", assignee="quin", created_by="bob")
+        # Act
+        rung = next(doorbell, None)
+    # Assert
+    assert rung is not None and rung["recipient_id"] == user.id
+
+
+def test_the_doorbell_rings_for_an_alias_added_while_it_waits():
+    # Arrange
+    user = register_user(kind="agent", names=["quin"])
+    with watch_notifications("quinn", timeout=10) as doorbell:
+        add_alias(user.id, "quinn")
+        _store.add_task(None, id="c1", title="t", assignee="quinn", created_by="bob")
         # Act
         rung = next(doorbell, None)
     # Assert
